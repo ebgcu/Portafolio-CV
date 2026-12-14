@@ -1,10 +1,16 @@
 import { Link } from 'react-router-dom';
+import ebgLogoDark from '@/assets/logo/ebg-logo-dark.png';
+import ebgLogoLight from '@/assets/logo/ebg-logo-light.png';
 import { FadeIn } from '@/components/ui/FadeIn';
 import { SafeExternalLink } from '@/components/ui/SafeExternalLink';
 import { AUTHOR, SOCIAL_LINKS } from '@/data/portfolio';
-import type { SocialLinkItem } from '@/types/portfolio';
+import type { SocialLinkItem, ThemeMode } from '@/types/portfolio';
 
 const CURRENT_YEAR = new Date().getFullYear();
+
+interface FooterProps {
+  theme: ThemeMode;
+}
 
 function SocialBrandIcon({ platform }: { platform?: SocialLinkItem['platform'] }) {
   if (platform === 'telegram') {
@@ -53,16 +59,28 @@ function SocialBrandIcon({ platform }: { platform?: SocialLinkItem['platform'] }
   return null;
 }
 
-export function Footer() {
+export function Footer({ theme }: FooterProps) {
   return (
     <footer className="w-full border-t border-slate-200/90 bg-slate-100/80 pt-14 pb-8 transition-colors duration-500 dark:border-slate-800 dark:bg-[#0f172a]">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <FadeIn>
           <div className="mb-12 grid grid-cols-1 gap-10 sm:grid-cols-2 md:grid-cols-3 md:gap-12">
-          <div className="space-y-3">
-            <h3 className="text-xl font-bold tracking-tighter text-slate-950 sm:text-2xl dark:text-white">
-              {AUTHOR.shortName}
-            </h3>
+          <div className="space-y-3.5">
+            <Link
+              to="/"
+              aria-label={`${AUTHOR.shortName} — EBG Creative Designs, ir al inicio`}
+              className="inline-flex items-center transition-opacity hover:opacity-85"
+            >
+              <img
+                src={theme === 'dark' ? ebgLogoDark : ebgLogoLight}
+                alt="EBG Creative Designs"
+                width={688}
+                height={296}
+                loading="lazy"
+                decoding="async"
+                className="h-10 w-auto object-contain sm:h-11"
+              />
+            </Link>
             <p className="max-w-xs text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-400">
               {AUTHOR.footerTagline}
             </p>

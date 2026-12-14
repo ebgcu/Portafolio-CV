@@ -1,6 +1,7 @@
 import { motion } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 import developerWorkspaceImg from '@/assets/images/developer_hoodie_workspace_1797228182637.jpg';
+import ebgLogoDark from '@/assets/logo/ebg-logo-dark.png';
 import { FadeIn } from '@/components/ui/FadeIn';
 import { MagneticButton } from '@/components/ui/MagneticButton';
 import { MetallicText } from '@/components/ui/MetallicText';
@@ -238,10 +239,16 @@ export default function Home({ theme }: HomeProps) {
                     {AUTHOR.location}
                   </span>
                   <div>
-                    <p className="text-5xl font-bold tracking-tighter text-white">
-                      {AUTHOR.brandMark}
-                    </p>
-                    <p className="mt-2 text-sm font-medium text-slate-200">
+                    <img
+                      src={ebgLogoDark}
+                      alt="EBG Creative Designs"
+                      width={688}
+                      height={296}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-10 w-auto object-contain sm:h-11"
+                    />
+                    <p className="mt-2.5 text-sm font-medium text-slate-200">
                       {AUTHOR.role}
                     </p>
                   </div>

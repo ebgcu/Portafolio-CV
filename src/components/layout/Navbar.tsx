@@ -1,6 +1,8 @@
 import { Menu, Moon, Sun, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import ebgLogoDark from '@/assets/logo/ebg-logo-dark.png';
+import ebgLogoLight from '@/assets/logo/ebg-logo-light.png';
 import { SafeExternalLink } from '@/components/ui/SafeExternalLink';
 import { AUTHOR } from '@/data/portfolio';
 import type { ThemeMode } from '@/types/portfolio';
@@ -17,7 +19,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 40);
+      setScrolled(window.scrollY > 20);
     };
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -42,19 +44,27 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
 
   return (
     <header
-      className={`fixed top-0 z-50 w-full transition-[background-color,box-shadow,padding] duration-500 ease-out ${
+      className={`fixed top-0 z-50 w-full transition-[background-color,box-shadow,padding,backdrop-filter] duration-500 ease-out ${
         scrolled || mobileMenuOpen
-          ? 'bg-[#f8fafc]/92 py-3.5 shadow-[0_6px_24px_-6px_rgba(15,23,42,0.09)] backdrop-blur-md dark:bg-[#0b1120]/92 dark:shadow-[0_10px_30px_-8px_rgba(0,0,0,0.55)]'
-          : 'bg-transparent py-5 shadow-none'
+          ? 'bg-[#f8fafc]/68 py-3.5 shadow-[0_10px_32px_-8px_rgba(15,23,42,0.12),inset_0_-1px_0_0_rgba(15,23,42,0.06)] backdrop-blur-xl backdrop-saturate-150 dark:bg-[#0b1120]/62 dark:shadow-[0_14px_36px_-8px_rgba(0,0,0,0.65),inset_0_-1px_0_0_rgba(255,255,255,0.07)]'
+          : 'bg-transparent py-5 shadow-none backdrop-blur-none'
       }`}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-4 sm:px-6">
         <Link
           to="/"
           onClick={() => setMobileMenuOpen(false)}
-          className="text-lg font-bold tracking-tighter text-slate-950 transition-opacity hover:opacity-80 whitespace-nowrap shrink-0 sm:text-xl dark:text-white"
+          aria-label={`${AUTHOR.shortName} — EBG Creative Designs, ir al inicio`}
+          className="inline-flex shrink-0 items-center transition-opacity hover:opacity-85"
         >
-          {AUTHOR.shortName}
+          <img
+            src={theme === 'dark' ? ebgLogoDark : ebgLogoLight}
+            alt="EBG Creative Designs"
+            width={688}
+            height={296}
+            decoding="async"
+            className="h-9 w-auto object-contain sm:h-10"
+          />
         </Link>
 
         <div className="flex items-center gap-4 sm:gap-6">
@@ -128,7 +138,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
         <nav
           id="mobile-nav-menu"
           aria-label="Navegación móvil"
-          className="mt-2 border-t border-slate-200/80 bg-[#f8fafc] px-4 py-3 md:hidden dark:border-slate-800 dark:bg-[#0b1120]"
+          className="mt-2 border-t border-slate-200/60 bg-[#f8fafc]/80 px-4 py-3 backdrop-blur-xl backdrop-saturate-150 md:hidden dark:border-white/10 dark:bg-[#0b1120]/75"
         >
           <ul className="flex flex-col gap-1">
             <li>

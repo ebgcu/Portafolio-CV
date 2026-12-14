@@ -45,7 +45,7 @@ export function App() {
           </Routes>
         </main>
 
-        <Footer />
+        <Footer theme={theme} />
       </div>
     </MotionConfig>
   );
