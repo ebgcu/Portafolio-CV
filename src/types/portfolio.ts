@@ -70,6 +70,12 @@ export interface SocialLinkItem {
   readonly href: string;
 }
 
+export interface QuoteItem {
+  readonly quote: string;
+  readonly author: string;
+  readonly role: string;
+}
+
 export interface ContactFormState {
   name: string;
   email: string;

@@ -8,6 +8,7 @@ import type {
   ExperienceItem,
   PersonalProjectItem,
   ProjectItem,
+  QuoteItem,
   SkillGroup,
   SocialLinkItem,
 } from '@/types/portfolio';
@@ -35,11 +36,30 @@ export const AUTHOR = {
     'Ingeniero Informático y Product Designer con más de 5 años de experiencia diseñando y construyendo productos digitales web y móviles centrados en el usuario. Especializado en diseño UI/UX, sistemas de diseño en Figma y desarrollo frontend con React, Vue, Angular, TypeScript y Tailwind CSS. Experiencia comprobada en plataformas nacionales de alto tráfico (ENZONA y Ticket), mantenimiento de portales institucionales y desarrollo integral de aplicaciones web en producción.',
   footerTagline:
     'Diseñando y construyendo experiencias digitales que la gente ama usar.',
-  closingQuote:
-    'No diseño interfaces para lucirse en una presentación ni escribo código solo para que compile: construyo puentes entre la empatía humana y la ingeniería, cuidando cada detalle hasta que quien está al otro lado de la pantalla siente que todo, por fin, funciona sin esfuerzo.',
   closingInvite:
     'Si tu equipo busca a alguien que piense el producto con el corazón del usuario y lo defienda en código hasta producción, conversemos.',
 } as const;
+
+export const CLOSING_QUOTES: readonly QuoteItem[] = [
+  {
+    quote:
+      'Un producto es más que el producto: es un conjunto cohesivo e integrado de experiencias.',
+    author: 'Don Norman',
+    role: 'Padre del concepto UX',
+  },
+  {
+    quote:
+      'La simplicidad no consiste únicamente en la ausencia de desorden; se trata de aportar orden a la complejidad.',
+    author: 'Jony Ive',
+    role: 'Exdirector de diseño de Apple',
+  },
+  {
+    quote:
+      'A menudo, las personas no saben lo que quieren hasta que se lo muestras.',
+    author: 'Steve Jobs',
+    role: 'Cofundador de Apple',
+  },
+];
 
 export const PROJECTS: readonly ProjectItem[] = [
   {

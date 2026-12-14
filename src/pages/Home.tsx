@@ -5,10 +5,11 @@ import { FadeIn } from '@/components/ui/FadeIn';
 import { MagneticButton } from '@/components/ui/MagneticButton';
 import { MetallicText } from '@/components/ui/MetallicText';
 import { ProjectCard } from '@/components/ui/ProjectCard';
+import { QuoteSlider } from '@/components/ui/QuoteSlider';
 import { SafeExternalLink } from '@/components/ui/SafeExternalLink';
 import { SafeImage } from '@/components/ui/SafeImage';
 import { TechSlider } from '@/components/ui/TechSlider';
-import { AUTHOR, PROJECTS } from '@/data/portfolio';
+import { AUTHOR, CLOSING_QUOTES, PROJECTS } from '@/data/portfolio';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 import type { ThemeMode } from '@/types/portfolio';
 
@@ -258,55 +259,40 @@ export default function Home({ theme }: HomeProps) {
       <TechSlider />
 
       <section
-        aria-label="Propuesta de valor y cierre"
+        aria-label="Citas de diseño y cierre"
         className="mx-auto w-full max-w-4xl border-t border-slate-200/80 px-4 py-20 text-center sm:px-6 sm:py-28 dark:border-slate-800/80"
       >
         <FadeIn>
-          <figure className="mx-auto max-w-3xl">
-            <div
-              aria-hidden="true"
-              className="mb-5 flex items-center justify-center gap-3"
-            >
-              <span className="h-px w-12 bg-gradient-to-r from-transparent to-slate-300 dark:to-slate-700" />
-              <span className="font-serif text-3xl leading-none text-blue-600/80 select-none dark:text-blue-400/80">
-                “
+          <QuoteSlider quotes={CLOSING_QUOTES} intervalMs={5000} />
+
+          <div className="mt-10 space-y-5">
+            <p className="mx-auto max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-400">
+              {AUTHOR.closingInvite}
+            </p>
+
+            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-semibold">
+              <SafeExternalLink
+                href={AUTHOR.gmailComposeUrl}
+                className="inline-flex min-h-[40px] items-center gap-1.5 text-blue-600 underline decoration-blue-600/30 underline-offset-4 transition-colors hover:text-blue-700 hover:decoration-blue-600 dark:text-blue-400 dark:decoration-blue-400/30 dark:hover:text-blue-300"
+              >
+                <span>Escribir por Gmail</span>
+                <span aria-hidden="true">→</span>
+              </SafeExternalLink>
+              <span
+                aria-hidden="true"
+                className="text-slate-300 dark:text-slate-700"
+              >
+                ·
               </span>
-              <span className="h-px w-12 bg-gradient-to-l from-transparent to-slate-300 dark:to-slate-700" />
+              <SafeExternalLink
+                href={AUTHOR.telegramUrl}
+                className="inline-flex min-h-[40px] items-center gap-1.5 text-slate-700 underline decoration-slate-300 underline-offset-4 transition-colors hover:text-slate-950 dark:text-slate-300 dark:decoration-slate-700 dark:hover:text-white"
+              >
+                <span>Mensaje directo en Telegram ({AUTHOR.telegramHandle})</span>
+                <span aria-hidden="true">→</span>
+              </SafeExternalLink>
             </div>
-
-            <blockquote className="font-serif text-xl leading-[1.7] font-normal italic text-balance text-slate-800 sm:text-2xl md:text-[1.65rem] dark:text-slate-100">
-              {AUTHOR.closingQuote}
-            </blockquote>
-
-            <figcaption className="mt-7 space-y-5">
-              <p className="mx-auto max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-400">
-                {AUTHOR.closingInvite}
-              </p>
-
-              <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-semibold">
-                <SafeExternalLink
-                  href={AUTHOR.gmailComposeUrl}
-                  className="inline-flex min-h-[40px] items-center gap-1.5 text-blue-600 underline decoration-blue-600/30 underline-offset-4 transition-colors hover:text-blue-700 hover:decoration-blue-600 dark:text-blue-400 dark:decoration-blue-400/30 dark:hover:text-blue-300"
-                >
-                  <span>Escribir por Gmail</span>
-                  <span aria-hidden="true">→</span>
-                </SafeExternalLink>
-                <span
-                  aria-hidden="true"
-                  className="text-slate-300 dark:text-slate-700"
-                >
-                  ·
-                </span>
-                <SafeExternalLink
-                  href={AUTHOR.telegramUrl}
-                  className="inline-flex min-h-[40px] items-center gap-1.5 text-slate-700 underline decoration-slate-300 underline-offset-4 transition-colors hover:text-slate-950 dark:text-slate-300 dark:decoration-slate-700 dark:hover:text-white"
-                >
-                  <span>Mensaje directo en Telegram ({AUTHOR.telegramHandle})</span>
-                  <span aria-hidden="true">→</span>
-                </SafeExternalLink>
-              </div>
-            </figcaption>
-          </figure>
+          </div>
         </FadeIn>
       </section>
     </>
