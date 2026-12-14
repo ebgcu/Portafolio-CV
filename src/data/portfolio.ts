@@ -2,7 +2,9 @@ import encuentraAdminImg from '@/assets/encuentra/encuentra-admin.png';
 import encuentraPcImg from '@/assets/encuentra/encuentra-pc.png';
 import encuentraPhoneImg from '@/assets/encuentra/encuentra-phone.png';
 import encuentraDevicesImg from '@/assets/images/encuentra_cu_devices_1797224309135.jpg';
-import novaStoreImg from '@/assets/images/project_nova_store_1797223387588.jpg';
+import novaAdminImg from '@/assets/nova/nova-admin.png';
+import novaPcImg from '@/assets/nova/nova-pc.png';
+import novaPhoneImg from '@/assets/nova/nova-phone.png';
 import proyecto2Img from '@/assets/proyecto2.png';
 import type {
   ExperienceItem,
@@ -149,9 +151,17 @@ export const PROJECTS: readonly ProjectItem[] = [
     category: 'E-commerce · UI/UX & Full-Stack Frontend',
     shortDescription:
       'Plataforma unificada de comercio electrónico y gestión operativa para NOVA Store con carrito interactivo, control por roles, seguimiento de pedidos y exportación de reportes en PDF.',
-    coverImage: novaStoreImg,
+    coverImage: novaPcImg,
+    detailHeroImage: novaPcImg,
+    detailHeroAlt:
+      'Vista principal de NOVA Store en escritorio con carrusel promocional, filtros por categoría y catálogo interactivo',
     imageAlt:
       'Interfaz de NOVA Store mostrando la tienda online y el panel administrativo de gestión de pedidos',
+    previewScreens: {
+      desktop: novaPcImg,
+      mobile: novaPhoneImg,
+      admin: novaAdminImg,
+    },
     role: 'Product Designer & Frontend Developer',
     timeline: 'En producción',
     tools: ['React', 'TypeScript', 'Tailwind CSS', 'Cloudflare Workers'],
@@ -186,6 +196,26 @@ export const PROJECTS: readonly ProjectItem[] = [
       'Compradores finales que buscan explorar productos y gestionar su carrito desde móvil o escritorio.',
       'Administradores de tienda encargados de validar, procesar y despachar pedidos.',
       'Equipos operativos que requieren reportes descargables por proveedor y control de facturación.',
+    ],
+    gallery: [
+      {
+        src: novaPcImg,
+        alt: 'Vista web de escritorio de NOVA Store mostrando el carrusel destacado, filtros por categoría y catálogo de productos',
+        caption: 'Vista Web Escritorio — Escaparate comercial, buscador y catálogo con descuentos en vivo',
+        frame: 'desktop',
+      },
+      {
+        src: novaPhoneImg,
+        alt: 'Vista móvil de NOVA Store adaptada para teléfono con menú rápido, carrito y tarjetas optimizadas',
+        caption: 'Vista Móvil (Phone) — Experiencia responsive para compra rápida desde teléfono',
+        frame: 'mobile',
+      },
+      {
+        src: novaAdminImg,
+        alt: 'Panel de Administración de NOVA Store mostrando la gestión de pedidos, filtros por proveedor y exportación a PDF',
+        caption: 'Panel de Administración — Gestión de pedidos, estados, proveedores y exportación a PDF',
+        frame: 'admin',
+      },
     ],
     results: [
       'Centralización completa del flujo de venta y administración operativa en un mismo entorno.',

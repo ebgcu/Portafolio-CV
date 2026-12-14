@@ -70,14 +70,14 @@ export function ProjectCard({ project, featured = false }: ProjectCardProps) {
           }`}
           style={tiltEnabled ? { transform: 'translateZ(24px)' } : undefined}
         >
-          {featured && project.previewScreens ? (
+          {project.previewScreens ? (
             <div className="grid h-full grid-cols-12 gap-2.5 bg-[#060911] p-3 sm:gap-3 sm:p-4">
               <div className="col-span-8 overflow-hidden rounded-xl border border-slate-800/90 bg-[#0b1120]">
                 <SafeImage
                   src={project.previewScreens.desktop}
                   alt={`${project.title} — vista web escritorio`}
                   fallbackTitle={project.title}
-                  loading="eager"
+                  loading={featured ? 'eager' : 'lazy'}
                   className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.02]"
                 />
               </div>
@@ -87,7 +87,7 @@ export function ProjectCard({ project, featured = false }: ProjectCardProps) {
                     src={project.previewScreens.mobile}
                     alt={`${project.title} — vista móvil`}
                     fallbackTitle={project.title}
-                    loading="eager"
+                    loading={featured ? 'eager' : 'lazy'}
                     className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                   />
                 </div>
@@ -96,7 +96,7 @@ export function ProjectCard({ project, featured = false }: ProjectCardProps) {
                     src={project.previewScreens.admin}
                     alt={`${project.title} — panel de administración`}
                     fallbackTitle={project.title}
-                    loading="eager"
+                    loading={featured ? 'eager' : 'lazy'}
                     className="h-full w-full object-cover object-left-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                   />
                 </div>
