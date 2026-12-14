@@ -78,6 +78,7 @@ export function ProjectCard({ project, featured = false }: ProjectCardProps) {
                   alt={`${project.title} — vista web escritorio`}
                   fallbackTitle={project.title}
                   loading={featured ? 'eager' : 'lazy'}
+                  fetchPriority={featured ? 'high' : 'auto'}
                   className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.02]"
                 />
               </div>
@@ -88,6 +89,7 @@ export function ProjectCard({ project, featured = false }: ProjectCardProps) {
                     alt={`${project.title} — vista móvil`}
                     fallbackTitle={project.title}
                     loading={featured ? 'eager' : 'lazy'}
+                    fetchPriority={featured ? 'high' : 'auto'}
                     className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                   />
                 </div>
@@ -108,6 +110,7 @@ export function ProjectCard({ project, featured = false }: ProjectCardProps) {
               alt={project.imageAlt}
               fallbackTitle={project.title}
               loading={featured ? 'eager' : 'lazy'}
+              fetchPriority={featured ? 'high' : 'auto'}
               className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
             />
           )}

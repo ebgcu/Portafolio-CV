@@ -1,8 +1,8 @@
 import { Menu, Moon, Sun, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import ebgLogoDark from '@/assets/logo/ebg-logo-dark.png';
-import ebgLogoLight from '@/assets/logo/ebg-logo-light.png';
+import ebgLogoDark from '@/assets/logo/ebg-logo-dark.webp';
+import ebgLogoLight from '@/assets/logo/ebg-logo-light.webp';
 import { SafeExternalLink } from '@/components/ui/SafeExternalLink';
 import { AUTHOR } from '@/data/portfolio';
 import type { ThemeMode } from '@/types/portfolio';
@@ -63,6 +63,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
             width={688}
             height={296}
             decoding="async"
+            fetchPriority="high"
             className="h-9 w-auto object-contain sm:h-10"
           />
         </Link>

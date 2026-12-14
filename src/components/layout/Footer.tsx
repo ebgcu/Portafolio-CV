@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
-import ebgLogoDark from '@/assets/logo/ebg-logo-dark.png';
-import ebgLogoLight from '@/assets/logo/ebg-logo-light.png';
+import ebgLogoDark from '@/assets/logo/ebg-logo-dark.webp';
+import ebgLogoLight from '@/assets/logo/ebg-logo-light.webp';
 import { FadeIn } from '@/components/ui/FadeIn';
 import { SafeExternalLink } from '@/components/ui/SafeExternalLink';
 import { AUTHOR, SOCIAL_LINKS } from '@/data/portfolio';

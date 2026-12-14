@@ -1,11 +1,11 @@
-import encuentraAdminImg from '@/assets/encuentra/encuentra-admin.png';
-import encuentraPcImg from '@/assets/encuentra/encuentra-pc.png';
-import encuentraPhoneImg from '@/assets/encuentra/encuentra-phone.png';
-import encuentraDevicesImg from '@/assets/images/encuentra_cu_devices_1797224309135.jpg';
-import novaAdminImg from '@/assets/nova/nova-admin.png';
-import novaPcImg from '@/assets/nova/nova-pc.png';
-import novaPhoneImg from '@/assets/nova/nova-phone.png';
-import proyecto2Img from '@/assets/proyecto2.png';
+import encuentraAdminImg from '@/assets/encuentra/encuentra-admin.webp';
+import encuentraPcImg from '@/assets/encuentra/encuentra-pc.webp';
+import encuentraPhoneImg from '@/assets/encuentra/encuentra-phone.webp';
+import encuentraDevicesImg from '@/assets/images/encuentra_cu_devices_1797224309135.webp';
+import novaAdminImg from '@/assets/nova/nova-admin.webp';
+import novaPcImg from '@/assets/nova/nova-pc.webp';
+import novaPhoneImg from '@/assets/nova/nova-phone.webp';
+import proyecto2Img from '@/assets/proyecto2.webp';
 import type {
   ExperienceItem,
   PersonalProjectItem,

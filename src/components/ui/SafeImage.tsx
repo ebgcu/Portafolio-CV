@@ -7,6 +7,7 @@ interface SafeImageProps {
   fallbackTitle: string;
   className?: string;
   loading?: 'eager' | 'lazy';
+  fetchPriority?: 'high' | 'low' | 'auto';
 }
 
 export function SafeImage({
@@ -15,10 +16,12 @@ export function SafeImage({
   fallbackTitle,
   className = '',
   loading = 'lazy',
+  fetchPriority = 'auto',
 }: SafeImageProps) {
-  const [hasError, setHasError] = useState(false);
+  const [failedSrc, setFailedSrc] = useState<string | undefined>(undefined);
+  const hasError = !src || failedSrc === src;
 
-  if (!src || hasError) {
+  if (hasError) {
     return (
       <figure
         aria-label={alt}
@@ -43,8 +46,9 @@ export function SafeImage({
       alt={alt}
       loading={loading}
       decoding="async"
+      fetchPriority={fetchPriority}
       referrerPolicy="no-referrer"
-      onError={() => setHasError(true)}
+      onError={() => setFailedSrc(src)}
       className={className}
     />
   );

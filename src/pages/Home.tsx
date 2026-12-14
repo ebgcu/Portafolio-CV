@@ -1,7 +1,7 @@
 import { motion } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
-import developerWorkspaceImg from '@/assets/images/developer_hoodie_workspace_1797228182637.jpg';
-import ebgLogoDark from '@/assets/logo/ebg-logo-dark.png';
+import developerWorkspaceImg from '@/assets/images/developer_hoodie_workspace_1797228182637.webp';
+import ebgLogoDark from '@/assets/logo/ebg-logo-dark.webp';
 import { FadeIn } from '@/components/ui/FadeIn';
 import { MagneticButton } from '@/components/ui/MagneticButton';
 import { MetallicText } from '@/components/ui/MetallicText';

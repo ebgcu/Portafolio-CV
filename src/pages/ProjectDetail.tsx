@@ -81,6 +81,7 @@ export default function ProjectDetail() {
               alt={heroAlt}
               fallbackTitle={project.title}
               loading="eager"
+              fetchPriority="high"
               className="h-full w-full object-cover object-top"
             />
           </div>
