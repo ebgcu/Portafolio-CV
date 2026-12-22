@@ -43,6 +43,9 @@ export interface ProjectItem {
     readonly mobile: string;
     readonly admin: string;
   };
+  readonly heroDesktopCaption?: string;
+  readonly heroMobileCaption?: string;
+  readonly designArtifactsKey?: 'encuentra' | 'nova';
   readonly visualCard?: {
     readonly badge: string;
     readonly headline: string;
@@ -57,14 +60,32 @@ export interface ProjectItem {
   readonly isConcept?: boolean;
   readonly featured?: boolean;
   readonly status?: 'live' | 'upcoming';
+  readonly context?: string;
   readonly challenge: string;
+  readonly objectives?: readonly string[];
+  readonly contribution?: {
+    readonly scopeLabel: string;
+    readonly personal: readonly string[];
+    readonly productScope: readonly string[];
+  };
   readonly solution: string;
+  readonly uxProcess?: readonly {
+    readonly phase: string;
+    readonly title: string;
+    readonly detail: string;
+  }[];
+  readonly informationArchitecture?: readonly {
+    readonly layer: string;
+    readonly items: readonly string[];
+  }[];
   readonly userFlow?: readonly UserFlowStep[];
   readonly designDecisions?: readonly DesignDecision[];
+  readonly technicalImplementation?: readonly string[];
   readonly metrics?: readonly ProjectMetric[];
   readonly highlights?: readonly ProjectHighlight[];
   readonly targetAudience?: readonly string[];
   readonly results: readonly string[];
+  readonly resultsNote?: string;
   readonly gallery?: readonly ProjectGalleryItem[];
   readonly processImages: readonly string[];
 }

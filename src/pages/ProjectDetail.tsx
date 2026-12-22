@@ -1,6 +1,7 @@
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { motion } from 'motion/react';
 import { Link, useParams } from 'react-router-dom';
+import { CaseStudyArtifacts } from '@/components/ui/CaseStudyArtifacts';
 import { ConceptPreview } from '@/components/ui/ConceptPreview';
 import { FadeIn } from '@/components/ui/FadeIn';
 import { SafeExternalLink } from '@/components/ui/SafeExternalLink';
@@ -107,7 +108,54 @@ export default function ProjectDetail() {
         </motion.div>
       </header>
 
-      {heroSrc ? (
+      {project.context && project.previewScreens ? (
+        <FadeIn>
+          <div className="mx-auto mb-16 max-w-6xl px-4 sm:mb-24 sm:px-6">
+            <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-12">
+              <figure className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-[0_14px_40px_-14px_rgba(15,23,42,0.14)] sm:rounded-3xl lg:col-span-9 dark:border-slate-800 dark:bg-[#0d1322] dark:shadow-none">
+                <div className="aspect-[16/10] overflow-hidden bg-slate-100 dark:bg-[#060911]">
+                  <SafeImage
+                    src={project.previewScreens.desktop}
+                    alt={heroAlt}
+                    fallbackTitle={project.title}
+                    loading="eager"
+                    fetchPriority="high"
+                    className="h-full w-full object-cover object-top"
+                  />
+                </div>
+                <figcaption className="border-t border-slate-200 px-4 py-3 text-xs font-medium text-slate-600 dark:border-slate-800 dark:text-slate-400">
+                  {project.heroDesktopCaption ??
+                    (isEn
+                      ? `Desktop Web — Primary interface of ${project.title}.`
+                      : `Vista Web Escritorio — Interfaz principal de ${project.title}.`)}
+                </figcaption>
+              </figure>
+
+              <figure className="mx-auto w-full max-w-[260px] overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-[0_14px_40px_-14px_rgba(15,23,42,0.14)] sm:rounded-3xl lg:col-span-3 lg:max-w-none dark:border-slate-800 dark:bg-[#0d1322] dark:shadow-none">
+                <div className="overflow-hidden bg-[#0b1120]">
+                  <SafeImage
+                    src={project.previewScreens.mobile}
+                    alt={
+                      isEn
+                        ? `Mobile web view of ${project.title}`
+                        : `Vista móvil de ${project.title}`
+                    }
+                    fallbackTitle={project.title}
+                    loading="eager"
+                    className="h-auto w-full object-contain object-top"
+                  />
+                </div>
+                <figcaption className="border-t border-slate-200 px-3.5 py-2.5 text-[11px] font-medium text-slate-600 dark:border-slate-800 dark:text-slate-400">
+                  {project.heroMobileCaption ??
+                    (isEn
+                      ? `Mobile view of ${project.title}.`
+                      : `Vista móvil de ${project.title}.`)}
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </FadeIn>
+      ) : heroSrc ? (
         <FadeIn>
           <div className="mx-auto mb-16 max-w-6xl px-4 sm:mb-24 sm:px-6">
             <div className="aspect-[16/10] overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 sm:rounded-3xl dark:border-slate-800 dark:bg-slate-900">
@@ -216,8 +264,29 @@ export default function ProjectDetail() {
       </FadeIn>
 
       <div className="mx-auto max-w-3xl space-y-14 px-4 sm:space-y-16 sm:px-6">
+        {project.context && (
+          <FadeIn>
+            <section>
+              <p className="mb-2 font-mono text-xs font-semibold tracking-widest text-blue-600 uppercase dark:text-blue-400">
+                01 · {isEn ? 'Context' : 'Contexto'}
+              </p>
+              <h2 className="mb-4 text-2xl font-bold text-slate-950 sm:mb-6 sm:text-3xl dark:text-white">
+                {isEn ? 'Why this product exists' : 'Origen y contexto'}
+              </h2>
+              <p className="text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-400">
+                {project.context}
+              </p>
+            </section>
+          </FadeIn>
+        )}
+
         <FadeIn>
           <section>
+            {project.context && (
+              <p className="mb-2 font-mono text-xs font-semibold tracking-widest text-blue-600 uppercase dark:text-blue-400">
+                02 · {isEn ? 'Problem' : 'Problema'}
+              </p>
+            )}
             <h2 className="mb-4 text-2xl font-bold text-slate-950 sm:mb-6 sm:text-3xl dark:text-white">
               {isEn ? 'The Challenge' : 'El Reto'}
             </h2>
@@ -226,6 +295,86 @@ export default function ProjectDetail() {
             </p>
           </section>
         </FadeIn>
+
+        {project.objectives && project.objectives.length > 0 && (
+          <FadeIn>
+            <section>
+              <p className="mb-2 font-mono text-xs font-semibold tracking-widest text-blue-600 uppercase dark:text-blue-400">
+                03 · {isEn ? 'Objectives' : 'Objetivos'}
+              </p>
+              <h2 className="mb-5 text-2xl font-bold text-slate-950 sm:text-3xl dark:text-white">
+                {isEn ? 'What needed to be solved' : 'Qué debía resolver el producto'}
+              </h2>
+              <ul className="space-y-3 border-l-2 border-blue-600/30 pl-5 dark:border-blue-400/30">
+                {project.objectives.map((goal) => (
+                  <li
+                    key={goal}
+                    className="text-base leading-relaxed text-slate-700 sm:text-lg dark:text-slate-300"
+                  >
+                    {goal}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </FadeIn>
+        )}
+
+        {project.contribution && (
+          <FadeIn>
+            <section>
+              <p className="mb-2 font-mono text-xs font-semibold tracking-widest text-blue-600 uppercase dark:text-blue-400">
+                04 · {isEn ? 'My Contribution' : 'Mi Participación'}
+              </p>
+              <h2 className="mb-2 text-2xl font-bold text-slate-950 sm:text-3xl dark:text-white">
+                {project.contribution.scopeLabel}
+              </h2>
+              <p className="mb-6 text-sm text-slate-500 dark:text-slate-400">
+                {isEn
+                  ? 'Clear separation between personal work and live product scope.'
+                  : 'Separación clara entre mi trabajo personal y las capacidades visibles del producto.'}
+              </p>
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                <div className="rounded-2xl border border-blue-200/90 bg-blue-50/40 p-5 sm:p-6 dark:border-blue-900/60 dark:bg-blue-950/20">
+                  <h3 className="mb-3 font-mono text-xs font-bold tracking-wider text-blue-700 uppercase dark:text-blue-300">
+                    {isEn ? 'My direct contribution' : 'Contribución personal'}
+                  </h3>
+                  <ul className="space-y-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-200">
+                    {project.contribution.personal.map((item) => (
+                      <li key={item} className="flex items-start gap-2.5">
+                        <span
+                          aria-hidden="true"
+                          className="mt-1 font-mono text-xs text-blue-600 dark:text-blue-400"
+                        >
+                          —
+                        </span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-[#111827]">
+                  <h3 className="mb-3 font-mono text-xs font-bold tracking-wider text-slate-600 uppercase dark:text-slate-400">
+                    {isEn ? 'Product features & context' : 'Alcance visible del producto'}
+                  </h3>
+                  <ul className="space-y-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                    {project.contribution.productScope.map((item) => (
+                      <li key={item} className="flex items-start gap-2.5">
+                        <span
+                          aria-hidden="true"
+                          className="mt-1 font-mono text-xs text-slate-400 dark:text-slate-500"
+                        >
+                          ·
+                        </span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </section>
+          </FadeIn>
+        )}
 
         <FadeIn>
           <section>
@@ -238,7 +387,93 @@ export default function ProjectDetail() {
           </section>
         </FadeIn>
 
-        {project.userFlow && project.userFlow.length > 0 && (
+        {project.uxProcess && project.uxProcess.length > 0 && (
+          <FadeIn>
+            <section>
+              <p className="mb-2 font-mono text-xs font-semibold tracking-widest text-blue-600 uppercase dark:text-blue-400">
+                05 · {isEn ? 'UX/UI Process' : 'Proceso UX/UI'}
+              </p>
+              <h2 className="mb-6 text-2xl font-bold text-slate-950 sm:text-3xl dark:text-white">
+                {isEn ? 'How it was structured and built' : 'Etapas reales de trabajo'}
+              </h2>
+              <div className="divide-y divide-slate-200 border-y border-slate-200 dark:divide-slate-800 dark:border-slate-800">
+                {project.uxProcess.map((stage) => (
+                  <div key={stage.phase} className="py-5">
+                    <p className="font-mono text-xs font-semibold text-blue-600 dark:text-blue-400">
+                      {stage.phase}
+                    </p>
+                    <h3 className="mt-1 text-lg font-bold text-slate-950 dark:text-white">
+                      {stage.title}
+                    </h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-400">
+                      {stage.detail}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          </FadeIn>
+        )}
+
+        {project.informationArchitecture && project.informationArchitecture.length > 0 && (
+          <FadeIn>
+            <section>
+              <p className="mb-2 font-mono text-xs font-semibold tracking-widest text-blue-600 uppercase dark:text-blue-400">
+                06 · {isEn ? 'Information Architecture' : 'Arquitectura de Información'}
+              </p>
+              <h2 className="mb-6 text-2xl font-bold text-slate-950 sm:text-3xl dark:text-white">
+                {isEn ? 'Layers & navigation map' : 'Capas y mapa de navegación'}
+              </h2>
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+                {project.informationArchitecture.map((group) => (
+                  <div
+                    key={group.layer}
+                    className="rounded-2xl border border-slate-200/90 bg-white p-5 dark:border-slate-800 dark:bg-[#111827]"
+                  >
+                    <h3 className="mb-3 font-mono text-xs font-bold tracking-wider text-blue-600 uppercase dark:text-blue-400">
+                      {group.layer}
+                    </h3>
+                    <ul className="space-y-2 text-sm leading-snug text-slate-600 dark:text-slate-300">
+                      {group.items.map((entry) => (
+                        <li key={entry} className="flex items-start gap-2">
+                          <span
+                            aria-hidden="true"
+                            className="mt-0.5 font-mono text-xs text-slate-400 dark:text-slate-500"
+                          >
+                            ›
+                          </span>
+                          <span>{entry}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </section>
+          </FadeIn>
+        )}
+      </div>
+
+      {project.designArtifactsKey && (
+        <FadeIn>
+          <section className="mx-auto my-14 max-w-5xl px-4 sm:my-20 sm:px-6">
+            <div className="mb-6">
+              <p className="mb-2 font-mono text-xs font-semibold tracking-widest text-blue-600 uppercase dark:text-blue-400">
+                07 · {isEn ? 'Design Artifacts & System' : 'Wireframes, Flujos y Sistema UI'}
+              </p>
+              <h2 className="text-2xl font-bold text-slate-950 sm:text-3xl dark:text-white">
+                {isEn
+                  ? 'Figma blueprint & component tokens'
+                  : 'Wireframes, flujo UX y sistema de componentes'}
+              </h2>
+            </div>
+            <CaseStudyArtifacts variant={project.designArtifactsKey} isEn={isEn} />
+          </section>
+        </FadeIn>
+      )}
+
+      <div className="mx-auto max-w-3xl space-y-14 px-4 sm:space-y-16 sm:px-6">
+        {!project.designArtifactsKey && project.userFlow && project.userFlow.length > 0 && (
           <FadeIn>
             <section>
               <h2 className="mb-6 text-2xl font-bold text-slate-950 sm:text-3xl dark:text-white">
@@ -391,6 +626,32 @@ export default function ProjectDetail() {
           </FadeIn>
         )}
 
+        {project.technicalImplementation && project.technicalImplementation.length > 0 && (
+          <FadeIn>
+            <section>
+              <p className="mb-2 font-mono text-xs font-semibold tracking-widest text-blue-600 uppercase dark:text-blue-400">
+                {isEn ? 'Frontend Implementation' : 'Implementación Técnica'}
+              </p>
+              <h2 className="mb-5 text-2xl font-bold text-slate-950 sm:text-3xl dark:text-white">
+                {isEn ? 'Engineering choices' : 'Arquitectura y ejecución frontend'}
+              </h2>
+              <ul className="space-y-3 rounded-2xl border border-slate-200/90 bg-white p-6 text-sm leading-relaxed text-slate-700 sm:text-base dark:border-slate-800 dark:bg-[#111827] dark:text-slate-300">
+                {project.technicalImplementation.map((item) => (
+                  <li key={item} className="flex items-start gap-3">
+                    <span
+                      aria-hidden="true"
+                      className="mt-1 font-mono text-xs text-blue-600 dark:text-blue-400"
+                    >
+                      —
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </FadeIn>
+        )}
+
         <FadeIn>
           <section className="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-[0_6px_24px_-6px_rgba(15,23,42,0.06)] sm:p-8 md:p-12 dark:border-slate-800 dark:bg-[#111827] dark:shadow-none">
             <h2 className="mb-6 text-2xl font-bold text-slate-950 sm:mb-8 sm:text-3xl dark:text-white">
@@ -412,6 +673,11 @@ export default function ProjectDetail() {
                 </li>
               ))}
             </ul>
+            {project.resultsNote && (
+              <p className="mt-6 border-t border-slate-200 pt-4 font-mono text-xs leading-relaxed text-slate-500 dark:border-slate-800 dark:text-slate-400">
+                {project.resultsNote}
+              </p>
+            )}
           </section>
         </FadeIn>
       </div>

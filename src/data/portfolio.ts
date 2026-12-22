@@ -127,13 +127,13 @@ const ES_CONTENT: PortfolioContent = {
     {
       id: 'encuentra-cu',
       title: 'Encuentra.cu — Directorio de Empleos, Negocios y Servicios',
-      category: 'Producto Digital · UX & Cloudflare Workers',
+      category: 'Producto Digital · UX, UI & Cloudflare Workers',
       shortDescription:
-        'Buscador unificado y directorio local en producción para Cuba que centraliza empleos, negocios y servicios verificados por provincia y municipio, integrado con NOVA.cu, temas claro/oscuro y consola de moderación en tiempo real.',
+        'Directorio local y buscador unificado en producción para Cuba que centraliza empleos, negocios y servicios por provincia y municipio, con soporte claro/oscuro, enlace con NOVA.cu y panel de moderación.',
       coverImage: encuentraPcImg,
       detailHeroImage: encuentraPcImg,
       detailHeroAlt:
-        'Vista web de escritorio de Encuentra.cu con ilustración editorial, buscador unificado y navegación por Empleos, Negocios y Servicios',
+        'Vista web de escritorio en modo oscuro de Encuentra.cu con selector de ubicación, ilustración editorial, buscador unificado y navegación principal',
       imageAlt:
         'Vista principal de Encuentra.cu con buscador unificado y directorio de empleos, negocios y servicios',
       previewScreens: {
@@ -141,47 +141,146 @@ const ES_CONTENT: PortfolioContent = {
         mobile: encuentraPhoneImg,
         admin: encuentraAdminImg,
       },
-      role: 'Product Designer & Frontend / Serverless Developer',
-      timeline: 'En producción',
+      heroDesktopCaption:
+        'Vista Web Escritorio (Modo oscuro) — Selector de ubicación, buscador unificado y navegación principal.',
+      heroMobileCaption: 'Móvil — Barra inferior fija de 5 accesos.',
+      designArtifactsKey: 'encuentra',
+      role: 'Product Designer & Frontend / Edge Developer',
+      timeline: 'En producción (producto propio)',
       tools: ['Figma', 'React', 'TypeScript', 'Tailwind CSS', 'Cloudflare Workers'],
       liveUrl: 'https://encuentralo.ebgcu.workers.dev',
       featured: true,
       status: 'live',
+      context:
+        'Encuentra.cu nace como un producto propio orientado al contexto real de búsqueda local en Cuba, donde gran parte de las ofertas de empleo, comercios y oficios circulan en chats y grupos informales sin estructura, sin filtro geográfico confiable y con fricción en dispositivos móviles y conexiones lentas.',
       challenge:
-        'Encontrar un empleo, un técnico confiable o un negocio cercano en Cuba dependía de búsquedas dispersas en grupos sin filtros ni verificación. El reto era resolver "¿qué necesitas encontrar hoy?" en segundos, incluso en conexiones móviles limitadas.',
+        'Resolver «¿qué necesitas encontrar hoy?» en segundos desde una sola entrada, evitando que el usuario tenga que adivinar si su búsqueda pertenece a un portal de empleos, negocios o servicios, y ofrecer señales visibles de confianza (ubicación exacta, estado de verificación y moneda) sin saturar la pantalla.',
+      objectives: [
+        'Centralizar empleos, negocios y servicios bajo un punto de entrada único con filtro por provincia y municipio.',
+        'Garantizar navegación cómoda con una mano en móvil, manteniendo accesible la acción de publicar.',
+        'Transmitir confianza visual mediante fichas escaneables con verificación, moneda (CUP/USD) y vigencia.',
+        'Contar con una consola administrativa integrada para supervisar publicaciones, reportes y usuarios.',
+      ],
+      contribution: {
+        scopeLabel: 'Proyecto individual de extremo a extremo',
+        personal: [
+          'Definición de la arquitectura de información para unificar tres verticales (Empleos, Negocios y Servicios) y la consola administrativa.',
+          'Diseño de interfaz UI/UX en modo oscuro y claro: jerarquía del hero, buscador unificado, tarjetas escaneables, ilustración editorial y barra inferior móvil.',
+          'Implementación frontend responsive en React, TypeScript y Tailwind CSS, además del despliegue sobre Cloudflare Workers.',
+          'Integración visual y de navegación con la tienda asociada NOVA.cu y el sistema de moderación de 7 módulos.',
+        ],
+        productScope: [
+          'Las funcionalidades visibles incluyen buscador unificado con sugerencias rápidas y búsqueda avanzada, selector de provincia/municipio y filtros en listados.',
+          'Cada ficha pública muestra categoría, zona, verificación, valoración (cuando existe) y acciones de guardar o ver detalle.',
+          'El panel Admin agrupa Dashboard, Negocios, Servicios, Empleos, Reportes, Usuarios y Configuración. Las cifras visibles en la captura corresponden al catálogo inicial del entorno de producción, no a volumen comercial masivo.',
+        ],
+      },
       solution:
-        'Diseñé un directorio dual (oscuro y claro) centrado en una búsqueda unificada con sugerencias rápidas, filtros por provincia/municipio, búsqueda avanzada, perfil de usuario con favoritos y publicaciones propias, integración directa con la tienda asociada NOVA.cu y un panel de administración con 7 módulos.',
+        'Se construyó un ecosistema web en producción con portada enfocada en intención de búsqueda, vistas dedicadas por vertical, versión móvil con barra fija de 5 accesos, soporte nativo de temas claro/oscuro, conexión directa con NOVA.cu y consola administrativa de 7 módulos.',
+      uxProcess: [
+        {
+          phase: '01 · Arquitectura y flujos',
+          title: 'Simplificar la entrada antes de diseñar pantallas',
+          detail:
+            'Se definió una estructura de una sola puerta (búsqueda + zona + tres categorías visibles) para reemplazar la navegación fragmentada. Más abajo se incluye la reconstrucción conceptual de wireframes, flujos y sistema de componentes.',
+        },
+        {
+          phase: '02 · Sistema UI y temas',
+          title: 'Jerarquía dual claro/oscuro y componentes reutilizables',
+          detail:
+            'Se diseñó una paleta de alto contraste (azul eléctrico sobre grafito en oscuro y blanco limpio en claro), tarjetas consistentes para ofertas/negocios/servicios y estados claros de verificación y vigencia.',
+        },
+        {
+          phase: '03 · Implementación y edge',
+          title: 'Construcción responsive y despliegue ligero',
+          detail:
+            'Se implementó la interfaz en React, TypeScript y Tailwind CSS priorizando ergonomía móvil, y se desplegó en Cloudflare Workers para mantener una huella ligera y rápida.',
+        },
+        {
+          phase: '04 · Revisión visual en producción',
+          title: 'Ajustes sobre vistas reales (desktop, móvil y admin)',
+          detail:
+            'Se refinó el contraste entre modos claro y oscuro, el equilibrio de la barra inferior móvil de 5 accesos y la lectura tabular de KPIs y salarios en el listado de empleos y el Dashboard.',
+        },
+      ],
+      informationArchitecture: [
+        {
+          layer: 'Capa pública (descubrimiento)',
+          items: [
+            'Inicio (ubicación actual, buscador unificado, sugerencias rápidas y acceso por categoría)',
+            'Empleos (buscador + selector de zona + filtros + tarjetas con salario CUP/USD y guardado)',
+            'Negocios (locales, comida y comercios)',
+            'Servicios (técnicos, oficios y a domicilio)',
+            'Publicar y enlace a tienda asociada NOVA.cu',
+          ],
+        },
+        {
+          layer: 'Capa de usuario (cuenta)',
+          items: [
+            'Acceso desde botón Entrar en cabecera',
+            'Acción de Guardar en tarjetas de ofertas y fichas',
+            'Selector persistente de tema claro/oscuro',
+          ],
+        },
+        {
+          layer: 'Consola Admin (7 módulos)',
+          items: [
+            'Panel: Dashboard (KPIs, estado del directorio y actividad reciente)',
+            'Directorio: Negocios, Servicios, Empleos',
+            'Gestión: Reportes y Usuarios',
+            'Sistema: Configuración',
+          ],
+        },
+      ],
       userFlow: [
         {
-          step: '01 · Búsqueda directa por zona',
-          detail: 'Buscador unificado con sugerencias instantáneas, búsqueda avanzada y selector de provincia/municipio.',
+          step: '01 · Ubicación e intención',
+          detail: 'El usuario confirma su provincia/municipio arriba del hero o escribe directamente en el buscador unificado con sugerencias rápidas.',
         },
         {
-          step: '02 · Exploración verificada',
-          detail: 'Vistas dedicadas de Empleos, Negocios y Servicios con salario/experiencia, estado de verificación y filtros.',
+          step: '02 · Filtrado y comparación',
+          detail: 'Explora Empleos, Negocios o Servicios con filtros desplegables, moneda clara (CUP/USD), verificación y días de vigencia.',
         },
         {
-          step: '03 · Publicación y favoritos',
-          detail: 'Acceso desde la barra móvil para publicar anuncios, guardar favoritos y administrar fichas desde el perfil.',
+          step: '03 · Guardado o publicación',
+          detail: 'Guarda ofertas desde cada tarjeta o accede en un toque a «+ Publicar» desde la barra inferior móvil.',
         },
         {
-          step: '04 · Moderación centralizada',
-          detail: 'Panel Admin con 7 secciones (Dashboard, Negocios, Servicios, Empleos, Reportes, Usuarios y Configuración).',
+          step: '04 · Supervisión y moderación',
+          detail: 'Desde el Panel Admin se supervisan publicaciones activas, pendientes, verificadas, reportes y usuarios en una sola consola.',
         },
       ],
       designDecisions: [
         {
-          discarded: 'Tres portales separados (Empleos, Negocios, Servicios) antes de buscar',
-          chosen: 'Barra de búsqueda única con filtros combinables por categoría y municipio',
+          discarded: 'Tres portales separados antes de permitir buscar',
+          chosen: 'Buscador único con sugerencias rápidas y acceso directo a categorías',
           rationale:
-            'Quien entra llega con una intención concreta ("electricista", "dependiente", "cafetería"). Unificar la entrada evita elegir la pestaña equivocada.',
+            'Quien llega con una necesidad concreta («electricista», «dependiente», «pizza») no debe equivocarse de pestaña. Las tres categorías quedan visibles debajo como exploración secundaria.',
         },
         {
-          discarded: 'Menú hamburguesa oculto para publicar o navegar en teléfono',
-          chosen: 'Barra inferior fija de 5 accesos (Inicio, Empleos, Negocios, Servicios, Publicar)',
+          discarded: 'Menú hamburguesa oculto para navegar y publicar en móvil',
+          chosen: 'Barra inferior fija de 5 accesos con botón «+ Publicar» destacado',
           rationale:
-            'Facilita el uso con una mano en móvil y mantiene visible el botón principal de publicación en todo momento.',
+            'Mantiene las tres verticales, el inicio y la acción principal al alcance del pulgar en pantallas pequeñas, evitando clics innecesarios.',
         },
+        {
+          discarded: 'Dejar la ubicación escondida dentro de filtros avanzados',
+          chosen: 'Selector de provincia y municipio visible sobre el titular principal',
+          rationale:
+            'En un directorio local la cercanía define la utilidad de cada resultado; mostrar «La Habana · Plaza de la Revolución · Cambiar» da contexto inmediato desde el primer segundo.',
+        },
+        {
+          discarded: 'Saturar las tarjetas de empleos con descripciones extensas',
+          chosen: 'Tarjetas escaneables con salario en negrita, modalidad, verificación y vigencia',
+          rationale:
+            'Permite comparar varias ofertas en paralelo identificando rápido si pagan en CUP o USD, si son remotas/híbridas/presenciales y si están verificadas.',
+        },
+      ],
+      technicalImplementation: [
+        'Frontend modular en React, TypeScript y Tailwind CSS con sistema de tokens preparado para tema oscuro y tema claro desde una misma base de componentes.',
+        'Layout adaptable real: barra superior horizontal en escritorio y barra inferior fija ergonómica en móvil, sin desbordamiento horizontal.',
+        'Integración de la vista pública, el enlace al ecosistema comercial NOVA.cu y la consola administrativa con 7 módulos y resumen visual de estado.',
+        'Despliegue ligero sobre Cloudflare Workers, orientado a tiempos de carga ágiles en escenarios móviles con ancho de banda limitado.',
       ],
       metrics: [
         { value: '7 módulos', label: 'Consola Admin de moderación' },
@@ -191,24 +290,24 @@ const ES_CONTENT: PortfolioContent = {
       ],
       highlights: [
         {
-          title: 'Búsqueda unificada y avanzada',
+          title: 'Búsqueda unificada y geográfica',
           description:
-            'Punto de entrada único con sugerencias rápidas, filtros por provincia/municipio y navegación limpia entre Empleos, Negocios y Servicios.',
+            'Punto de entrada único con sugerencias rápidas, búsqueda avanzada y selector de provincia/municipio visible sobre el hero.',
         },
         {
-          title: 'Confianza y ecosistema conectado',
+          title: 'Señales de confianza consistentes',
           description:
-            'Indicadores de perfil verificado, reseñas por estrellas y enlace directo con la tienda asociada NOVA.cu.',
+            'Etiquetas de perfil verificado, valoración por estrellas cuando existe, moneda explícita (CUP/USD) y vigencia en días.',
         },
         {
-          title: 'Experiencia de usuario completa',
+          title: 'Dual-theme con identidad propia',
           description:
-            'Cuenta personal con favoritos, gestión de publicaciones propias, configuración de ahorro de datos y soporte claro/oscuro.',
+            'Adaptación completa entre modo oscuro y claro manteniendo jerarquía visual, legibilidad e ilustración editorial.',
         },
         {
-          title: 'Panel administrativo de 7 módulos',
+          title: 'Panel operativo integrado',
           description:
-            'KPIs en tiempo real, porcentaje de verificación, actividad reciente y moderación de reportes desde el Dashboard.',
+            'Dashboard administrativo con conteo por categoría, anillo de estado del directorio, actividad reciente y navegación de 7 módulos.',
         },
       ],
       targetAudience: [
@@ -218,41 +317,31 @@ const ES_CONTENT: PortfolioContent = {
       ],
       gallery: [
         {
-          src: encuentraPcImg,
-          alt: 'Vista web de escritorio en modo oscuro de Encuentra.cu con ilustración editorial y buscador unificado',
-          caption: 'Vista Web Escritorio (Modo oscuro) — Buscador unificado, sugerencias rápidas y acceso a NOVA.cu',
-          frame: 'desktop',
-        },
-        {
-          src: encuentraPhoneImg,
-          alt: 'Vista móvil de Encuentra.cu optimizada para teléfono con barra inferior de 5 accesos',
-          caption: 'Vista Móvil — Ergonomía a una mano con barra inferior fija (Inicio, Empleos, Negocios, Servicios, Publicar)',
-          frame: 'mobile',
-        },
-        {
-          src: encuentraAdminImg,
-          alt: 'Panel de Administración de Encuentra.cu con KPIs en vivo, porcentaje de verificación y actividad reciente',
-          caption: 'Panel Administrativo — Dashboard con KPIs en vivo, porcentaje de verificación y moderación',
-          frame: 'admin',
-        },
-        {
           src: encuentraPcLightImg,
-          alt: 'Vista web de escritorio en modo claro de Encuentra.cu mostrando consistencia visual en ambos temas',
-          caption: 'Modo Claro — Adaptación completa de contraste, ilustración y jerarquía tipográfica',
+          alt: 'Vista web de escritorio en modo claro de Encuentra.cu mostrando adaptación de contraste, tipografía e ilustración',
+          caption: 'Modo claro (Desktop) — Misma jerarquía del buscador unificado, sugerencias rápidas y tarjetas de categoría con contraste adaptado.',
           frame: 'wide',
         },
         {
           src: encuentraEmpleosImg,
           alt: 'Listado de empleos en Encuentra.cu con filtros, badges de verificado y salarios en CUP y USD',
-          caption: 'Directorio de Empleos — Tarjetas escaneables con rango salarial, modalidad, verificación y guardado rápido',
+          caption: 'Directorio de Empleos — Tarjetas escaneables con ubicación, modalidad, rango salarial (CUP/USD), verificación, vigencia y botón Guardar.',
+          frame: 'wide',
+        },
+        {
+          src: encuentraAdminImg,
+          alt: 'Panel de Administración de Encuentra.cu con menú de 7 módulos, tarjetas resumen, actividad reciente y estado del directorio',
+          caption: 'Panel Administrativo (7 módulos) — Supervisión de Negocios, Servicios, Empleos, Reportes, Usuarios y Configuración. Cifras correspondientes al catálogo inicial.',
           frame: 'wide',
         },
       ],
       results: [
-        'Sustituyó la búsqueda dispersa en grupos por un directorio indexable con filtro por provincia y municipio.',
-        'Integró descubrimiento público, gestión de perfil personal y moderación administrativa en un solo ecosistema.',
-        'Carga ligera sobre Cloudflare Workers con soporte nativo para ahorro de datos y modo claro/oscuro.',
+        'Se entregó y desplegó en producción un directorio web funcional que unifica descubrimiento de empleos, negocios y servicios por zona.',
+        'Se consolidaron tres superficies en una sola base visual coherente: portada de búsqueda, listado filtrable y consola administrativa de 7 módulos.',
+        'Se validó visualmente la paridad de interfaz en escritorio oscuro, escritorio claro y móvil con barra de navegación inferior de 5 accesos.',
       ],
+      resultsNote:
+        'Nota: no se publican cifras de tráfico, retención ni métricas de negocio porque no existen mediciones públicas verificadas en este portafolio.',
       processImages: [],
     },
     {
@@ -261,11 +350,11 @@ const ES_CONTENT: PortfolioContent = {
       title: 'NOVA Store — Tienda Online y Panel Operativo',
       category: 'E-commerce · UI/UX & Full-Stack Frontend',
       shortDescription:
-        'Marketplace de energía solar, transporte eléctrico y hogar con catálogo filtrable, reserva sin pago por adelantado, guía de compra, modo claro/oscuro y panel admin de 10 módulos con control de proveedores y liquidaciones.',
+        'Marketplace de energía solar, transporte eléctrico y hogar con catálogo filtrable, reserva sin pago por adelantado, guía de compra en 4 pasos, modo claro/oscuro y consola operativa de 10 módulos con control de proveedores y liquidaciones.',
       coverImage: novaPcImg,
       detailHeroImage: novaPcImg,
       detailHeroAlt:
-        'Vista principal de NOVA Store en escritorio con carrusel promocional, pestañas de categoría y catálogo filtrable',
+        'Vista web de escritorio en modo claro de NOVA Store con carrusel promocional, pestañas de categoría y catálogo filtrable',
       imageAlt:
         'Interfaz de NOVA Store mostrando la tienda online y el panel administrativo',
       previewScreens: {
@@ -273,14 +362,94 @@ const ES_CONTENT: PortfolioContent = {
         mobile: novaPhoneImg,
         admin: novaAdminImg,
       },
-      role: 'Product Designer & Frontend Developer',
-      timeline: 'En producción',
+      heroDesktopCaption:
+        'Vista Web Escritorio (Modo claro) — Carrusel administrable, pestañas por categoría y catálogo con filtros.',
+      heroMobileCaption: 'Móvil — Barra inferior de 3 accesos (Tienda, Carrito, Acceder).',
+      designArtifactsKey: 'nova',
+      role: 'Product Designer & Frontend / Edge Developer',
+      timeline: 'En producción (producto propio)',
       tools: ['Figma', 'React', 'TypeScript', 'Tailwind CSS', 'Cloudflare Workers'],
       liveUrl: 'https://nova.ebgcu.workers.dev',
+      context:
+        'NOVA Store surge como tienda asociada del ecosistema Encuentra.cu para resolver la venta y coordinación de equipos de energía solar, movilidad eléctrica y hogar en Cuba, donde la coordinación por chats sueltos suele provocar pérdida de pedidos, falta de cobertura clara y errores de liquidación con proveedores.',
       challenge:
-        'Los comercios locales que venden equipos de alto valor suelen perder pedidos y trazabilidad al coordinar catálogo, stock y proveedores por mensajes sueltos, generando errores de despacho y poca confianza en compradores.',
+        'Generar confianza inmediata al reservar productos de ticket alto sin exigir pago en línea por adelantado, manteniendo en una misma aplicación un escaparate editorial claro y una consola operativa capaz de controlar catálogo, roles, pedidos y comisiones multi-proveedor en USD.',
+      objectives: [
+        'Ofrecer un catálogo visual y filtrable (Accesorios, Electrodomésticos, Energía y Transporte) con paridad en modo claro y oscuro.',
+        'Explicar sin ambigüedad la reserva sin pago previo, la cobertura de envío y la validación mediante factura o ID de compra.',
+        'Centralizar pedidos, productos, categorías, carrusel, proveedores, usuarios/roles y notificaciones en una sola consola de 10 módulos.',
+        'Facilitar el cierre mensual en USD por mes de entrega (cierre días 1–5, pago días 6–10) con exportación PDF y CSV.',
+      ],
+      contribution: {
+        scopeLabel: 'Proyecto individual de extremo a extremo',
+        personal: [
+          'Definición de la arquitectura completa de e-commerce y backoffice unificando escaparate público, guía de compra y consola de 10 módulos.',
+          'Diseño UI/UX en tema claro y oscuro: carrusel promocional, ficha de producto con señales de confianza, guía de compra en 4 pasos y tabla operativa de catálogo.',
+          'Desarrollo frontend responsive en React, TypeScript y Tailwind CSS, junto al despliegue sobre Cloudflare Workers.',
+          'Diseño del flujo de reserva sin pago por adelantado y del modelo visual de estados de pedido, proveedores y liquidaciones mensuales.',
+        ],
+        productScope: [
+          'Las vistas públicas muestran carrusel administrable, filtros por categoría, ficha con cobertura de envío, política de reserva y valoraciones por producto.',
+          'La consola administrativa agrupa Panel (Dashboard, Pedidos, Métricas), Catálogo (Productos, Categorías, Carrusel), Gestión (Proveedores, Usuarios y Roles, Notificaciones) y Configuración (Mantenimiento).',
+          'Los datos visibles en las capturas (26 productos activos, 1 pedido en estado Procesado y $0.00 en comisiones) reflejan el estado inicial del entorno desplegado, no métricas comerciales de ventas.',
+        ],
+      },
       solution:
-        'Unifiqué escaparate editorial, flujo de reserva transparente (sin cobro adelantado) y consola administrativa completa de 10 módulos con soporte claro/oscuro, roles, métricas de comisiones, gestión de proveedores, cierres mensuales y exportación PDF/CSV.',
+        'Se construyó una aplicación web unificada en producción que combina escaparate editorial dual-theme, ficha de producto enfocada en confianza, Guía de Compra en 4 pasos y consola administrativa de 10 módulos preparada para gestión multi-proveedor y cierres mensuales.',
+      uxProcess: [
+        {
+          phase: '01 · Arquitectura y flujos',
+          title: 'Diseñar confianza antes que checkout clásico',
+          detail:
+            'Se estructuró el recorrido en cuatro pasos explícitos (catálogo, datos, llamada de confirmación e ID de factura) en lugar de forzar un pago con tarjeta. Debajo se muestra la reconstrucción conceptual de wireframes, flujo y sistema UI.',
+        },
+        {
+          phase: '02 · Sistema UI y temas',
+          title: 'Escaparate editorial claro/oscuro y estados de pedido',
+          detail:
+            'Se creó una paleta de alto contraste (azul eléctrico/cian sobre blanco editorial y grafito oscuro), con semántica clara para política de confianza (verde/teal), urgencia de stock (ámbar) y estados de órdenes.',
+        },
+        {
+          phase: '03 · Implementación y edge',
+          title: 'SPA unificada con navegación adaptable y despliegue ligero',
+          detail:
+            'Se implementó la tienda y el panel administrativo bajo una misma base React/TypeScript/Tailwind CSS, con barra inferior de 3 accesos en móvil y despliegue serverless en Cloudflare Workers.',
+        },
+        {
+          phase: '04 · Revisión visual en producción',
+          title: 'Ajustes de escaneabilidad en fichas y tablas',
+          detail:
+            'Se refinaron los bloques de cobertura/reserva dentro de la ficha de producto, el paso 4 destacado en la Guía de Compra y la legibilidad de columnas en la tabla de productos y KPIs del Dashboard.',
+        },
+      ],
+      informationArchitecture: [
+        {
+          layer: 'Escaparate público',
+          items: [
+            'Inicio (carrusel administrable, pestañas Todos, Accesorios, Electrodomésticos, Energía y Transporte; búsqueda, filtros y ordenamiento)',
+            'Ficha de producto (precio USD, valoración, vendedor/zona, cobertura de envío, política sin pago previo, cantidad y alerta de stock)',
+            'Guía de Compra (onboarding transparente en 4 pasos)',
+            'Carrito de reservas y acceso de usuario',
+          ],
+        },
+        {
+          layer: 'Capa de usuario (cuenta)',
+          items: [
+            'Acceso desde cabecera (Acceder / Cuenta) y barra inferior móvil (Tienda, Carrito, Acceder)',
+            'Valoraciones rápidas (👍/👎) y acción Compartir en fichas',
+            'Notificaciones y selector persistente claro/oscuro',
+          ],
+        },
+        {
+          layer: 'Consola Admin (10 módulos)',
+          items: [
+            'Panel: Dashboard, Pedidos y Métricas (cierre días 1–5 · pago días 6–10)',
+            'Catálogo: Productos (tabla con proveedor, entrega, precio USD y visibilidad), Categorías y Carrusel',
+            'Gestión: Proveedores, Usuarios y Roles, Notificaciones',
+            'Configuración: Mantenimiento y acceso directo «Ver tienda»',
+          ],
+        },
+      ],
       userFlow: [
         {
           step: '01 · Catálogo y detalle',
@@ -312,9 +481,27 @@ const ES_CONTENT: PortfolioContent = {
           rationale:
             'Se adapta al contexto real de compra en Cuba, reduciendo fricción y abandono en productos de ticket alto.',
         },
+        {
+          discarded: 'Ocultar restricciones de envío hasta el paso final del carrito',
+          chosen: 'Reglas de entrega y cobertura visibles dentro de cada ficha de producto',
+          rationale:
+            'Mostrar «Solo envío a domicilio» y la cobertura regional junto al botón de añadir evita cancelaciones tardías por expectativas erróneas.',
+        },
+        {
+          discarded: 'Hojas de cálculo externas para calcular comisiones por proveedor',
+          chosen: 'Panel con filtro «Todos los Proveedores», ciclo de cierre (días 1–5) y pago (días 6–10)',
+          rationale:
+            'Centraliza el seguimiento de pedidos entregados, la visibilidad del catálogo y la liquidación mensual en USD en una sola interfaz.',
+        },
+      ],
+      technicalImplementation: [
+        'Frontend modular en React, TypeScript y Tailwind CSS con sistema dual-theme (claro/oscuro) compartido entre escaparate y consola operativa.',
+        'Layout responsive real: navegación horizontal en escritorio y barra inferior fija de 3 accesos en móvil (Tienda, Carrito, Acceder).',
+        'Consola administrativa de 10 módulos con tabla filtrable por proveedor/estado, indicadores tabulares en USD y soporte de exportación PDF/CSV.',
+        'Despliegue serverless sobre Cloudflare Workers e integración directa como tienda asociada dentro de Encuentra.cu.',
       ],
       metrics: [
-        { value: '10 módulos', label: 'Panel Admin completo' },
+        { value: '10 módulos', label: 'Consola Admin operativa' },
         { value: 'Multi-prov.', label: 'Control de proveedores y comisiones' },
         { value: 'PDF / CSV', label: 'Exportación y facturas de cierre' },
         { value: '2 temas', label: 'Modo claro y oscuro nativo' },
@@ -348,53 +535,43 @@ const ES_CONTENT: PortfolioContent = {
       ],
       gallery: [
         {
-          src: novaPcImg,
-          alt: 'Vista web de escritorio en modo claro de NOVA Store con carrusel hero y catálogo de 26 productos',
-          caption: 'Vista Web Escritorio (Modo claro) — Carrusel administrable, pestañas limpias y catálogo con filtros',
-          frame: 'desktop',
-        },
-        {
-          src: novaPhoneImg,
-          alt: 'Vista móvil de NOVA Store con barra de navegación inferior para Tienda, Carrito y Acceder',
-          caption: 'Vista Móvil — Navegación inferior ergonómica y cuadrícula táctil optimizada',
-          frame: 'mobile',
-        },
-        {
-          src: novaAdminImg,
-          alt: 'Panel General de Administración de NOVA Store con KPIs de pedidos, comisiones y barra lateral de 10 módulos',
-          caption: 'Panel Administrativo — Resumen de comisiones en USD, flujo de pedidos y 10 módulos de gestión',
-          frame: 'admin',
-        },
-        {
-          src: novaAdminProductsImg,
-          alt: 'Tabla de gestión de productos de NOVA Store con miniaturas, proveedor, envío, precio en USD y visibilidad',
-          caption: 'Gestión de Catálogo — Control de productos, precios USD, proveedor, visibilidad y valoraciones',
-          frame: 'admin',
-        },
-        {
           src: novaPcDarkImg,
           alt: 'Vista web de escritorio en modo oscuro de NOVA Store mostrando consistencia en tema oscuro',
-          caption: 'Modo Oscuro — Contraste y jerarquía preservados en toda la experiencia comercial',
+          caption: 'Modo Oscuro (Desktop) — Misma jerarquía editorial del carrusel y pestañas de catálogo preservando contraste.',
           frame: 'wide',
         },
         {
           src: novaDetailImg,
           alt: 'Ficha de detalle de producto en NOVA Store con precio, modalidad de envío y reserva sin pago previo',
-          caption: 'Ficha de Producto — Cobertura de entrega, reserva sin pago adelantado y alerta de stock',
+          caption: 'Ficha de Producto — Cobertura de entrega, vendedor/zona, reserva sin pago adelantado, selector de cantidad y alerta de stock.',
           frame: 'wide',
         },
         {
           src: novaGuiaImg,
           alt: 'Guía de Compra en 4 pasos de NOVA Store explicando el proceso de reserva y confirmación',
-          caption: 'Guía de Compra — Onboarding transparente en 4 pasos para generar confianza en la reserva',
+          caption: 'Guía de Compra (4 pasos) — Onboarding transparente con énfasis visual en el paso 4 (presentar factura o ID de compra).',
+          frame: 'wide',
+        },
+        {
+          src: novaAdminImg,
+          alt: 'Panel General de Administración de NOVA Store con KPIs de pedidos, comisiones y barra lateral de 10 módulos',
+          caption: 'Panel Administrativo (10 módulos) — Ciclo de cierre en USD (días 1–5), flujo de pedidos y estado inicial del entorno desplegado.',
+          frame: 'wide',
+        },
+        {
+          src: novaAdminProductsImg,
+          alt: 'Tabla de gestión de productos de NOVA Store con miniaturas, proveedor, envío, precio en USD y visibilidad',
+          caption: 'Gestión de Catálogo — Tabla operativa con miniaturas, proveedor, modalidad de envío, precio USD, visibilidad y valoraciones.',
           frame: 'wide',
         },
       ],
       results: [
-        'Unificó escaparate comercial, guía de compra y backoffice multi-proveedor en una sola aplicación serverless.',
-        'Permitió gestionar catálogo, estados de pedidos y liquidaciones mensuales con exportación directa a PDF y CSV.',
-        'Integrada directamente con Encuentra.cu como tienda asociada del ecosistema.',
+        'Unificó escaparate comercial, guía de compra y backoffice multi-proveedor en una sola aplicación desplegada en producción.',
+        'Permitió gestionar catálogo, estados de pedidos y liquidaciones mensuales con soporte para exportación PDF y CSV.',
+        'Quedó integrada directamente dentro de Encuentra.cu como tienda asociada del ecosistema.',
       ],
+      resultsNote:
+        'Nota: los 26 productos y el pedido mostrados en las capturas corresponden al estado inicial del entorno de producción; no se publican métricas de ventas, tráfico ni conversión no verificadas.',
       processImages: [],
     },
     {
@@ -859,13 +1036,13 @@ const EN_CONTENT: PortfolioContent = {
     {
       id: 'encuentra-cu',
       title: 'Encuentra.cu — Jobs, Businesses & Services Directory',
-      category: 'Digital Product · UX & Cloudflare Workers',
+      category: 'Digital Product · UX, UI & Cloudflare Workers',
       shortDescription:
-        'Live unified search and local directory for Cuba centralizing jobs, businesses, and verified services by province and municipality, integrated with NOVA.cu, dark/light themes, and a real-time moderation console.',
+        'Live local directory and unified search for Cuba centralizing jobs, businesses, and services by province and municipality, with dark/light themes, NOVA.cu integration, and a moderation console.',
       coverImage: encuentraPcImg,
       detailHeroImage: encuentraPcImg,
       detailHeroAlt:
-        'Desktop web view of Encuentra.cu with custom illustration, unified search bar, and Jobs, Businesses & Services navigation',
+        'Desktop dark mode view of Encuentra.cu with location selector, editorial illustration, unified search bar, and primary navigation',
       imageAlt:
         'Desktop view of Encuentra.cu showing unified search and directory for jobs, businesses, and services',
       previewScreens: {
@@ -873,47 +1050,146 @@ const EN_CONTENT: PortfolioContent = {
         mobile: encuentraPhoneImg,
         admin: encuentraAdminImg,
       },
-      role: 'Product Designer & Frontend / Serverless Developer',
-      timeline: 'In production',
+      heroDesktopCaption:
+        'Desktop Web (Dark Mode) — Location selector, unified search, and primary directory navigation.',
+      heroMobileCaption: 'Mobile — Fixed 5-item bottom bar.',
+      designArtifactsKey: 'encuentra',
+      role: 'Product Designer & Frontend / Edge Developer',
+      timeline: 'In production (independent product)',
       tools: ['Figma', 'React', 'TypeScript', 'Tailwind CSS', 'Cloudflare Workers'],
       liveUrl: 'https://encuentralo.ebgcu.workers.dev',
       featured: true,
       status: 'live',
+      context:
+        'Encuentra.cu was created as an independent product addressing the local search reality in Cuba, where job offers, small businesses, and skilled trades circulate across informal chat groups without structure, reliable geographic filtering, or mobile-friendly browsing on constrained networks.',
       challenge:
-        'Finding a job, a reliable technician, or a nearby business in Cuba meant scrolling through scattered social groups with no filters or verification. The challenge was answering "what do you need to find today?" in seconds, even on constrained mobile networks.',
+        'Answer "what do you need to find today?" in seconds from a single entry point—without forcing users to guess whether their query belongs to jobs, businesses, or services—while surfacing visible trust cues (exact location, verification state, and currency) without visual clutter.',
+      objectives: [
+        'Unify jobs, businesses, and services behind one search entry filtered by province and municipality.',
+        'Ensure comfortable one-handed mobile navigation with publishing always within thumb reach.',
+        'Communicate trust through scannable cards featuring verification state, currency (CUP/USD), and listing validity.',
+        'Provide an integrated admin console to oversee listings, reports, and user accounts.',
+      ],
+      contribution: {
+        scopeLabel: 'Independent end-to-end project',
+        personal: [
+          'Defined the information architecture unifying three verticals (Jobs, Businesses, and Services) plus the admin console.',
+          'Designed the dark and light UI/UX system: hero hierarchy, unified search bar, scannable cards, editorial illustration, and mobile bottom bar.',
+          'Built the responsive frontend in React, TypeScript, and Tailwind CSS and deployed it on Cloudflare Workers.',
+          'Connected visual navigation to partner storefront NOVA.cu and the 7-module moderation panel.',
+        ],
+        productScope: [
+          'Visible product features include unified search with quick suggestions and advanced search, province/municipality selection, and listing filters.',
+          'Each public card displays category, locality, verification badge, rating (when present), and save/view actions.',
+          'The Admin console groups Dashboard, Businesses, Services, Jobs, Reports, Users, and Settings. Figures visible in the screenshot reflect the initial production catalog, not commercial traffic volume.',
+        ],
+      },
       solution:
-        'I designed a dual-theme (dark & light) directory anchored by unified search with quick suggestions, province/municipality filters, advanced search, user profiles with favorites and listings, direct integration with partner store NOVA.cu, and a 7-module admin panel.',
+        'Built a live web ecosystem featuring an intent-focused homepage, dedicated vertical views, a mobile layout with a fixed 5-item bottom bar, native dark/light modes, direct linking to NOVA.cu, and a 7-module admin console.',
+      uxProcess: [
+        {
+          phase: '01 · Architecture & flows',
+          title: 'Simplifying entry before polishing screens',
+          detail:
+            'Mapped a single-door entry (search + location + three visible categories) to replace fragmented group browsing. Reconstructed wireframes, UX flow, and the component system are presented below.',
+        },
+        {
+          phase: '02 · UI system & dual theme',
+          title: 'Dark/light hierarchy and reusable components',
+          detail:
+            'Crafted a high-contrast palette (electric blue on graphite in dark mode and crisp white in light mode), consistent cards across verticals, and unmistakable verification and validity states.',
+        },
+        {
+          phase: '03 · Implementation & edge',
+          title: 'Responsive build and lightweight deployment',
+          detail:
+            'Implemented the UI with React, TypeScript, and Tailwind CSS prioritizing mobile ergonomics, deployed on Cloudflare Workers for a lean edge footprint.',
+        },
+        {
+          phase: '04 · Live visual review',
+          title: 'Refinement across desktop, mobile, and admin views',
+          detail:
+            'Polished contrast parity across both themes, balance of the 5-action mobile bottom bar, and tabular readability of salaries and Dashboard KPIs.',
+        },
+      ],
+      informationArchitecture: [
+        {
+          layer: 'Public layer (discovery)',
+          items: [
+            'Home (current location, unified search, quick suggestions, and category entry cards)',
+            'Jobs (search + zone selector + filters + CUP/USD salary cards with quick save)',
+            'Businesses (shops, food, and local venues)',
+            'Services (technicians, trades, and home services)',
+            'Publish action and partner link to NOVA.cu',
+          ],
+        },
+        {
+          layer: 'User layer (account)',
+          items: [
+            'Header sign-in entry (Entrar)',
+            'Save action on job and directory cards',
+            'Persistent dark/light theme switcher',
+          ],
+        },
+        {
+          layer: 'Admin console (7 modules)',
+          items: [
+            'Panel: Dashboard (summary counts, directory health gauge, recent activity)',
+            'Directory: Businesses, Services, Jobs',
+            'Management: Reports and Users',
+            'System: Settings',
+          ],
+        },
+      ],
       userFlow: [
         {
-          step: '01 · Direct local search',
-          detail: 'Unified search with instant suggestions, advanced search, and province/municipality selector.',
+          step: '01 · Location & intent',
+          detail: 'Users confirm their province/municipality above the hero or type directly into the unified search with quick suggestions.',
         },
         {
-          step: '02 · Verified browsing',
-          detail: 'Dedicated Jobs, Businesses, and Services views with pay/experience details, verification badges, and filters.',
+          step: '02 · Filter & compare',
+          detail: 'Browse Jobs, Businesses, or Services with collapsible filters, explicit currency (CUP/USD), verification, and validity days.',
         },
         {
-          step: '03 · Publish & save',
-          detail: 'One-tap mobile bottom bar access to publish listings, save favorites, and manage posts from the profile.',
+          step: '03 · Save or publish',
+          detail: 'Bookmark listings from any card or jump directly to "+ Publish" from the fixed mobile bottom bar.',
         },
         {
-          step: '04 · Centralized moderation',
-          detail: 'Admin console with 7 modules (Dashboard, Businesses, Services, Jobs, Reports, Users, and Settings).',
+          step: '04 · Oversight & moderation',
+          detail: 'The Admin panel tracks active, pending, verified listings, reports, and user accounts from one console.',
         },
       ],
       designDecisions: [
         {
-          discarded: 'Three separate portals (Jobs, Businesses, Services) prior to searching',
-          chosen: 'Single global search bar with combinable category and municipality filters',
+          discarded: 'Three separate portals before allowing search',
+          chosen: 'Single search bar with quick suggestions and secondary category cards',
           rationale:
-            'Users arrive with an intent ("electrician", "clerk", "cafe"). Unifying entry prevents wrong-tab friction.',
+            'Users arriving with a concrete need ("electrician", "clerk", "pizza") should not risk picking the wrong tab. Categories remain visible directly below for browsing.',
         },
         {
-          discarded: 'Hidden hamburger drawer for publishing or switching categories on mobile',
-          chosen: 'Fixed 5-item bottom bar (Home, Jobs, Businesses, Services, Publish)',
+          discarded: 'Hidden hamburger drawer for mobile navigation and publishing',
+          chosen: 'Fixed 5-item bottom bar highlighting "+ Publish"',
           rationale:
-            'Supports one-handed mobile browsing and keeps the primary publish CTA always within reach.',
+            'Keeps all three verticals, Home, and the primary publishing CTA within thumb reach on phones.',
         },
+        {
+          discarded: 'Burying location controls inside advanced filters',
+          chosen: 'Province/municipality selector placed visibly above the headline',
+          rationale:
+            'In a local directory, proximity determines relevance; showing the active zone with one-click change establishes context immediately.',
+        },
+        {
+          discarded: 'Dense paragraphs on job cards',
+          chosen: 'Scannable cards leading with bold salary, work mode, verification, and validity',
+          rationale:
+            'Helps candidates compare offers rapidly across CUP/USD pay, remote/hybrid/on-site mode, and verification status.',
+        },
+      ],
+      technicalImplementation: [
+        'Modular frontend in React, TypeScript, and Tailwind CSS using shared tokens supporting both dark and light modes from one component base.',
+        'Adaptive responsive shell: horizontal top nav on desktop and ergonomic fixed bottom bar on mobile with zero horizontal overflow.',
+        'Integrated public discovery, partner storefront link (NOVA.cu), and a 7-module admin panel with visual status breakdown.',
+        'Lightweight Cloudflare Workers deployment tailored for fast loads on constrained mobile connections.',
       ],
       metrics: [
         { value: '7 modules', label: 'Moderation Admin console' },
@@ -923,24 +1199,24 @@ const EN_CONTENT: PortfolioContent = {
       ],
       highlights: [
         {
-          title: 'Unified & advanced search',
+          title: 'Unified geographic search',
           description:
-            'Single entry point with quick suggestions, province/municipality filters, and clean navigation across Jobs, Businesses, and Services.',
+            'Single search bar with quick suggestions, advanced search, and a visible province/municipality selector above the hero.',
         },
         {
-          title: 'Trust & connected ecosystem',
+          title: 'Consistent trust signals',
           description:
-            'Verified-profile indicators, star ratings, and direct linking to partner storefront NOVA.cu.',
+            'Verified badges, star ratings when present, explicit currency (CUP/USD), and validity countdown in days.',
         },
         {
-          title: 'Complete user account UX',
+          title: 'Cohesive dual-theme UI',
           description:
-            'Personal profile with favorites, listing management, data-saver preferences, and dark/light modes.',
+            'Full parity between dark and light themes preserving hierarchy, contrast, and editorial illustration.',
         },
         {
-          title: '7-module admin dashboard',
+          title: 'Integrated admin console',
           description:
-            'Real-time KPIs, verification percentage, recent activity feed, and report moderation from one console.',
+            'Summary dashboard with category counts, directory status gauge, recent activity feed, and 7-module navigation.',
         },
       ],
       targetAudience: [
@@ -950,41 +1226,31 @@ const EN_CONTENT: PortfolioContent = {
       ],
       gallery: [
         {
-          src: encuentraPcImg,
-          alt: 'Desktop dark mode view of Encuentra.cu with editorial illustration and unified search',
-          caption: 'Desktop Web (Dark Mode) — Unified search, quick suggestions, and NOVA.cu partner link',
-          frame: 'desktop',
-        },
-        {
-          src: encuentraPhoneImg,
-          alt: 'Mobile web view of Encuentra.cu with fixed 5-action bottom tab bar',
-          caption: 'Mobile View — One-handed ergonomics with fixed bottom bar (Home, Jobs, Businesses, Services, Publish)',
-          frame: 'mobile',
-        },
-        {
-          src: encuentraAdminImg,
-          alt: 'Encuentra.cu admin panel showing live KPIs, verification rate, and recent directory activity',
-          caption: 'Admin Panel — Live KPIs, verification rate gauge, and moderation feed',
-          frame: 'admin',
-        },
-        {
           src: encuentraPcLightImg,
-          alt: 'Desktop light mode view of Encuentra.cu showcasing full dual-theme visual consistency',
-          caption: 'Light Mode — Full contrast, illustration, and typographic hierarchy adaptation',
+          alt: 'Desktop light mode view of Encuentra.cu showcasing full contrast, typography, and illustration parity',
+          caption: 'Light Mode (Desktop) — Identical unified search hierarchy, quick suggestions, and category cards adapted for daylight contrast.',
           frame: 'wide',
         },
         {
           src: encuentraEmpleosImg,
           alt: 'Encuentra.cu Jobs directory listing with filters, verified badges, and CUP/USD salaries',
-          caption: 'Jobs Directory — Scannable cards with salary range, work mode, verification, and quick save',
+          caption: 'Jobs Directory — Scannable cards showing locality, work mode, salary range (CUP/USD), verification, validity days, and quick save.',
+          frame: 'wide',
+        },
+        {
+          src: encuentraAdminImg,
+          alt: 'Encuentra.cu admin panel with 7-module sidebar, summary cards, recent activity feed, and directory status gauge',
+          caption: 'Admin Panel (7 modules) — Oversight for Businesses, Services, Jobs, Reports, Users, and Settings. Figures reflect the initial catalog.',
           frame: 'wide',
         },
       ],
       results: [
-        'Replaced scattered social-group searches with an indexable directory filtered by province and municipality.',
-        'Unified public discovery, personal profile management, and admin moderation in one ecosystem.',
-        'Fast Cloudflare Workers footprint with built-in data-saver preferences and dual-theme UI.',
+        'Shipped and deployed a live web directory unifying jobs, businesses, and services filtered by location.',
+        'Consolidated three surfaces inside one visual system: search homepage, filterable listing, and 7-module admin console.',
+        'Visually verified interface parity across dark desktop, light desktop, and mobile with the 5-item bottom bar.',
       ],
+      resultsNote:
+        'Note: traffic, retention, and business-growth metrics are intentionally omitted because no verified public analytics exist in this portfolio.',
       processImages: [],
     },
     {
@@ -993,11 +1259,11 @@ const EN_CONTENT: PortfolioContent = {
       title: 'NOVA Store — Online Store & Operations Panel',
       category: 'E-commerce · UI/UX & Full-Stack Frontend',
       shortDescription:
-        'Solar energy, electric mobility, and home marketplace featuring filterable catalog, no-prepayment reservations, buying guide, dark/light themes, and a 10-module admin console with supplier tracking and settlements.',
+        'Solar energy, electric mobility, and home marketplace featuring filterable catalog, no-prepayment reservations, a 4-step buying guide, dark/light themes, and a 10-module admin console with supplier tracking and settlements.',
       coverImage: novaPcImg,
       detailHeroImage: novaPcImg,
       detailHeroAlt:
-        'Desktop view of NOVA Store featuring promotional hero carousel, category tabs, and filterable product catalog',
+        'Desktop light mode view of NOVA Store featuring promotional hero carousel, category tabs, and filterable product catalog',
       imageAlt:
         'NOVA Store interface displaying the online storefront and admin dashboard',
       previewScreens: {
@@ -1005,14 +1271,94 @@ const EN_CONTENT: PortfolioContent = {
         mobile: novaPhoneImg,
         admin: novaAdminImg,
       },
-      role: 'Product Designer & Frontend Developer',
-      timeline: 'In production',
+      heroDesktopCaption:
+        'Desktop Web (Light Mode) — Managed carousel, category tabs, and filterable catalog.',
+      heroMobileCaption: 'Mobile — Fixed 3-item bottom bar (Store, Cart, Sign in).',
+      designArtifactsKey: 'nova',
+      role: 'Product Designer & Frontend / Edge Developer',
+      timeline: 'In production (independent product)',
       tools: ['Figma', 'React', 'TypeScript', 'Tailwind CSS', 'Cloudflare Workers'],
       liveUrl: 'https://nova.ebgcu.workers.dev',
+      context:
+        'NOVA Store was built as the partner storefront of Encuentra.cu to handle higher-ticket solar energy, electric mobility, and home appliance sales in Cuba—replacing fragmented chat coordination that causes lost orders, unclear delivery rules, and manual supplier accounting errors.',
       challenge:
-        'Local merchants selling higher-ticket items often lose orders and traceability by managing catalogs, stock, and suppliers through scattered chats, causing fulfillment errors and low buyer confidence.',
+        'Build immediate trust for high-ticket reservations without requiring upfront online card payments, while unifying an editorial storefront and a full backoffice console managing catalog, roles, order lifecycles, and multi-supplier USD commissions.',
+      objectives: [
+        'Deliver a visual, filterable catalog (Accessories, Appliances, Energy, and Transport) with full light/dark mode parity.',
+        'Explain the no-prepayment reservation policy, delivery coverage, and invoice-ID verification unambiguously.',
+        'Consolidate orders, products, categories, carousel, suppliers, users/roles, and notifications into a single 10-module console.',
+        'Support monthly USD settlement cycles (closing days 1–5, payout days 6–10) with PDF and CSV exports.',
+      ],
+      contribution: {
+        scopeLabel: 'Independent end-to-end project',
+        personal: [
+          'Defined the full e-commerce and backoffice architecture unifying storefront, buying guide, and 10-module admin console.',
+          'Designed the dark and light UI/UX system: promotional carousel, trust-focused product detail page, 4-step buying guide, and catalog management table.',
+          'Built the responsive frontend in React, TypeScript, and Tailwind CSS and deployed it on Cloudflare Workers.',
+          'Shaped the no-prepayment reservation flow and visual status model for orders, suppliers, and monthly closing.',
+        ],
+        productScope: [
+          'Public views include the managed carousel, category filtering, product detail page with delivery rules, reservation policy, and ratings.',
+          'The Admin console groups Panel (Dashboard, Orders, Metrics), Catalog (Products, Categories, Carousel), Management (Suppliers, Users & Roles, Notifications), and Settings (Maintenance).',
+          'Counts shown in the screenshots (26 active products, 1 processed order, and $0.00 commissions) represent the initial deployed environment state, not commercial sales volume.',
+        ],
+      },
       solution:
-        'I combined an editorial storefront, a transparent reservation flow (no upfront payment), and a 10-module admin console with light/dark modes, role-based access, commission metrics, supplier settlements, monthly closing, and PDF/CSV exports.',
+        'Built a unified production web app combining a dual-theme editorial storefront, trust-first product pages, a 4-step Buying Guide, and a 10-module operations console for multi-supplier tracking and monthly settlements.',
+      uxProcess: [
+        {
+          phase: '01 · Architecture & flows',
+          title: 'Designing trust before a classic checkout',
+          detail:
+            'Mapped an explicit four-step reservation journey (catalog, details, phone confirmation, invoice ID) instead of forcing upfront card payment. Reconstructed wireframes, UX flow, and component tokens are shown below.',
+        },
+        {
+          phase: '02 · UI system & dual theme',
+          title: 'Editorial storefront and clear order-state semantics',
+          detail:
+            'Crafted a high-contrast dual-theme palette (sky/electric blue on editorial white and dark graphite), pairing teal trust badges, amber stock/invoice highlights, and unmistakable order status chips.',
+        },
+        {
+          phase: '03 · Implementation & edge',
+          title: 'Unified SPA with adaptive navigation and edge hosting',
+          detail:
+            'Built storefront and backoffice on one shared React/TypeScript/Tailwind codebase with a 3-item mobile bottom bar and lightweight Cloudflare Workers deployment.',
+        },
+        {
+          phase: '04 · Live visual review',
+          title: 'Refining scanability on product pages and tables',
+          detail:
+            'Polished delivery/policy blocks on product detail pages, the highlighted step 4 card in the Buying Guide, and tabular alignment across the catalog table and Dashboard KPIs.',
+        },
+      ],
+      informationArchitecture: [
+        {
+          layer: 'Public storefront',
+          items: [
+            'Home (managed hero carousel, All, Accessories, Appliances, Energy, and Transport tabs; search, filters, and sort)',
+            'Product detail (USD price, ratings, seller/locality, delivery coverage, no-prepayment policy, quantity, and stock alert)',
+            'Buying Guide (transparent 4-step onboarding)',
+            'Reservation cart and account sign-in entry',
+          ],
+        },
+        {
+          layer: 'User layer (account)',
+          items: [
+            'Header sign-in (Acceder / Cuenta) and fixed 3-item mobile bar (Store, Cart, Sign in)',
+            'Quick likes/dislikes and share action on product pages',
+            'Notifications bell and persistent light/dark switcher',
+          ],
+        },
+        {
+          layer: 'Admin console (10 modules)',
+          items: [
+            'Panel: Dashboard, Orders, and Metrics (closing days 1–5 · payout days 6–10)',
+            'Catalog: Products (table with supplier, delivery, USD price, and visibility), Categories, and Carousel',
+            'Management: Suppliers, Users & Roles, and Notifications',
+            'Settings: Maintenance and quick "View store" jump',
+          ],
+        },
+      ],
       userFlow: [
         {
           step: '01 · Browse & product detail',
@@ -1036,7 +1382,7 @@ const EN_CONTENT: PortfolioContent = {
           discarded: 'Separate apps for public storefront and backoffice',
           chosen: 'Unified SPA with role-gated admin routes and cohesive dual-theme styling',
           rationale:
-            'Shares visual tokens, navigation, and catalog state — reducing maintenance and sync errors.',
+            'Shares visual tokens, navigation, and catalog state—reducing maintenance and sync errors.',
         },
         {
           discarded: 'Traditional checkout requiring upfront online card payment',
@@ -1044,6 +1390,24 @@ const EN_CONTENT: PortfolioContent = {
           rationale:
             'Matches real local purchasing behavior in Cuba and lowers abandonment on high-ticket goods.',
         },
+        {
+          discarded: 'Hiding delivery coverage until the final cart step',
+          chosen: 'Delivery mode and coverage displayed visibly on each product detail page',
+          rationale:
+            'Surfacing "delivery only" and regional coverage next to the add-to-cart CTA prevents late cancellations from mismatched expectations.',
+        },
+        {
+          discarded: 'External spreadsheets for supplier commission tracking',
+          chosen: 'Admin dashboard with supplier filter, closing cycle (days 1–5), and payout window (days 6–10)',
+          rationale:
+            'Centralizes delivered orders, catalog visibility, and monthly USD settlements inside one operational view.',
+        },
+      ],
+      technicalImplementation: [
+        'Modular React, TypeScript, and Tailwind CSS codebase sharing dual-theme (light/dark) tokens across storefront and admin.',
+        'Adaptive responsive shell: horizontal desktop navbar and fixed 3-item mobile bottom bar (Store, Cart, Sign in).',
+        '10-module admin console featuring supplier/status table filtering, tabular USD metrics, and PDF/CSV export support.',
+        'Serverless Cloudflare Workers deployment linked directly inside Encuentra.cu as the ecosystem partner storefront.',
       ],
       metrics: [
         { value: '10 modules', label: 'Complete Admin console' },
@@ -1080,53 +1444,43 @@ const EN_CONTENT: PortfolioContent = {
       ],
       gallery: [
         {
-          src: novaPcImg,
-          alt: 'Desktop light mode view of NOVA Store with hero carousel and 26-product catalog',
-          caption: 'Desktop Web (Light Mode) — Managed carousel, clean category tabs, and filterable catalog',
-          frame: 'desktop',
-        },
-        {
-          src: novaPhoneImg,
-          alt: 'Mobile view of NOVA Store with bottom navigation bar for Store, Cart, and Account',
-          caption: 'Mobile View — Ergonomic bottom navigation and touch-friendly product grid',
-          frame: 'mobile',
-        },
-        {
-          src: novaAdminImg,
-          alt: 'NOVA Store Admin Dashboard with order KPIs, commission summary, and 10-module sidebar',
-          caption: 'Admin Panel — USD commission tracking, order-flow gauge, and 10 operational modules',
-          frame: 'admin',
-        },
-        {
-          src: novaAdminProductsImg,
-          alt: 'NOVA Store catalog management table showing thumbnails, supplier, delivery, USD price, and visibility',
-          caption: 'Catalog Management — Products, USD pricing, supplier assignment, visibility, and ratings',
-          frame: 'admin',
-        },
-        {
           src: novaPcDarkImg,
           alt: 'Desktop dark mode view of NOVA Store showing cohesive dark-theme contrast',
-          caption: 'Dark Mode — Consistent contrast and hierarchy across the storefront',
+          caption: 'Dark Mode (Desktop) — Identical carousel and catalog tab hierarchy preserving full contrast.',
           frame: 'wide',
         },
         {
           src: novaDetailImg,
           alt: 'Product detail view in NOVA Store with price, delivery rules, and no-prepayment reservation',
-          caption: 'Product Detail — Delivery coverage, no-prepayment reservation, and live stock indicator',
+          caption: 'Product Detail — Delivery coverage, seller/locality, no-prepayment reservation, quantity stepper, and stock alert.',
           frame: 'wide',
         },
         {
           src: novaGuiaImg,
           alt: '4-step Buying Guide page on NOVA Store explaining reservation and confirmation',
-          caption: 'Buying Guide — Transparent 4-step onboarding to build trust before reserving',
+          caption: 'Buying Guide (4 steps) — Transparent onboarding emphasizing step 4 (present invoice or purchase ID).',
+          frame: 'wide',
+        },
+        {
+          src: novaAdminImg,
+          alt: 'NOVA Store Admin Dashboard with order KPIs, commission summary, and 10-module sidebar',
+          caption: 'Admin Panel (10 modules) — USD closing cycle (days 1–5), order-flow gauge, and initial deployed environment state.',
+          frame: 'wide',
+        },
+        {
+          src: novaAdminProductsImg,
+          alt: 'NOVA Store catalog management table showing thumbnails, supplier, delivery, USD price, and visibility',
+          caption: 'Catalog Management — Operational table with thumbnails, supplier, delivery mode, USD pricing, visibility, and ratings.',
           frame: 'wide',
         },
       ],
       results: [
-        'Unified commercial storefront, buying guide, and multi-supplier backoffice in one serverless app.',
-        'Streamlined catalog management, order statuses, and monthly supplier settlements with PDF/CSV exports.',
-        'Directly linked inside Encuentra.cu as the ecosystem’s partner store.',
+        'Unified commercial storefront, buying guide, and multi-supplier backoffice in one production web app.',
+        'Streamlined catalog management, order statuses, and monthly supplier settlements with PDF/CSV export support.',
+        'Integrated directly inside Encuentra.cu as the ecosystem partner storefront.',
       ],
+      resultsNote:
+        'Note: the 26 products and 1 order visible in the screenshots reflect the initial deployed environment; unverified sales, traffic, or conversion metrics are intentionally omitted.',
       processImages: [],
     },
     {
