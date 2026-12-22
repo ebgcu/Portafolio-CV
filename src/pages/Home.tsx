@@ -244,7 +244,7 @@ export default function Home({ theme }: HomeProps) {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setProjectFilter(tab.id)}
-                    className={`-mb-px cursor-pointer border-b-2 pb-2.5 text-sm font-semibold whitespace-nowrap transition-colors ${
+                    className={`-mb-px inline-flex min-h-[40px] cursor-pointer items-center border-b-2 pb-2 text-sm font-semibold whitespace-nowrap transition-colors ${
                       isActive
                         ? 'border-blue-600 text-blue-600 dark:border-blue-400 dark:text-blue-400'
                         : 'border-transparent text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'

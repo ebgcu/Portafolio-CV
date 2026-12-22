@@ -120,8 +120,9 @@ export function LabSection() {
                 <button
                   key={mode}
                   type="button"
+                  aria-pressed={springMode === mode}
                   onClick={() => setSpringMode(mode)}
-                  className={`cursor-pointer border-b-2 px-1 pb-1 text-xs font-semibold transition-colors ${
+                  className={`inline-flex min-h-[36px] cursor-pointer items-center border-b-2 px-2 pb-1 text-xs font-semibold transition-colors ${
                     springMode === mode
                       ? 'border-blue-600 text-blue-600 dark:border-blue-400 dark:text-blue-400'
                       : 'border-transparent text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
@@ -155,23 +156,26 @@ export function LabSection() {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-4 dark:border-slate-800">
-              {CONTRAST_PRESETS.map((preset, index) => (
-                <button
-                  key={preset.label}
-                  type="button"
-                  onClick={() => setPresetIndex(index)}
-                  className={`flex cursor-pointer items-center gap-1.5 text-[11px] font-medium transition-opacity ${
-                    presetIndex === index ? 'opacity-100' : 'opacity-55 hover:opacity-90'
-                  }`}
-                  aria-label={preset.label}
-                >
-                  <span
-                    style={{ backgroundColor: preset.bg, borderColor: preset.fg }}
-                    className="h-3.5 w-3.5 rounded-full border-2"
-                  />
-                </button>
-              ))}
+            <div className="flex flex-wrap items-center justify-between gap-1 border-t border-slate-100 pt-3 dark:border-slate-800">
+              <div className="flex items-center">
+                {CONTRAST_PRESETS.map((preset, index) => (
+                  <button
+                    key={preset.label}
+                    type="button"
+                    aria-pressed={presetIndex === index}
+                    onClick={() => setPresetIndex(index)}
+                    className={`flex min-h-[36px] min-w-[36px] cursor-pointer items-center justify-center rounded-full transition-opacity ${
+                      presetIndex === index ? 'opacity-100' : 'opacity-55 hover:opacity-90'
+                    }`}
+                    aria-label={preset.label}
+                  >
+                    <span
+                      style={{ backgroundColor: preset.bg, borderColor: preset.fg }}
+                      className="h-3.5 w-3.5 rounded-full border-2"
+                    />
+                  </button>
+                ))}
+              </div>
               <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
                 {activePreset.label}
               </span>
@@ -213,7 +217,7 @@ export function LabSection() {
                 max={42}
                 value={scaleSize}
                 onChange={(event) => setScaleSize(Number(event.target.value))}
-                className="w-full cursor-pointer accent-blue-600"
+                className="min-h-[36px] w-full cursor-pointer accent-blue-600"
               />
             </div>
           </div>

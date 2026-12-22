@@ -98,7 +98,7 @@ export default function CV() {
           <CopyEmailButton
             label={isEn ? 'Copy' : 'Copiar'}
             copiedLabel={isEn ? 'Copied' : 'Copiado'}
-            className="no-print text-xs font-medium text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
+            className="no-print min-h-[36px] px-1 text-xs font-medium text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
           />
           <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">
             ·

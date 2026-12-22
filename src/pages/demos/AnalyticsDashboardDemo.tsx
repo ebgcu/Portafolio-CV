@@ -10,10 +10,12 @@ type ViewState = 'data' | 'loading' | 'empty';
 interface ActivityRow {
   readonly id: string;
   readonly reference: string;
-  readonly channel: string;
+  readonly channelEs: string;
+  readonly channelEn: string;
   readonly status: 'completed' | 'pending' | 'reviewed';
   readonly amount: string;
-  readonly date: string;
+  readonly dateEs: string;
+  readonly dateEn: string;
 }
 
 interface RangeDataset {
@@ -23,7 +25,7 @@ interface RangeDataset {
     readonly value: string;
     readonly delta: string;
   }[];
-  readonly series: readonly { readonly label: string; readonly value: number }[];
+  readonly series: readonly { readonly labelEs: string; readonly labelEn: string; readonly value: number }[];
   readonly rows: readonly ActivityRow[];
 }
 
@@ -36,19 +38,19 @@ const DATASETS: Record<DateRange, RangeDataset> = {
       { labelEs: 'Ticket promedio', labelEn: 'Average order', value: '$37.65', delta: '+2.2%' },
     ],
     series: [
-      { label: 'L', value: 52 },
-      { label: 'M', value: 64 },
-      { label: 'X', value: 49 },
-      { label: 'J', value: 78 },
-      { label: 'V', value: 92 },
-      { label: 'S', value: 71 },
-      { label: 'D', value: 66 },
+      { labelEs: 'L', labelEn: 'Mon', value: 52 },
+      { labelEs: 'M', labelEn: 'Tue', value: 64 },
+      { labelEs: 'X', labelEn: 'Wed', value: 49 },
+      { labelEs: 'J', labelEn: 'Thu', value: 78 },
+      { labelEs: 'V', labelEn: 'Fri', value: 92 },
+      { labelEs: 'S', labelEn: 'Sat', value: 71 },
+      { labelEs: 'D', labelEn: 'Sun', value: 66 },
     ],
     rows: [
-      { id: '1', reference: 'DM-1042', channel: 'Web', status: 'completed', amount: '$142.00', date: 'Hoy · 14:20' },
-      { id: '2', reference: 'DM-1041', channel: 'Mobile', status: 'completed', amount: '$89.50', date: 'Hoy · 11:05' },
-      { id: '3', reference: 'DM-1040', channel: 'Web', status: 'pending', amount: '$210.00', date: 'Ayer · 18:40' },
-      { id: '4', reference: 'DM-1039', channel: 'Direct', status: 'reviewed', amount: '$64.00', date: 'Ayer · 09:15' },
+      { id: '1', reference: 'DM-1042', channelEs: 'Web', channelEn: 'Web', status: 'completed', amount: '$142.00', dateEs: 'Hoy · 14:20', dateEn: 'Today · 14:20' },
+      { id: '2', reference: 'DM-1041', channelEs: 'Móvil', channelEn: 'Mobile', status: 'completed', amount: '$89.50', dateEs: 'Hoy · 11:05', dateEn: 'Today · 11:05' },
+      { id: '3', reference: 'DM-1040', channelEs: 'Web', channelEn: 'Web', status: 'pending', amount: '$210.00', dateEs: 'Ayer · 18:40', dateEn: 'Yesterday · 18:40' },
+      { id: '4', reference: 'DM-1039', channelEs: 'Directo', channelEn: 'Direct', status: 'reviewed', amount: '$64.00', dateEs: 'Ayer · 09:15', dateEn: 'Yesterday · 09:15' },
     ],
   },
   '30d': {
@@ -59,19 +61,19 @@ const DATASETS: Record<DateRange, RangeDataset> = {
       { labelEs: 'Ticket promedio', labelEn: 'Average order', value: '$37.90', delta: '+1.9%' },
     ],
     series: [
-      { label: 'S1', value: 58 },
-      { label: 'S2', value: 67 },
-      { label: 'S3', value: 61 },
-      { label: 'S4', value: 84 },
-      { label: 'S5', value: 76 },
-      { label: 'S6', value: 94 },
+      { labelEs: 'S1', labelEn: 'W1', value: 58 },
+      { labelEs: 'S2', labelEn: 'W2', value: 67 },
+      { labelEs: 'S3', labelEn: 'W3', value: 61 },
+      { labelEs: 'S4', labelEn: 'W4', value: 84 },
+      { labelEs: 'S5', labelEn: 'W5', value: 76 },
+      { labelEs: 'S6', labelEn: 'W6', value: 94 },
     ],
     rows: [
-      { id: '5', reference: 'DM-1042', channel: 'Web', status: 'completed', amount: '$142.00', date: 'Sem 6' },
-      { id: '6', reference: 'DM-1028', channel: 'Mobile', status: 'completed', amount: '$315.00', date: 'Sem 5' },
-      { id: '7', reference: 'DM-1019', channel: 'Web', status: 'reviewed', amount: '$188.00', date: 'Sem 4' },
-      { id: '8', reference: 'DM-1007', channel: 'Direct', status: 'pending', amount: '$96.50', date: 'Sem 3' },
-      { id: '9', reference: 'DM-0994', channel: 'Web', status: 'completed', amount: '$244.00', date: 'Sem 2' },
+      { id: '5', reference: 'DM-1042', channelEs: 'Web', channelEn: 'Web', status: 'completed', amount: '$142.00', dateEs: 'Sem 6', dateEn: 'Week 6' },
+      { id: '6', reference: 'DM-1028', channelEs: 'Móvil', channelEn: 'Mobile', status: 'completed', amount: '$315.00', dateEs: 'Sem 5', dateEn: 'Week 5' },
+      { id: '7', reference: 'DM-1019', channelEs: 'Web', channelEn: 'Web', status: 'reviewed', amount: '$188.00', dateEs: 'Sem 4', dateEn: 'Week 4' },
+      { id: '8', reference: 'DM-1007', channelEs: 'Directo', channelEn: 'Direct', status: 'pending', amount: '$96.50', dateEs: 'Sem 3', dateEn: 'Week 3' },
+      { id: '9', reference: 'DM-0994', channelEs: 'Web', channelEn: 'Web', status: 'completed', amount: '$244.00', dateEs: 'Sem 2', dateEn: 'Week 2' },
     ],
   },
   '90d': {
@@ -82,18 +84,18 @@ const DATASETS: Record<DateRange, RangeDataset> = {
       { labelEs: 'Ticket promedio', labelEn: 'Average order', value: '$38.65', delta: '+2.4%' },
     ],
     series: [
-      { label: 'M1', value: 46 },
-      { label: 'M2', value: 62 },
-      { label: 'M3', value: 59 },
-      { label: 'M4', value: 74 },
-      { label: 'M5', value: 81 },
-      { label: 'M6', value: 96 },
+      { labelEs: 'M1', labelEn: 'M1', value: 46 },
+      { labelEs: 'M2', labelEn: 'M2', value: 62 },
+      { labelEs: 'M3', labelEn: 'M3', value: 59 },
+      { labelEs: 'M4', labelEn: 'M4', value: 74 },
+      { labelEs: 'M5', labelEn: 'M5', value: 81 },
+      { labelEs: 'M6', labelEn: 'M6', value: 96 },
     ],
     rows: [
-      { id: '10', reference: 'DM-1042', channel: 'Web', status: 'completed', amount: '$142.00', date: 'Mes 3' },
-      { id: '11', reference: 'DM-0960', channel: 'Mobile', status: 'completed', amount: '$420.00', date: 'Mes 3' },
-      { id: '12', reference: 'DM-0891', channel: 'Web', status: 'reviewed', amount: '$175.00', date: 'Mes 2' },
-      { id: '13', reference: 'DM-0815', channel: 'Direct', status: 'completed', amount: '$308.00', date: 'Mes 1' },
+      { id: '10', reference: 'DM-1042', channelEs: 'Web', channelEn: 'Web', status: 'completed', amount: '$142.00', dateEs: 'Mes 3', dateEn: 'Month 3' },
+      { id: '11', reference: 'DM-0960', channelEs: 'Móvil', channelEn: 'Mobile', status: 'completed', amount: '$420.00', dateEs: 'Mes 3', dateEn: 'Month 3' },
+      { id: '12', reference: 'DM-0891', channelEs: 'Web', channelEn: 'Web', status: 'reviewed', amount: '$175.00', dateEs: 'Mes 2', dateEn: 'Month 2' },
+      { id: '13', reference: 'DM-0815', channelEs: 'Directo', channelEn: 'Direct', status: 'completed', amount: '$308.00', dateEs: 'Mes 1', dateEn: 'Month 1' },
     ],
   },
 };
@@ -308,7 +310,7 @@ export default function AnalyticsDashboardDemo() {
                 </div>
                 <p className="font-mono text-xs font-semibold text-blue-600 tabular-nums dark:text-blue-400">
                   {activeBar
-                    ? `${activeBar.label}: ${activeBar.value} pts`
+                    ? `${isEn ? activeBar.labelEn : activeBar.labelEs}: ${activeBar.value} pts`
                     : `${range} · ${isEn ? 'relative scale' : 'escala relativa'}`}
                 </p>
               </div>
@@ -347,11 +349,13 @@ export default function AnalyticsDashboardDemo() {
                     const barHeight = Math.round((point.value / maxValue) * 145);
                     const y = 180 - barHeight;
                     const isActive = activeBarIndex === index;
+                    const pointLabel = isEn ? point.labelEn : point.labelEs;
 
                     return (
                       <g
-                        key={point.label}
+                        key={`${range}-${pointLabel}`}
                         tabIndex={0}
+                        aria-label={`${pointLabel}: ${point.value} pts`}
                         onMouseEnter={() => setActiveBarIndex(index)}
                         onMouseLeave={() => setActiveBarIndex(null)}
                         onFocus={() => setActiveBarIndex(index)}
@@ -366,7 +370,7 @@ export default function AnalyticsDashboardDemo() {
                           rx="6"
                           className={`transition-colors ${
                             isActive
-                              ? 'fill-blue-600 dark:fill-blue-400'
+                              ? 'fill-blue-600 stroke-blue-700 stroke-2 dark:fill-blue-400 dark:stroke-white'
                               : 'fill-blue-200 hover:fill-blue-500 dark:fill-blue-900/90 dark:hover:fill-blue-400'
                           }`}
                         />
@@ -376,7 +380,7 @@ export default function AnalyticsDashboardDemo() {
                           textAnchor="middle"
                           className="fill-slate-500 font-mono text-[12px] dark:fill-slate-400"
                         >
-                          {point.label}
+                          {pointLabel}
                         </text>
                       </g>
                     );
@@ -409,7 +413,7 @@ export default function AnalyticsDashboardDemo() {
                           {row.reference}
                         </td>
                         <td className="px-4 py-3.5 text-slate-600 dark:text-slate-300">
-                          {row.channel}
+                          {isEn ? row.channelEn : row.channelEs}
                         </td>
                         <td className="px-4 py-3.5">
                           <span
@@ -419,7 +423,7 @@ export default function AnalyticsDashboardDemo() {
                           </span>
                         </td>
                         <td className="px-4 py-3.5 text-xs text-slate-500 dark:text-slate-400">
-                          {row.date}
+                          {isEn ? row.dateEn : row.dateEs}
                         </td>
                         <td className="px-5 py-3.5 text-right font-mono text-xs font-semibold text-slate-900 tabular-nums sm:px-6 dark:text-slate-100">
                           {row.amount}

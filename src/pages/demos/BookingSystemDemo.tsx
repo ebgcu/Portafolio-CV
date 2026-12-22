@@ -417,7 +417,7 @@ export default function BookingSystemDemo() {
                       aria-invalid={Boolean(errors.name)}
                       aria-describedby={errors.name ? 'booking-name-error' : undefined}
                       placeholder={isEn ? 'e.g. Alex Rivera' : 'ej. Laura Méndez'}
-                      className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-950 focus:border-blue-600 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                      className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-950 focus:border-blue-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
                     />
                     {errors.name && (
                       <p id="booking-name-error" className="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">
@@ -445,7 +445,7 @@ export default function BookingSystemDemo() {
                         aria-invalid={Boolean(errors.email)}
                         aria-describedby={errors.email ? 'booking-email-error' : undefined}
                         placeholder="name@example.com"
-                        className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-950 focus:border-blue-600 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                        className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-950 focus:border-blue-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
                       />
                       {errors.email && (
                         <p id="booking-email-error" className="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">
@@ -472,7 +472,7 @@ export default function BookingSystemDemo() {
                         aria-invalid={Boolean(errors.phone)}
                         aria-describedby={errors.phone ? 'booking-phone-error' : undefined}
                         placeholder="+34 600 000 000"
-                        className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-950 focus:border-blue-600 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                        className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-950 focus:border-blue-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
                       />
                       {errors.phone && (
                         <p id="booking-phone-error" className="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">
@@ -499,7 +499,7 @@ export default function BookingSystemDemo() {
                           ? 'Briefly describe what you want to review...'
                           : 'Resume brevemente qué tema quieres revisar...'
                       }
-                      className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-950 focus:border-blue-600 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                      className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-950 focus:border-blue-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
                     />
                   </div>
 
