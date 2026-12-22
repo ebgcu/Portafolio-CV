@@ -10,6 +10,7 @@
     "build": "tsc -b && vite build",
     "typecheck": "tsc -b --pretty false",
     "lint": "oxlint --deny-warnings .",
+    "generate:cv": "node scripts/generate-cv-pdfs.mjs",
     "preview": "vite preview --port 4173 --host 0.0.0.0",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d dist"

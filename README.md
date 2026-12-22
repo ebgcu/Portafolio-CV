@@ -8,7 +8,7 @@ Portafolio profesional y CV web de **Edgar Betancourt Galvez** (*Product Designe
 
 ```text
 ├── .github/workflows/deploy.yml  # CI/CD automático hacia GitHub Pages
-├── public/                       # Recursos estáticos (CV-Edgar-Betancourt.pdf, favicon.png, og-image.jpg, 404.html)
+├── public/                       # Recursos estáticos (CV-Edgar-Betancourt-ES.pdf, CV-Edgar-Betancourt-EN.pdf, favicon.png, og-image.jpg, 404.html)
 ├── src/
 │   ├── assets/
 │   │   ├── encuentra/            # Capturas WebP de Encuentra.cu (PC, móvil, admin)

@@ -46,7 +46,8 @@ jobs:
           test -s dist/index.html
           test -s dist/404.html
           test -s dist/og-image.jpg
-          test -s dist/CV-Edgar-Betancourt.pdf
+          test -s dist/CV-Edgar-Betancourt-ES.pdf
+          test -s dist/CV-Edgar-Betancourt-EN.pdf
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

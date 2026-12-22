@@ -2,11 +2,7 @@ import { ArrowUpRight, Download, Printer } from 'lucide-react';
 import { CopyEmailButton } from '@/components/ui/CopyEmailButton';
 import { SafeExternalLink } from '@/components/ui/SafeExternalLink';
 import { useLanguage } from '@/context/LanguageContext';
-import {
-  getPortfolioContent,
-  STATIC_CV_PDF_FILENAME,
-  STATIC_CV_PDF_PATH,
-} from '@/data/portfolio';
+import { getCvPdfAsset, getPortfolioContent } from '@/data/portfolio';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
 function handlePrint() {
@@ -16,6 +12,7 @@ function handlePrint() {
 export default function CV() {
   const { language } = useLanguage();
   const isEn = language === 'en';
+  const cvPdf = getCvPdfAsset(language);
   const {
     author,
     education,
@@ -54,12 +51,12 @@ export default function CV() {
         </div>
         <div className="flex flex-wrap items-center gap-2.5 shrink-0">
           <a
-            href={STATIC_CV_PDF_PATH}
-            download={STATIC_CV_PDF_FILENAME}
+            href={cvPdf.path}
+            download={cvPdf.filename}
             className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-blue-700"
           >
             <Download className="h-4 w-4" aria-hidden="true" />
-            <span>{isEn ? 'Download PDF' : 'Descargar PDF'}</span>
+            <span>{isEn ? 'Download PDF (EN)' : 'Descargar PDF (ES)'}</span>
           </a>
           <button
             type="button"

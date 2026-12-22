@@ -32,8 +32,20 @@ const CONTACT_MAILTO_EN = buildSafeMailtoUri({
   subject: 'Inquiry from portfolio',
 });
 
-export const STATIC_CV_PDF_PATH = './CV-Edgar-Betancourt.pdf';
-export const STATIC_CV_PDF_FILENAME = 'CV-Edgar-Betancourt.pdf';
+export const STATIC_CV_PDF = {
+  es: {
+    path: './CV-Edgar-Betancourt-ES.pdf',
+    filename: 'CV-Edgar-Betancourt-ES.pdf',
+  },
+  en: {
+    path: './CV-Edgar-Betancourt-EN.pdf',
+    filename: 'CV-Edgar-Betancourt-EN.pdf',
+  },
+} as const;
+
+export function getCvPdfAsset(language: Language) {
+  return STATIC_CV_PDF[language];
+}
 
 export interface PortfolioContent {
   readonly author: {
