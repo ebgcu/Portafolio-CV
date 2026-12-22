@@ -62,7 +62,13 @@ export function sanitizeLinkUrl(
 
   if (trimmed.toLowerCase().startsWith('mailto:')) {
     const addressPart = trimmed.slice(7).split('?')[0] ?? '';
-    const decoded = decodeURIComponent(addressPart).trim();
+    let decoded: string;
+    try {
+      decoded = decodeURIComponent(addressPart).trim();
+    } catch {
+      return null;
+    }
+
     if (!isValidEmail(decoded) || trimmed.length > CONTACT_LIMITS.mailtoMaxUri) {
       return null;
     }
