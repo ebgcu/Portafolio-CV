@@ -15,6 +15,7 @@ import type {
   Language,
   PersonalProjectItem,
   ProjectItem,
+  ServiceItem,
   SkillGroup,
   SocialLinkItem,
 } from '@/types/portfolio';
@@ -55,6 +56,7 @@ export interface PortfolioContent {
     readonly closingBullets: readonly string[];
   };
   readonly projects: readonly ProjectItem[];
+  readonly services: readonly ServiceItem[];
   readonly experience: readonly ExperienceItem[];
   readonly personalProjects: readonly PersonalProjectItem[];
   readonly education: {
@@ -82,7 +84,7 @@ const ES_CONTENT: PortfolioContent = {
     telegramUrl: 'https://t.me/edg4rt',
     location: 'Remoto (LATAM · UTC-5)',
     heroLead:
-      'Ayudo a equipos de producto a pasar de flujos complejos a interfaces claras y rápidas en producción — liderando el diseño UI/UX en Figma e implementando el frontend en React, Vue y TypeScript.',
+      'Diseño interfaces intuitivas y desarrollo productos web listos para producción.',
     aboutParagraphs: [
       'Ingeniero Informático, Product Designer y Desarrollador Frontend con más de 5 años de experiencia creando productos digitales web y móviles. Uno investigación de flujos, diseño de interfaces y código de producción para reducir fricción entre diseño e ingeniería.',
       'Más allá del diseño visual, disfruto construir productos completos de extremo a extremo: desde la arquitectura de información y el prototipado interactivo hasta el despliegue real en la web, cuidando rendimiento, accesibilidad y claridad en cada pantalla.',
@@ -126,6 +128,7 @@ const ES_CONTENT: PortfolioContent = {
       tools: ['Figma', 'React', 'TypeScript', 'Tailwind CSS', 'Cloudflare Workers'],
       liveUrl: 'https://encuentralo.ebgcu.workers.dev',
       featured: true,
+      status: 'live',
       challenge:
         'Encontrar un empleo, un técnico confiable o un negocio cercano en Cuba dependía de búsquedas dispersas en grupos sin filtros ni verificación. El reto era resolver "¿qué necesitas encontrar hoy?" en segundos, incluso en conexiones móviles limitadas.',
       solution:
@@ -165,7 +168,7 @@ const ES_CONTENT: PortfolioContent = {
       metrics: [
         { value: '7 módulos', label: 'Consola Admin de moderación' },
         { value: '2 temas', label: 'Modo oscuro y claro nativo' },
-        { value: '88%', label: 'Fichas verificadas en vivo' },
+        { value: '3 áreas', label: 'Empleos, negocios y servicios' },
         { value: 'Edge', label: 'Despliegue en Cloudflare Workers' },
       ],
       highlights: [
@@ -211,20 +214,20 @@ const ES_CONTENT: PortfolioContent = {
         {
           src: encuentraAdminImg,
           alt: 'Panel de Administración de Encuentra.cu con KPIs en vivo, porcentaje de verificación y actividad reciente',
-          caption: 'Panel Administrativo — Dashboard con KPIs en vivo, 88% verificadas, estado del directorio y moderación',
+          caption: 'Panel Administrativo — Dashboard con KPIs en vivo, porcentaje de verificación y moderación',
           frame: 'admin',
         },
         {
           src: encuentraPcLightImg,
           alt: 'Vista web de escritorio en modo claro de Encuentra.cu mostrando consistencia visual en ambos temas',
           caption: 'Modo Claro — Adaptación completa de contraste, ilustración y jerarquía tipográfica',
-          frame: 'admin',
+          frame: 'wide',
         },
         {
           src: encuentraEmpleosImg,
           alt: 'Listado de empleos en Encuentra.cu con filtros, badges de verificado y salarios en CUP y USD',
           caption: 'Directorio de Empleos — Tarjetas escaneables con rango salarial, modalidad, verificación y guardado rápido',
-          frame: 'admin',
+          frame: 'wide',
         },
       ],
       results: [
@@ -236,6 +239,7 @@ const ES_CONTENT: PortfolioContent = {
     },
     {
       id: 'nova-store',
+      status: 'live',
       title: 'NOVA Store — Tienda Online y Panel Operativo',
       category: 'E-commerce · UI/UX & Full-Stack Frontend',
       shortDescription:
@@ -293,7 +297,7 @@ const ES_CONTENT: PortfolioContent = {
       ],
       metrics: [
         { value: '10 módulos', label: 'Panel Admin completo' },
-        { value: '26 prod.', label: 'Catálogo activo en producción' },
+        { value: 'Multi-prov.', label: 'Control de proveedores y comisiones' },
         { value: 'PDF / CSV', label: 'Exportación y facturas de cierre' },
         { value: '2 temas', label: 'Modo claro y oscuro nativo' },
       ],
@@ -353,19 +357,19 @@ const ES_CONTENT: PortfolioContent = {
           src: novaPcDarkImg,
           alt: 'Vista web de escritorio en modo oscuro de NOVA Store mostrando consistencia en tema oscuro',
           caption: 'Modo Oscuro — Contraste y jerarquía preservados en toda la experiencia comercial',
-          frame: 'admin',
+          frame: 'wide',
         },
         {
           src: novaDetailImg,
           alt: 'Ficha de detalle de producto en NOVA Store con precio, modalidad de envío y reserva sin pago previo',
           caption: 'Ficha de Producto — Cobertura de entrega, reserva sin pago adelantado y alerta de stock',
-          frame: 'admin',
+          frame: 'wide',
         },
         {
           src: novaGuiaImg,
           alt: 'Guía de Compra en 4 pasos de NOVA Store explicando el proceso de reserva y confirmación',
           caption: 'Guía de Compra — Onboarding transparente en 4 pasos para generar confianza en la reserva',
-          frame: 'admin',
+          frame: 'wide',
         },
       ],
       results: [
@@ -377,6 +381,7 @@ const ES_CONTENT: PortfolioContent = {
     },
     {
       id: 'vigest',
+      status: 'upcoming',
       title: 'VIGEST — Gestión de Transporte',
       category: 'Diseño UI/UX & Frontend · Próximamente',
       shortDescription:
@@ -413,6 +418,44 @@ const ES_CONTENT: PortfolioContent = {
       ],
       results: [],
       processImages: [],
+    },
+  ],
+  services: [
+    {
+      number: '01',
+      title: 'Diseño de Productos UI/UX',
+      audience: 'Para equipos de producto y startups',
+      description:
+        'Transformo flujos complejos en interfaces claras, accesibles y listas para escalar mediante wireframes, prototipos y sistemas de diseño en Figma.',
+      deliverables: [
+        'Arquitectura de información y flujos críticos',
+        'Prototipos interactivos en Figma',
+        'Sistemas de componentes y tokens visuales',
+      ],
+    },
+    {
+      number: '02',
+      title: 'Desarrollo Frontend Web',
+      audience: 'Para empresas que necesitan sumar velocidad',
+      description:
+        'Implemento interfaces rápidas, responsivas y mantenibles con React, Vue, TypeScript y Tailwind CSS, cuidando accesibilidad y rendimiento real.',
+      deliverables: [
+        'Código tipado y modular en React o Vue',
+        'Temas claro/oscuro y diseño mobile-first',
+        'Consumo de APIs y despliegue en Cloudflare',
+      ],
+    },
+    {
+      number: '03',
+      title: 'Producto Integral (Diseño + Código)',
+      audience: 'Para negocios y fundadores',
+      description:
+        'Acompaño tu idea de principio a fin: desde la definición visual hasta la aplicación en producción con panel administrativo, sin fricción entre áreas.',
+      deliverables: [
+        'Conceptualización UX + diseño de interfaz',
+        'Implementación completa lista para producción',
+        'Entrega optimizada y documentación clara',
+      ],
     },
   ],
   experience: [
@@ -563,7 +606,7 @@ const EN_CONTENT: PortfolioContent = {
     telegramUrl: 'https://t.me/edg4rt',
     location: 'Remote (LATAM · UTC-5)',
     heroLead:
-      'I help product teams turn complex workflows into clear, fast production interfaces — leading UI/UX design in Figma and shipping frontend code in React, Vue, and TypeScript.',
+      'I design intuitive interfaces and ship production-ready web products.',
     aboutParagraphs: [
       'Computer Engineer, Product Designer, and Frontend Developer with 5+ years of experience building web and mobile digital products. I bridge flow research, interface craft, and production code to remove friction between design and engineering.',
       'Beyond visual craft, I enjoy building complete end-to-end products: from information architecture and interactive prototyping to live web deployment, focusing on speed, accessibility, and clarity across every screen.',
@@ -607,6 +650,7 @@ const EN_CONTENT: PortfolioContent = {
       tools: ['Figma', 'React', 'TypeScript', 'Tailwind CSS', 'Cloudflare Workers'],
       liveUrl: 'https://encuentralo.ebgcu.workers.dev',
       featured: true,
+      status: 'live',
       challenge:
         'Finding a job, a reliable technician, or a nearby business in Cuba meant scrolling through scattered social groups with no filters or verification. The challenge was answering "what do you need to find today?" in seconds, even on constrained mobile networks.',
       solution:
@@ -646,7 +690,7 @@ const EN_CONTENT: PortfolioContent = {
       metrics: [
         { value: '7 modules', label: 'Moderation Admin console' },
         { value: '2 themes', label: 'Native dark & light modes' },
-        { value: '88%', label: 'Verified listings live' },
+        { value: '3 areas', label: 'Jobs, businesses & services' },
         { value: 'Edge', label: 'Deployed on Cloudflare Workers' },
       ],
       highlights: [
@@ -692,20 +736,20 @@ const EN_CONTENT: PortfolioContent = {
         {
           src: encuentraAdminImg,
           alt: 'Encuentra.cu admin panel showing live KPIs, verification rate, and recent directory activity',
-          caption: 'Admin Panel — Live KPIs, 88% verified rate, directory status gauge, and moderation feed',
+          caption: 'Admin Panel — Live KPIs, verification rate gauge, and moderation feed',
           frame: 'admin',
         },
         {
           src: encuentraPcLightImg,
           alt: 'Desktop light mode view of Encuentra.cu showcasing full dual-theme visual consistency',
           caption: 'Light Mode — Full contrast, illustration, and typographic hierarchy adaptation',
-          frame: 'admin',
+          frame: 'wide',
         },
         {
           src: encuentraEmpleosImg,
           alt: 'Encuentra.cu Jobs directory listing with filters, verified badges, and CUP/USD salaries',
           caption: 'Jobs Directory — Scannable cards with salary range, work mode, verification, and quick save',
-          frame: 'admin',
+          frame: 'wide',
         },
       ],
       results: [
@@ -717,6 +761,7 @@ const EN_CONTENT: PortfolioContent = {
     },
     {
       id: 'nova-store',
+      status: 'live',
       title: 'NOVA Store — Online Store & Operations Panel',
       category: 'E-commerce · UI/UX & Full-Stack Frontend',
       shortDescription:
@@ -774,7 +819,7 @@ const EN_CONTENT: PortfolioContent = {
       ],
       metrics: [
         { value: '10 modules', label: 'Complete Admin console' },
-        { value: '26 items', label: 'Active catalog live' },
+        { value: 'Multi-supp.', label: 'Supplier tracking & commissions' },
         { value: 'PDF / CSV', label: 'Exports & closing invoices' },
         { value: '2 themes', label: 'Native light & dark modes' },
       ],
@@ -834,19 +879,19 @@ const EN_CONTENT: PortfolioContent = {
           src: novaPcDarkImg,
           alt: 'Desktop dark mode view of NOVA Store showing cohesive dark-theme contrast',
           caption: 'Dark Mode — Consistent contrast and hierarchy across the storefront',
-          frame: 'admin',
+          frame: 'wide',
         },
         {
           src: novaDetailImg,
           alt: 'Product detail view in NOVA Store with price, delivery rules, and no-prepayment reservation',
           caption: 'Product Detail — Delivery coverage, no-prepayment reservation, and live stock indicator',
-          frame: 'admin',
+          frame: 'wide',
         },
         {
           src: novaGuiaImg,
           alt: '4-step Buying Guide page on NOVA Store explaining reservation and confirmation',
           caption: 'Buying Guide — Transparent 4-step onboarding to build trust before reserving',
-          frame: 'admin',
+          frame: 'wide',
         },
       ],
       results: [
@@ -858,6 +903,7 @@ const EN_CONTENT: PortfolioContent = {
     },
     {
       id: 'vigest',
+      status: 'upcoming',
       title: 'VIGEST — Fleet & Transport Management',
       category: 'UI/UX Design & Frontend · Coming Soon',
       shortDescription:
@@ -894,6 +940,44 @@ const EN_CONTENT: PortfolioContent = {
       ],
       results: [],
       processImages: [],
+    },
+  ],
+  services: [
+    {
+      number: '01',
+      title: 'UI/UX Product Design',
+      audience: 'For product teams & startups',
+      description:
+        'I turn complex workflows into clear, accessible, scalable interfaces through wireframes, interactive prototypes, and Figma design systems.',
+      deliverables: [
+        'Information architecture & critical user flows',
+        'Interactive prototypes in Figma',
+        'Component systems & design tokens',
+      ],
+    },
+    {
+      number: '02',
+      title: 'Frontend Web Engineering',
+      audience: 'For teams scaling delivery speed',
+      description:
+        'I build fast, responsive, maintainable web interfaces using React, Vue, TypeScript, and Tailwind CSS with real accessibility and speed.',
+      deliverables: [
+        'Typed, modular React or Vue codebases',
+        'Light/dark themes & mobile-first layouts',
+        'API integration & Cloudflare deployments',
+      ],
+    },
+    {
+      number: '03',
+      title: 'End-to-End Product Build',
+      audience: 'For businesses & founders',
+      description:
+        'I take products from concept to production: visual direction, user interface, admin console, and live deployment with zero handoff friction.',
+      deliverables: [
+        'UX structure & interface design',
+        'Production-ready frontend delivery',
+        'Optimized build & clear handoff docs',
+      ],
     },
   ],
   experience: [

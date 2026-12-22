@@ -1,8 +1,13 @@
 import { useEffect } from 'react';
 
+const SITE_BASE_URL = 'https://ebgcu.github.io/Portafolio-CV/';
+
 interface PageMetaOptions {
   title: string;
   description?: string;
+  locale?: 'es_ES' | 'en_US';
+  canonicalPath?: string;
+  robots?: 'index, follow' | 'noindex, follow';
 }
 
 function setMetaContent(selector: string, content: string): void {
@@ -12,16 +17,37 @@ function setMetaContent(selector: string, content: string): void {
   }
 }
 
-export function usePageMeta({ title, description }: PageMetaOptions): void {
+export function usePageMeta({
+  title,
+  description,
+  locale,
+  canonicalPath = '',
+  robots = 'index, follow',
+}: PageMetaOptions): void {
   useEffect(() => {
     document.title = title;
     setMetaContent('meta[property="og:title"]', title);
     setMetaContent('meta[name="twitter:title"]', title);
+    setMetaContent('meta[name="robots"]', robots);
 
     if (description) {
       setMetaContent('meta[name="description"]', description);
       setMetaContent('meta[property="og:description"]', description);
       setMetaContent('meta[name="twitter:description"]', description);
     }
-  }, [title, description]);
+
+    if (locale) {
+      setMetaContent('meta[property="og:locale"]', locale);
+    }
+
+    const fullUrl = canonicalPath
+      ? `${SITE_BASE_URL}${canonicalPath}`
+      : SITE_BASE_URL;
+    setMetaContent('meta[property="og:url"]', fullUrl);
+
+    const canonicalEl = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonicalEl) {
+      canonicalEl.setAttribute('href', fullUrl);
+    }
+  }, [title, description, locale, canonicalPath, robots]);
 }

@@ -26,7 +26,7 @@ export interface ProjectGalleryItem {
   readonly src: string;
   readonly alt: string;
   readonly caption: string;
-  readonly frame: 'desktop' | 'mobile' | 'admin';
+  readonly frame: 'desktop' | 'mobile' | 'admin' | 'wide';
 }
 
 export interface ProjectItem {
@@ -53,6 +53,7 @@ export interface ProjectItem {
   readonly tools: readonly string[];
   readonly liveUrl?: string;
   readonly featured?: boolean;
+  readonly status?: 'live' | 'upcoming';
   readonly challenge: string;
   readonly solution: string;
   readonly userFlow?: readonly UserFlowStep[];
@@ -92,4 +93,12 @@ export interface SocialLinkItem {
   readonly label: string;
   readonly ariaLabel?: string;
   readonly href: string;
+}
+
+export interface ServiceItem {
+  readonly number: string;
+  readonly title: string;
+  readonly audience: string;
+  readonly description: string;
+  readonly deliverables: readonly string[];
 }

@@ -28,6 +28,9 @@ export default function ProjectDetail() {
       : isEn
         ? 'The requested case study is not available in Edgar Betancourt’s portfolio.'
         : 'El caso de estudio solicitado no se encuentra disponible en el portafolio de Edgar Betancourt.',
+    locale: isEn ? 'en_US' : 'es_ES',
+    canonicalPath: project ? `#/proyecto/${encodeURIComponent(project.id)}` : '',
+    robots: project ? 'index, follow' : 'noindex, follow',
   });
 
   if (!project) {

@@ -4,6 +4,7 @@ import developerWorkspaceImg from '@/assets/images/developer_hoodie_workspace_17
 import ebgLogoDark from '@/assets/logo/ebg-logo-dark.webp';
 import { CopyEmailButton } from '@/components/ui/CopyEmailButton';
 import { FadeIn } from '@/components/ui/FadeIn';
+import { LabSection } from '@/components/ui/LabSection';
 import { MagneticButton } from '@/components/ui/MagneticButton';
 import { MetallicText } from '@/components/ui/MetallicText';
 import { ProjectCard } from '@/components/ui/ProjectCard';
@@ -23,10 +24,16 @@ interface HomeProps {
 export default function Home({ theme }: HomeProps) {
   const { language } = useLanguage();
   const isEn = language === 'en';
-  const { author, projects } = getPortfolioContent(language);
+  const { author, projects, services } = getPortfolioContent(language);
   const [isHoveringTech, setIsHoveringTech] = useState(false);
+  const [projectFilter, setProjectFilter] = useState<'all' | 'live' | 'upcoming'>('all');
   const techListRef = useRef<HTMLUListElement>(null);
   const prefersReducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
+
+  const filteredProjects =
+    projectFilter === 'all'
+      ? projects
+      : projects.filter((project) => project.status === projectFilter);
 
   usePageMeta({
     title: isEn
@@ -35,6 +42,8 @@ export default function Home({ theme }: HomeProps) {
     description: isEn
       ? 'Portfolio of Edgar Betancourt Galvez: Product Designer & Frontend Developer specializing in Figma, React, Vue, TypeScript, Tailwind CSS, and Cloudflare Workers.'
       : 'Portafolio de Edgar Betancourt Galvez: Product Designer y Desarrollador Frontend especializado en Figma, React, Vue, TypeScript y Tailwind CSS.',
+    locale: isEn ? 'en_US' : 'es_ES',
+    canonicalPath: '',
   });
 
   useEffect(() => {
@@ -70,15 +79,28 @@ export default function Home({ theme }: HomeProps) {
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           className="flex w-full max-w-3xl flex-col items-center space-y-6 text-center sm:space-y-7"
         >
-          <p className="font-mono text-xs font-medium tracking-[0.16em] text-slate-600 uppercase dark:text-slate-400">
-            {author.eyebrow}
-          </p>
+          <div className="flex flex-col items-center gap-2">
+            <p className="inline-flex items-center gap-2 font-mono text-[11px] font-medium text-emerald-700 dark:text-emerald-400">
+              <span
+                aria-hidden="true"
+                className="h-2 w-2 rounded-full bg-emerald-500"
+              />
+              <span>
+                {isEn
+                  ? 'Available for remote roles & projects · UTC-5'
+                  : 'Disponible para trabajo y proyectos remotos · UTC-5'}
+              </span>
+            </p>
+            <p className="font-mono text-xs font-medium tracking-[0.16em] text-slate-600 uppercase dark:text-slate-400">
+              {author.eyebrow}
+            </p>
+          </div>
 
           <h1 className="w-full text-[clamp(2.25rem,7.5vw,5rem)] leading-[1.06] font-bold tracking-tighter text-balance">
             <MetallicText theme={theme}>{author.shortName}</MetallicText>
           </h1>
 
-          <p className="mx-auto max-w-2xl text-base leading-relaxed text-balance text-slate-600 sm:text-lg md:text-xl dark:text-slate-300">
+          <p className="mx-auto max-w-xl text-sm leading-relaxed text-balance text-slate-600 sm:text-base dark:text-slate-400">
             {author.heroLead}
           </p>
 
@@ -184,26 +206,117 @@ export default function Home({ theme }: HomeProps) {
 
       <section id="proyectos" className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
         <FadeIn>
-          <div className="mb-10 text-left sm:mb-12">
-            <h2 className="mb-3 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl dark:text-white">
-              {isEn ? 'Selected Case Studies' : 'Casos de Estudio'}
-            </h2>
-            <p className="text-base text-slate-600 sm:text-lg dark:text-slate-400">
-              {isEn
-                ? 'Production work and real UX/frontend scope — no placeholders.'
-                : 'Productos reales en producción y participación verificable — sin rellenos.'}
-            </p>
+          <div className="mb-10 flex flex-col justify-between gap-6 sm:mb-12 md:flex-row md:items-end">
+            <div className="text-left">
+              <h2 className="mb-3 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl dark:text-white">
+                {isEn ? 'Selected Case Studies' : 'Casos de Estudio'}
+              </h2>
+              <p className="text-base text-slate-600 sm:text-lg dark:text-slate-400">
+                {isEn
+                  ? 'Production work and real UX/frontend scope — no placeholders.'
+                  : 'Productos reales en producción y participación verificable.'}
+              </p>
+            </div>
+
+            <div
+              role="tablist"
+              aria-label={isEn ? 'Filter projects' : 'Filtrar proyectos'}
+              className="flex items-center gap-6 border-b border-slate-200 dark:border-slate-800"
+            >
+              {(
+                [
+                  { id: 'all', label: isEn ? 'All' : 'Todos' },
+                  { id: 'live', label: isEn ? 'In production' : 'En producción' },
+                  { id: 'upcoming', label: isEn ? 'In progress' : 'En preparación' },
+                ] as const
+              ).map((tab) => {
+                const isActive = projectFilter === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setProjectFilter(tab.id)}
+                    className={`-mb-px cursor-pointer border-b-2 pb-2.5 text-sm font-semibold whitespace-nowrap transition-colors ${
+                      isActive
+                        ? 'border-blue-600 text-blue-600 dark:border-blue-400 dark:text-blue-400'
+                        : 'border-transparent text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </FadeIn>
 
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
-          {projects.map((project, index) => (
+          {filteredProjects.map((project, index) => (
             <FadeIn
               key={project.id}
-              delay={index * 0.08}
-              className={project.featured ? 'md:col-span-2' : ''}
+              delay={index * 0.06}
+              className={project.featured && projectFilter === 'all' ? 'md:col-span-2' : ''}
             >
-              <ProjectCard project={project} featured={Boolean(project.featured)} />
+              <ProjectCard
+                project={project}
+                featured={Boolean(project.featured && projectFilter === 'all')}
+              />
+            </FadeIn>
+          ))}
+        </div>
+      </section>
+
+      <section
+        id="servicios"
+        className="mx-auto w-full max-w-6xl border-t border-slate-200 px-4 py-16 sm:px-6 sm:py-24 dark:border-slate-800"
+      >
+        <FadeIn>
+          <div className="mb-10 max-w-2xl sm:mb-12">
+            <p className="mb-2 font-mono text-xs font-semibold tracking-widest text-blue-600 uppercase dark:text-blue-400">
+              {isEn ? 'Services' : 'Servicios'}
+            </p>
+            <h2 className="mb-3 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl dark:text-white">
+              {isEn
+                ? 'How I can help your team or business'
+                : 'Cómo puedo aportar a tu equipo o proyecto'}
+            </h2>
+            <p className="text-base text-slate-600 sm:text-lg dark:text-slate-400">
+              {isEn
+                ? 'Flexible collaboration for product teams hiring talent and founders shipping from scratch.'
+                : 'Colaboración clara tanto para empresas que suman talento como para negocios que lanzan su producto.'}
+            </p>
+          </div>
+        </FadeIn>
+
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-10">
+          {services.map((service, index) => (
+            <FadeIn key={service.number} delay={index * 0.06}>
+              <div className="flex h-full flex-col border-t-2 border-slate-200 pt-6 dark:border-slate-800">
+                <p className="mb-2 font-mono text-xs font-semibold text-blue-600 dark:text-blue-400">
+                  {service.number} · {service.audience}
+                </p>
+                <h3 className="mb-3 text-xl font-bold tracking-tight text-slate-950 dark:text-white">
+                  {service.title}
+                </h3>
+                <p className="mb-5 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-400">
+                  {service.description}
+                </p>
+                <ul className="mt-auto space-y-2 text-sm text-slate-700 dark:text-slate-300">
+                  {service.deliverables.map((item) => (
+                    <li key={item} className="flex items-start gap-2">
+                      <span
+                        aria-hidden="true"
+                        className="mt-0.5 font-mono text-xs text-blue-600 dark:text-blue-400"
+                      >
+                        —
+                      </span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </FadeIn>
           ))}
         </div>
@@ -273,6 +386,8 @@ export default function Home({ theme }: HomeProps) {
           </div>
         </div>
       </section>
+
+      <LabSection />
 
       <TechSlider />
 

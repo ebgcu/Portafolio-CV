@@ -27,13 +27,23 @@ function stripControlCharacters(value: string, allowNewlines: boolean): string {
   return result;
 }
 
+function hasControlCharacters(value: string): boolean {
+  for (let i = 0; i < value.length; i++) {
+    const code = value.charCodeAt(i);
+    if (code < 32 || code === 127) {
+      return true;
+    }
+  }
+  return false;
+}
+
 export function sanitizeExternalUrl(rawUrl: string | undefined): string | null {
   if (!rawUrl || typeof rawUrl !== 'string') {
     return null;
   }
 
   const trimmed = rawUrl.trim();
-  if (!trimmed || trimmed.length > 2048) {
+  if (!trimmed || trimmed.length > 2048 || hasControlCharacters(trimmed)) {
     return null;
   }
 
@@ -56,19 +66,24 @@ export function sanitizeLinkUrl(
   }
 
   const trimmed = rawUrl.trim();
-  if (!trimmed || trimmed.length > 2048) {
+  if (!trimmed || trimmed.length > 2048 || hasControlCharacters(trimmed)) {
     return null;
   }
 
   if (trimmed.toLowerCase().startsWith('mailto:')) {
-    const addressPart = trimmed.slice(7).split('?')[0] ?? '';
+    const rest = trimmed.slice(7);
+    const queryIndex = rest.indexOf('?');
+    const addressPart = queryIndex === -1 ? rest : rest.slice(0, queryIndex);
+    const queryPart = queryIndex === -1 ? '' : rest.slice(queryIndex + 1);
     let decoded: string;
     try {
       decoded = decodeURIComponent(addressPart).trim();
+      if (queryPart) {
+        decodeURIComponent(queryPart);
+      }
     } catch {
       return null;
     }
-
     if (!isValidEmail(decoded) || trimmed.length > CONTACT_LIMITS.mailtoMaxUri) {
       return null;
     }

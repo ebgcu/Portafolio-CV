@@ -30,6 +30,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=high
+
       - name: Run linter and typecheck
         run: npm run lint && npm run typecheck
 
@@ -37,6 +40,13 @@ jobs:
         env:
           VITE_BASE_PATH: './'
         run: npm run build
+
+      - name: Verify critical static assets
+        run: |
+          test -s dist/index.html
+          test -s dist/404.html
+          test -s dist/og-image.jpg
+          test -s dist/CV-Edgar-Betancourt.pdf
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

@@ -1,6 +1,7 @@
 import { motion, useMotionValue, useSpring, useTransform } from 'motion/react';
 import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
+import { sanitizeLinkUrl } from '@/utils/security';
 
 interface MagneticButtonProps {
   children: ReactNode;
@@ -66,16 +67,18 @@ export function MagneticButton({
     };
   }, [x, y, magneticActive]);
 
-  const isHash = href.startsWith('#');
-  const isMailto = href.toLowerCase().startsWith('mailto:');
-  const isExternal = href.startsWith('https://');
-  const safeHref = isExternal || isMailto || isHash ? href : '#';
+  const trimmedHref = href.trim();
+  const isHash = /^#[a-zA-Z0-9_-]+$/.test(trimmedHref);
+  const sanitized = isHash ? null : sanitizeLinkUrl(trimmedHref);
+  const isExternal = Boolean(sanitized && !sanitized.isMailto);
+  const safeHref = isHash ? trimmedHref : sanitized ? sanitized.href : '#';
 
   return (
     <motion.a
       href={safeHref}
       target={isExternal ? '_blank' : undefined}
-      rel={isExternal ? 'noopener noreferrer' : undefined}
+      rel={isExternal ? 'noopener noreferrer nofollow' : undefined}
+      referrerPolicy={isExternal ? 'no-referrer' : undefined}
       ref={ref}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}

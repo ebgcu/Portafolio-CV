@@ -33,6 +33,8 @@ export default function CV() {
     description: isEn
       ? 'Resume of Edgar Betancourt Galvez: UI/UX & frontend work on Ticket and ENZONA (XETID), institutional portals, and production web apps.'
       : 'Currículum vitae de Edgar Betancourt Galvez: experiencia en Ticket, ENZONA (XETID), portales institucionales y proyectos web en producción.',
+    locale: isEn ? 'en_US' : 'es_ES',
+    canonicalPath: '#/cv',
   });
 
   return (
