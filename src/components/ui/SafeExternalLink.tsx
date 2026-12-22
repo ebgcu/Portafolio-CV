@@ -1,37 +1,51 @@
-import type { ReactNode } from 'react';
-import { sanitizeExternalUrl } from '@/utils/security';
+import type { AnchorHTMLAttributes, ReactNode } from 'react';
+import { sanitizeLinkUrl } from '@/utils/security';
 
-interface SafeExternalLinkProps {
+interface SafeExternalLinkProps
+  extends Omit<
+    AnchorHTMLAttributes<HTMLAnchorElement>,
+    'href' | 'target' | 'rel' | 'children'
+  > {
   href: string | undefined;
-  className?: string;
-  ariaLabel?: string;
   children: ReactNode;
 }
 
 export function SafeExternalLink({
   href,
   className,
-  ariaLabel,
   children,
+  ...rest
 }: SafeExternalLinkProps) {
-  const safeHref = sanitizeExternalUrl(href);
+  const safeLink = sanitizeLinkUrl(href);
 
-  if (!safeHref) {
+  if (!safeLink) {
     return (
-      <span className={className} aria-disabled="true">
+      <span
+        className={className}
+        aria-disabled="true"
+        aria-label={rest['aria-label']}
+      >
         {children}
       </span>
     );
   }
 
+  if (safeLink.isMailto) {
+    return (
+      <a href={safeLink.href} className={className} {...rest}>
+        {children}
+      </a>
+    );
+  }
+
   return (
     <a
-      href={safeHref}
+      href={safeLink.href}
       target="_blank"
       rel="noopener noreferrer nofollow"
       referrerPolicy="no-referrer"
-      aria-label={ariaLabel}
       className={className}
+      {...rest}
     >
       {children}
     </a>

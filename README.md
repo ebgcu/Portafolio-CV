@@ -1,34 +1,42 @@
-# Portafolio — Edgar Betancourt Galvez
+# Portafolio & CV — Edgar Betancourt Galvez
 
-Portafolio profesional de **Edgar Betancourt Galvez** (*Product Designer & Frontend Developer*), refactorizado sobre **React 19**, **TypeScript 7**, **Vite 8**, **React Router 7** (`HashRouter`), **Motion** y **Tailwind CSS v4**, optimizado para diseño responsive, seguridad en cliente y despliegue directo en **GitHub Pages**.
+Portafolio profesional y CV web de **Edgar Betancourt Galvez** (*Product Designer UI/UX & Frontend Developer*), construido con **React 19**, **TypeScript 7**, **Vite 8**, **React Router 7** (`HashRouter`), **Motion** y **Tailwind CSS v4**.
+
+🌐 **Sitio en vivo:** [https://ebgcu.github.io/Portafolio-CV/](https://ebgcu.github.io/Portafolio-CV/)
 
 ## Estructura del proyecto
 
 ```text
 ├── .github/workflows/deploy.yml  # CI/CD automático hacia GitHub Pages
-├── public/                       # Recursos estáticos (favicon, 404.html)
+├── public/                       # Recursos estáticos (CV-Edgar-Betancourt.pdf, favicon.png, og-image.jpg, 404.html)
 ├── src/
-│   ├── assets/                   # Imágenes del portafolio (proyecto1.png, proyecto2.png)
+│   ├── assets/
+│   │   ├── encuentra/            # Capturas WebP de Encuentra.cu (PC, móvil, admin)
+│   │   ├── images/               # Fotografía editorial y composición multi-dispositivo (WebP)
+│   │   ├── logo/                 # Logotipos EBG Creative Designs (dark/light WebP)
+│   │   └── nova/                 # Capturas WebP de NOVA Store (PC, móvil, admin)
 │   ├── components/
-│   │   ├── layout/               # Navbar (responsive + tema) y Footer
-│   │   └── ui/                   # MetallicText, MagneticButton, ProjectCard, FadeIn, SafeExternalLink, SafeImage
-│   ├── data/portfolio.ts         # Datos centralizados (proyectos, experiencia, CV, habilidades)
-│   ├── hooks/                    # useTheme, useMediaQuery
-│   ├── pages/                    # Home, CV, ProjectDetail
+│   │   ├── layout/               # Navbar (efecto cristal, tema, selector ES/EN) y Footer
+│   │   └── ui/                   # CopyEmailButton, FadeIn, MagneticButton, MetallicText,
+│   │                             # ProjectCard, SafeExternalLink, SafeImage, TechSlider
+│   ├── context/LanguageContext.tsx # Estado bilingüe ES/EN persistido en localStorage
+│   ├── data/portfolio.ts         # Datos bilingües (Encuentra.cu, NOVA Store, Ticket & ENZONA, CV)
+│   ├── hooks/                    # useTheme, useMediaQuery, usePageMeta
+│   ├── pages/                    # Home, CV (lineal ATS + descarga PDF directa), ProjectDetail
 │   ├── types/portfolio.ts        # Contratos estrictos de TypeScript
-│   └── utils/security.ts         # Validación de URLs y almacenamiento seguro
+│   └── utils/security.ts         # Sanitización de URLs, mailto seguro y almacenamiento local
 ├── .oxlintrc.json                # Reglas de análisis estático y accesibilidad (oxlint)
-├── index.html                    # Entrada HTML5 semántica y metadatos SEO
+├── index.html                    # Entrada HTML5, OpenGraph, Twitter Card y JSON-LD
 └── vite.config.ts                # Configuración de Vite, base relativa y CSP de build
 ```
 
 ## Comandos principales
 
 ```bash
-npm install        # Instala dependencias
+npm ci             # Instala dependencias reproducibles desde package-lock.json
 npm run dev        # Servidor de desarrollo en http://localhost:3000
-npm run lint       # Análisis estático con oxlint
+npm run lint       # Análisis estático con oxlint (--deny-warnings)
 npm run typecheck  # Verificación estricta de TypeScript 7
 npm run build      # Compila y genera ./dist listo para producción
-npm run deploy     # Publica ./dist en la rama gh-pages
+npm run deploy     # Publica ./dist manualmente en la rama gh-pages
 ```

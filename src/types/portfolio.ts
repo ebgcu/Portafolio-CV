@@ -1,8 +1,25 @@
 export type ThemeMode = 'light' | 'dark';
+export type Language = 'es' | 'en';
 
 export interface ProjectHighlight {
   readonly title: string;
   readonly description: string;
+}
+
+export interface ProjectMetric {
+  readonly value: string;
+  readonly label: string;
+}
+
+export interface DesignDecision {
+  readonly discarded: string;
+  readonly chosen: string;
+  readonly rationale: string;
+}
+
+export interface UserFlowStep {
+  readonly step: string;
+  readonly detail: string;
 }
 
 export interface ProjectGalleryItem {
@@ -17,7 +34,7 @@ export interface ProjectItem {
   readonly title: string;
   readonly category: string;
   readonly shortDescription: string;
-  readonly coverImage: string;
+  readonly coverImage?: string;
   readonly detailHeroImage?: string;
   readonly detailHeroAlt?: string;
   readonly imageAlt: string;
@@ -26,6 +43,11 @@ export interface ProjectItem {
     readonly mobile: string;
     readonly admin: string;
   };
+  readonly visualCard?: {
+    readonly badge: string;
+    readonly headline: string;
+    readonly items: readonly { readonly name: string; readonly scope: string }[];
+  };
   readonly role: string;
   readonly timeline: string;
   readonly tools: readonly string[];
@@ -33,12 +55,14 @@ export interface ProjectItem {
   readonly featured?: boolean;
   readonly challenge: string;
   readonly solution: string;
+  readonly userFlow?: readonly UserFlowStep[];
+  readonly designDecisions?: readonly DesignDecision[];
+  readonly metrics?: readonly ProjectMetric[];
   readonly highlights?: readonly ProjectHighlight[];
   readonly targetAudience?: readonly string[];
   readonly results: readonly string[];
   readonly gallery?: readonly ProjectGalleryItem[];
   readonly processImages: readonly string[];
-  readonly isUpcoming?: boolean;
 }
 
 export interface ExperienceItem {
@@ -68,23 +92,4 @@ export interface SocialLinkItem {
   readonly label: string;
   readonly ariaLabel?: string;
   readonly href: string;
-}
-
-export interface QuoteItem {
-  readonly quote: string;
-  readonly author: string;
-  readonly role: string;
-}
-
-export interface ContactFormState {
-  name: string;
-  email: string;
-  projectType: string;
-  message: string;
-  website: string;
-}
-
-export interface ContactValidationResult {
-  isValid: boolean;
-  errors: Partial<Record<keyof ContactFormState, string>>;
 }

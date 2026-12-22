@@ -24,11 +24,11 @@ export function MagneticButton({
 
   const x = useMotionValue(0);
   const y = useMotionValue(0);
-  const springConfig = { stiffness: 120, damping: 20, mass: 0.5 };
+  const springConfig = { stiffness: 220, damping: 24, mass: 0.4 };
   const xSpring = useSpring(x, springConfig);
   const ySpring = useSpring(y, springConfig);
-  const rotateX = useTransform(ySpring, [-100, 100], ['14deg', '-14deg']);
-  const rotateY = useTransform(xSpring, [-100, 100], ['-14deg', '14deg']);
+  const rotateX = useTransform(ySpring, [-40, 40], ['6deg', '-6deg']);
+  const rotateY = useTransform(xSpring, [-40, 40], ['-6deg', '6deg']);
 
   useEffect(() => {
     if (!magneticActive) {
@@ -47,11 +47,11 @@ export function MagneticButton({
       const distanceX = event.clientX - centerX;
       const distanceY = event.clientY - centerY;
       const distance = Math.hypot(distanceX, distanceY);
-      const maxDistance = 520;
+      const maxDistance = 110;
 
       if (distance < maxDistance) {
         const force = 1 - distance / maxDistance;
-        const power = force * force * 0.75;
+        const power = force * 0.22;
         x.set(distanceX * power);
         y.set(distanceY * power);
       } else {
@@ -66,8 +66,10 @@ export function MagneticButton({
     };
   }, [x, y, magneticActive]);
 
+  const isHash = href.startsWith('#');
+  const isMailto = href.toLowerCase().startsWith('mailto:');
   const isExternal = href.startsWith('https://');
-  const safeHref = isExternal || href.startsWith('#') ? href : '#';
+  const safeHref = isExternal || isMailto || isHash ? href : '#';
 
   return (
     <motion.a

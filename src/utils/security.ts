@@ -1,18 +1,11 @@
-import type {
-  ContactFormState,
-  ContactValidationResult,
-  ThemeMode,
-} from '@/types/portfolio';
+import type { ThemeMode } from '@/types/portfolio';
 
 const EMAIL_REGEX =
   /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)+$/;
 
 export const CONTACT_LIMITS = {
-  nameMax: 80,
   emailMax: 254,
-  messageMax: 1200,
   mailtoMaxUri: 1900,
-  submitCooldownMs: 8000,
 } as const;
 
 function stripControlCharacters(value: string, allowNewlines: boolean): string {
@@ -55,6 +48,31 @@ export function sanitizeExternalUrl(rawUrl: string | undefined): string | null {
   }
 }
 
+export function sanitizeLinkUrl(
+  rawUrl: string | undefined,
+): { href: string; isMailto: boolean } | null {
+  if (!rawUrl || typeof rawUrl !== 'string') {
+    return null;
+  }
+
+  const trimmed = rawUrl.trim();
+  if (!trimmed || trimmed.length > 2048) {
+    return null;
+  }
+
+  if (trimmed.toLowerCase().startsWith('mailto:')) {
+    const addressPart = trimmed.slice(7).split('?')[0] ?? '';
+    const decoded = decodeURIComponent(addressPart).trim();
+    if (!isValidEmail(decoded) || trimmed.length > CONTACT_LIMITS.mailtoMaxUri) {
+      return null;
+    }
+    return { href: trimmed, isMailto: true };
+  }
+
+  const httpsUrl = sanitizeExternalUrl(trimmed);
+  return httpsUrl ? { href: httpsUrl, isMailto: false } : null;
+}
+
 export function sanitizeSingleLine(value: string, maxLength: number): string {
   return stripControlCharacters(value, false)
     .replace(/\s+/g, ' ')
@@ -78,61 +96,35 @@ export function isValidEmail(email: string): boolean {
   return EMAIL_REGEX.test(normalized);
 }
 
-export function validateContactForm(
-  form: ContactFormState,
-): ContactValidationResult {
-  const errors: Partial<Record<keyof ContactFormState, string>> = {};
-
-  if (form.website.trim().length > 0) {
-    return { isValid: false, errors: { message: 'Solicitud bloqueada.' } };
-  }
-
-  const cleanName = sanitizeSingleLine(form.name, CONTACT_LIMITS.nameMax);
-  if (cleanName.length < 2) {
-    errors.name = 'Ingresa tu nombre completo (mínimo 2 caracteres).';
-  }
-
-  const cleanEmail = sanitizeSingleLine(form.email, CONTACT_LIMITS.emailMax);
-  if (!isValidEmail(cleanEmail)) {
-    errors.email = 'Ingresa un correo electrónico válido.';
-  }
-
-  const cleanMessage = sanitizeMultiline(
-    form.message,
-    CONTACT_LIMITS.messageMax,
-  );
-  if (cleanMessage.length < 15) {
-    errors.message = 'Cuéntame brevemente tu proyecto (mínimo 15 caracteres).';
-  }
-
-  return {
-    isValid: Object.keys(errors).length === 0,
-    errors,
-  };
-}
-
 export function buildSafeMailtoUri(params: {
   recipient: string;
-  subject: string;
-  body: string;
-}): string | null {
+  subject?: string;
+  body?: string;
+}): string {
   if (!isValidEmail(params.recipient)) {
-    return null;
+    return '';
   }
 
-  const safeSubject = sanitizeSingleLine(params.subject, 140);
-  const safeBody = sanitizeMultiline(params.body, 1100);
+  const query = new URLSearchParams();
+  if (params.subject) {
+    query.set('subject', sanitizeSingleLine(params.subject, 140));
+  }
+  if (params.body) {
+    query.set('body', sanitizeMultiline(params.body, 1100));
+  }
 
-  const uri = `mailto:${encodeURIComponent(params.recipient)}?subject=${encodeURIComponent(safeSubject)}&body=${encodeURIComponent(safeBody)}`;
+  const qs = query.toString().replace(/\+/g, '%20');
+  const uri = `mailto:${params.recipient.trim()}${qs ? `?${qs}` : ''}`;
 
   if (uri.length > CONTACT_LIMITS.mailtoMaxUri || !uri.startsWith('mailto:')) {
-    return null;
+    return `mailto:${params.recipient.trim()}`;
   }
 
   return uri;
 }
 
 const THEME_STORAGE_KEY = 'portfolio_theme_preference';
+const LANGUAGE_STORAGE_KEY = 'portfolio_language_preference';
 
 export const safeThemeStorage = {
   read(): ThemeMode | null {
@@ -146,6 +138,24 @@ export const safeThemeStorage = {
   write(theme: ThemeMode): void {
     try {
       window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+      // Ignore storage access errors in restricted sandbox contexts
+    }
+  },
+};
+
+export const safeLanguageStorage = {
+  read(): 'es' | 'en' | null {
+    try {
+      const value = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
+      return value === 'es' || value === 'en' ? value : null;
+    } catch {
+      return null;
+    }
+  },
+  write(language: 'es' | 'en'): void {
+    try {
+      window.localStorage.setItem(LANGUAGE_STORAGE_KEY, language);
     } catch {
       // Ignore storage access errors in restricted sandbox contexts
     }

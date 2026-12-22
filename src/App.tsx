@@ -3,6 +3,7 @@ import { useEffect } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import { Footer } from '@/components/layout/Footer';
 import { Navbar } from '@/components/layout/Navbar';
+import { LanguageProvider, useLanguage } from '@/context/LanguageContext';
 import { useTheme } from '@/hooks/useTheme';
 import CV from '@/pages/CV';
 import Home from '@/pages/Home';
@@ -20,18 +21,19 @@ function ScrollToTop() {
   return null;
 }
 
-export function App() {
+function AppShell() {
   const { theme, toggleTheme } = useTheme();
+  const { language } = useLanguage();
 
   return (
-    <MotionConfig reducedMotion="user">
+    <>
       <ScrollToTop />
       <div className="flex min-h-screen flex-col bg-[#f8fafc] font-sans text-slate-900 dark:bg-[#0b1120] dark:text-slate-100">
         <a
           href="#contenido-principal"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-blue-600 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
         >
-          Saltar al contenido principal
+          {language === 'en' ? 'Skip to main content' : 'Saltar al contenido principal'}
         </a>
 
         <Navbar theme={theme} onToggleTheme={toggleTheme} />
@@ -47,6 +49,16 @@ export function App() {
 
         <Footer theme={theme} />
       </div>
+    </>
+  );
+}
+
+export function App() {
+  return (
+    <MotionConfig reducedMotion="user">
+      <LanguageProvider>
+        <AppShell />
+      </LanguageProvider>
     </MotionConfig>
   );
 }

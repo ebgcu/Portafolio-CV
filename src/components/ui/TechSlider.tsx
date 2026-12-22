@@ -1,17 +1,34 @@
 import type { ReactNode } from 'react';
 import { FadeIn } from '@/components/ui/FadeIn';
+import { useLanguage } from '@/context/LanguageContext';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 
 interface TechItem {
   readonly name: string;
-  readonly category: string;
+  readonly categoryEs: string;
+  readonly categoryEn: string;
   readonly icon: ReactNode;
 }
 
-const TECH_ITEMS: readonly TechItem[] = [
+const PRODUCTION_TECH_ITEMS: readonly TechItem[] = [
+  {
+    name: 'Figma',
+    categoryEs: 'UI/UX · Sistemas',
+    categoryEn: 'UI/UX · Systems',
+    icon: (
+      <svg
+        viewBox="0 0 24 24"
+        className="h-7 w-7 fill-slate-500 transition-colors duration-200 group-hover:fill-[#F24E1E] dark:fill-slate-400"
+        aria-hidden="true"
+      >
+        <path d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.043 3.019 1.665 0 3.019-1.355 3.019-3.019v-3.019H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z" />
+      </svg>
+    ),
+  },
   {
     name: 'React',
-    category: 'UI · Producción',
+    categoryEs: 'UI · Producción',
+    categoryEn: 'UI · Production',
     icon: (
       <svg
         viewBox="-11.5 -10.23174 23 20.46348"
@@ -28,35 +45,9 @@ const TECH_ITEMS: readonly TechItem[] = [
     ),
   },
   {
-    name: 'Next.js',
-    category: 'SSR · Base académica',
-    icon: (
-      <svg
-        viewBox="0 0 24 24"
-        className="h-7 w-7 fill-slate-500 transition-colors duration-200 group-hover:fill-slate-950 dark:fill-slate-400 dark:group-hover:fill-white"
-        aria-hidden="true"
-      >
-        <path d="M11.5725 0c-.1763 0-.3098.0013-.3584.0067-.0516.0053-.2159.021-.3636.0328-3.4088.3073-6.1462 2.351-7.2838 5.4248C2.9993 8.0491 2.7278 10.1698 2.9285 12.3456c.3325 3.6042 2.2338 6.7304 5.2612 8.5696 3.4386 2.0897 7.5157 2.0879 10.9559-.0046 2.2338-1.3634 4.0061-3.3876 4.8791-5.8478.2179-.6147.3438-1.1999.4225-1.8814.0682-.5856.099-1.1858.0776-1.7859-.2135-5.9099-4.5468-11.093-10.4047-11.3911C11.8952.0031 11.7096 0 11.5725 0zm-.0772 1.2937c4.7627.2396 8.7373 3.8953 9.2066 8.6277.1177 1.1902.0485 2.2923-.2082 3.3791-.0845.3534-.1117.4581-.1648.6378-.3374 1.1444-.9338 2.1912-1.7213 3.0457-.2232.242-.3665.3906-.6004.6021-1.0164.921-2.2217 1.5956-3.5446 1.9783-.6047.1751-1.1887.2756-1.8247.3137-.1994.0119-.622.0141-.8321.0045-3.8047-.1744-7.0319-2.8773-7.7256-6.5603-.1297-.6889-.1807-1.3415-.1612-2.063.0312-1.1637.2529-2.2272.6622-3.2204.6878-1.6695 1.8542-3.0364 3.3623-3.9413.5874-.3528 1.2284-.6145 1.8994-.7756.5794-.1394 1.2185-.2074 1.8247-.2123.0578-.0005.1155-.0004.1732 0z" />
-        <path d="M15.2368 7.6753h-1.2897v6.1875h1.2897v-3.7697l3.0471 4.5752c.1208.1763.2086.2539.3041.2539.1197 0 .1938-.09.1938-.2267v-7.019c0-.1367-.0741-.2267-.1938-.2267h-.0941l-3.2571 4.8316V7.6753z" />
-      </svg>
-    ),
-  },
-  {
-    name: 'Angular',
-    category: 'Prototipado & Dev',
-    icon: (
-      <svg
-        viewBox="0 0 24 24"
-        className="h-7 w-7 fill-slate-500 transition-colors duration-200 group-hover:fill-[#DD0031] dark:fill-slate-400"
-        aria-hidden="true"
-      >
-        <path d="M12 2L2.5 5.4l1.45 12.56L12 22l8.05-4.04L21.5 5.4 12 2zm0 2.24l6.04 13.45h-2.25l-1.22-3.05H9.43l-1.22 3.05H5.96L12 4.24zm0 4.3l-1.82 4.38h3.64L12 8.54z" />
-      </svg>
-    ),
-  },
-  {
     name: 'Vue',
-    category: 'UI · Producción',
+    categoryEs: 'UI · Producción',
+    categoryEn: 'UI · Production',
     icon: (
       <svg
         viewBox="0 0 24 24"
@@ -68,34 +59,9 @@ const TECH_ITEMS: readonly TechItem[] = [
     ),
   },
   {
-    name: 'Svelte',
-    category: 'UI · Base académica',
-    icon: (
-      <svg
-        viewBox="0 0 24 24"
-        className="h-7 w-7 fill-slate-500 transition-colors duration-200 group-hover:fill-[#FF3E00] dark:fill-slate-400"
-        aria-hidden="true"
-      >
-        <path d="M18.67 2.86a5.28 5.28 0 0 0-7.24-1.58L6.16 4.65a4.85 4.85 0 0 0-2.19 3.31 4.98 4.98 0 0 0 .52 3.03 4.8 4.8 0 0 0-.77 2.13 5.14 5.14 0 0 0 .93 3.74 5.28 5.28 0 0 0 7.24 1.58l5.27-3.37a4.85 4.85 0 0 0 2.19-3.31 4.98 4.98 0 0 0-.52-3.03 4.8 4.8 0 0 0 .77-2.13 5.14 5.14 0 0 0-.93-3.74zm-2.51 9.04l-5.27 3.37a2.88 2.88 0 0 1-3.95-.86 2.74 2.74 0 0 1-.49-2.01 2.4 2.4 0 0 1 .2-.69l.15-.33.3.22a5.5 5.5 0 0 0 1.65.81l.16.05-.01.16a1.1 1.1 0 0 0 .2.76 1.15 1.15 0 0 0 1.58.34l5.27-3.37a1.07 1.07 0 0 0 .48-.73 1.13 1.13 0 0 0-.2-.83 1.15 1.15 0 0 0-1.58-.34l-2.01 1.29a3.5 3.5 0 0 1-4.8-1.05 3.35 3.35 0 0 1-.6-2.45 3.24 3.24 0 0 1 1.46-2.21l5.27-3.37a2.88 2.88 0 0 1 3.95.86 2.74 2.74 0 0 1 .49 2.01 2.4 2.4 0 0 1-.2.69l-.15.33-.3-.22a5.5 5.5 0 0 0-1.65-.81l-.16-.05.01-.16a1.1 1.1 0 0 0-.2-.76 1.15 1.15 0 0 0-1.58-.34L8.05 6.81a1.07 1.07 0 0 0-.48.73 1.13 1.13 0 0 0 .2.83 1.15 1.15 0 0 0 1.58.34l2.01-1.29a3.5 3.5 0 0 1 4.8 1.05 3.35 3.35 0 0 1 .6 2.45 3.24 3.24 0 0 1-1.46 2.21z" />
-      </svg>
-    ),
-  },
-  {
-    name: 'Astro',
-    category: 'Estático · Base',
-    icon: (
-      <svg
-        viewBox="0 0 24 24"
-        className="h-7 w-7 fill-slate-500 transition-colors duration-200 group-hover:fill-[#FF5D01] dark:fill-slate-400"
-        aria-hidden="true"
-      >
-        <path d="M8.36 17.56c-.76-.7-.98-2.16-.67-3.21.55.66 1.32.87 2.11.99 1.23.18 2.44.11 3.59-.44.13-.06.25-.15.4-.24.11.31.14.63.1.96-.1.79-.5 1.4-1.15 1.86-.26.19-.54.35-.81.53-.83.56-1.05 1.22-.74 2.18.02.07.05.13.08.23-.44-.19-.76-.48-1-.87-.25-.41-.36-.88-.37-1.36-.01-.31-.01-.62-.05-.93-.08-.65-.4-.95-.97-.97-.55-.02-.95.28-1.02.83-.01.14-.01.28-.02.43-.2-.04-.35-.11-.48-.2zM14.37 2h-4.74c-.33 0-.62.21-.73.53L4.4 15.8c.95-.52 1.98-.88 3.04-1.1l2.44-7.4c.16-.48.62-.8 1.12-.8s.96.32 1.12.8l2.44 7.4c1.06.22 2.09.58 3.04 1.1L15.1 2.53c-.11-.32-.4-.53-.73-.53z" />
-      </svg>
-    ),
-  },
-  {
     name: 'TypeScript',
-    category: 'Core · Producción',
+    categoryEs: 'Core · Tipado',
+    categoryEn: 'Core · Typed',
     icon: (
       <svg
         viewBox="0 0 24 24"
@@ -108,7 +74,8 @@ const TECH_ITEMS: readonly TechItem[] = [
   },
   {
     name: 'Tailwind CSS',
-    category: 'Estilos · Producción',
+    categoryEs: 'Estilos · UI',
+    categoryEn: 'Styling · UI',
     icon: (
       <svg
         viewBox="0 0 24 24"
@@ -120,8 +87,23 @@ const TECH_ITEMS: readonly TechItem[] = [
     ),
   },
   {
+    name: 'Cloudflare Workers',
+    categoryEs: 'Edge · Producción',
+    categoryEn: 'Edge · Production',
+    icon: (
+      <svg
+        viewBox="0 0 24 24"
+        className="h-7 w-7 fill-slate-500 transition-colors duration-200 group-hover:fill-[#F38020] dark:fill-slate-400"
+        aria-hidden="true"
+      >
+        <path d="M16.509 16.447c.147-.507.09-.976-.16-1.321-.231-.317-.614-.503-1.08-.525l-8.803-.114a.18.18 0 0 1-.146-.077.185.185 0 0 1-.024-.163.237.237 0 0 1 .209-.156l8.884-.115c1.053-.048 2.195-.902 2.596-1.946l.507-1.32a.394.394 0 0 0 .017-.213C17.926 7.89 15.616 6 12.86 6c-2.548 0-4.716 1.647-5.493 3.937a2.52 2.52 0 0 0-1.76-.491c-1.179.118-2.126 1.07-2.238 2.25a2.58 2.58 0 0 0 .068.867C1.508 12.62 0 14.2 0 16.14c0 .172.013.341.036.508a.198.198 0 0 0 .195.171h15.963a.245.245 0 0 0 .234-.175l.08-.197zM19.354 11.454c-.082 0-.163.003-.244.008a.157.157 0 0 0-.139.11l-.346 1.196c-.148.507-.09.976.16 1.321.23.318.613.503 1.079.525l1.884.114c.06.004.112.035.145.077.033.046.042.104.024.163a.237.237 0 0 1-.209.156l-1.958.114c-1.058.049-2.2.903-2.6 1.947l-.141.367c-.026.07.024.144.098.144h6.736a.184.184 0 0 0 .178-.135A4.642 4.642 0 0 0 24 16.101c0-2.566-2.08-4.647-4.646-4.647z" />
+      </svg>
+    ),
+  },
+  {
     name: 'Vite',
-    category: 'Build · Producción',
+    categoryEs: 'Build · Producción',
+    categoryEn: 'Build · Production',
     icon: (
       <svg
         viewBox="0 0 24 24"
@@ -134,7 +116,8 @@ const TECH_ITEMS: readonly TechItem[] = [
   },
   {
     name: 'HTML5 / CSS3',
-    category: 'Estándares · Principal',
+    categoryEs: 'Estándares · Core',
+    categoryEn: 'Standards · Core',
     icon: (
       <svg
         viewBox="0 0 24 24"
@@ -146,60 +129,9 @@ const TECH_ITEMS: readonly TechItem[] = [
     ),
   },
   {
-    name: 'Node.js',
-    category: 'Backend · Base',
-    icon: (
-      <svg
-        viewBox="0 0 24 24"
-        className="h-7 w-7 fill-slate-500 transition-colors duration-200 group-hover:fill-[#5FA04E] dark:fill-slate-400"
-        aria-hidden="true"
-      >
-        <path d="M11.998 1.5a1.5 1.5 0 0 0-.75.2L3.548 6.145a1.5 1.5 0 0 0-.75 1.3v8.89a1.5 1.5 0 0 0 .75 1.3l7.7 4.445a1.5 1.5 0 0 0 1.5 0l7.7-4.445a1.5 1.5 0 0 0 .75-1.3v-8.89a1.5 1.5 0 0 0-.75-1.3L12.748 1.7a1.5 1.5 0 0 0-.75-.2zm.002 4.35c2.29 0 3.74 1.01 3.84 2.81h-1.88c-.1-.81-.76-1.26-1.92-1.26-1.15 0-1.86.44-1.86 1.15 0 .64.48.95 2.09 1.21 2.41.39 3.63 1.11 3.63 2.86 0 1.84-1.48 2.98-3.84 2.98-2.48 0-4.01-1.09-4.12-2.99h1.91c.13.94.91 1.43 2.24 1.43 1.24 0 1.94-.46 1.94-1.23 0-.69-.5-1.01-2.21-1.29-2.36-.39-3.54-1.09-3.54-2.81 0-1.73 1.42-2.86 3.72-2.86z" />
-      </svg>
-    ),
-  },
-  {
-    name: 'Express',
-    category: 'API · Base',
-    icon: (
-      <svg
-        viewBox="0 0 24 24"
-        className="h-7 w-7 fill-slate-500 transition-colors duration-200 group-hover:fill-slate-950 dark:fill-slate-400 dark:group-hover:fill-white"
-        aria-hidden="true"
-      >
-        <path d="M24 18.588a1.529 1.529 0 0 1-1.895-.72l-3.45-4.771-.5-.667-4.003 5.444a1.466 1.466 0 0 1-1.802.708l5.158-6.92-4.798-6.251a1.595 1.595 0 0 1 1.9.666l3.576 4.83 3.596-4.81a1.435 1.435 0 0 1 1.788-.668L21.708 7.9l-2.522 3.283a.666.666 0 0 0 0 .994l4.804 6.412zM.002 11.576l.42-2.075c1.154-4.103 5.858-5.81 9.094-3.27 1.895 1.489 2.368 3.597 2.275 5.973H1.116C.943 16.447 4.005 19.009 7.92 17.7a4.078 4.078 0 0 0 2.582-2.876c.207-.666.548-.78 1.174-.588a5.417 5.417 0 0 1-2.589 3.957 6.272 6.272 0 0 1-7.306-.933 6.575 6.575 0 0 1-1.64-3.858c0-.235-.08-.455-.134-.666A88.33 88.33 0 0 1 0 11.577zm1.127-.286h9.654c-.06-3.076-2.001-5.258-4.59-5.278-2.882-.04-4.944 2.094-5.071 5.264z" />
-      </svg>
-    ),
-  },
-  {
-    name: 'Cloudflare Workers',
-    category: 'Edge · Producción',
-    icon: (
-      <svg
-        viewBox="0 0 24 24"
-        className="h-7 w-7 fill-slate-500 transition-colors duration-200 group-hover:fill-[#F38020] dark:fill-slate-400"
-        aria-hidden="true"
-      >
-        <path d="M16.509 16.447c.147-.507.09-.976-.16-1.321-.231-.317-.614-.503-1.08-.525l-8.803-.114a.18.18 0 0 1-.146-.077.185.185 0 0 1-.024-.163.237.237 0 0 1 .209-.156l8.884-.115c1.053-.048 2.195-.902 2.596-1.946l.507-1.32a.394.394 0 0 0 .017-.213C17.926 7.89 15.616 6 12.86 6c-2.548 0-4.716 1.647-5.493 3.937a2.52 2.52 0 0 0-1.76-.491c-1.179.118-2.126 1.07-2.238 2.25a2.58 2.58 0 0 0 .068.867C1.508 12.62 0 14.2 0 16.14c0 .172.013.341.036.508a.198.198 0 0 0 .195.171h15.963a.245.245 0 0 0 .234-.175l.08-.197zM19.354 11.454c-.082 0-.163.003-.244.008a.157.157 0 0 0-.139.11l-.346 1.196c-.148.507-.09.976.16 1.321.23.318.613.503 1.079.525l1.884.114c.06.004.112.035.145.077.033.046.042.104.024.163a.237.237 0 0 1-.209.156l-1.958.114c-1.058.049-2.2.903-2.6 1.947l-.141.367c-.026.07.024.144.098.144h6.736a.184.184 0 0 0 .178-.135A4.642 4.642 0 0 0 24 16.101c0-2.566-2.08-4.647-4.646-4.647z" />
-      </svg>
-    ),
-  },
-  {
-    name: 'Figma',
-    category: 'UI/UX · Principal',
-    icon: (
-      <svg
-        viewBox="0 0 24 24"
-        className="h-7 w-7 fill-slate-500 transition-colors duration-200 group-hover:fill-[#F24E1E] dark:fill-slate-400"
-        aria-hidden="true"
-      >
-        <path d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.043 3.019 1.665 0 3.019-1.355 3.019-3.019v-3.019H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z" />
-      </svg>
-    ),
-  },
-  {
-    name: 'Adobe Photoshop',
-    category: 'Visual · Principal',
+    name: 'Photoshop',
+    categoryEs: 'Visual · Edición',
+    categoryEn: 'Visual · Editing',
     icon: (
       <svg
         viewBox="0 0 24 24"
@@ -211,21 +143,9 @@ const TECH_ITEMS: readonly TechItem[] = [
     ),
   },
   {
-    name: 'Adobe XD',
-    category: 'Prototipado · Principal',
-    icon: (
-      <svg
-        viewBox="0 0 24 24"
-        className="h-7 w-7 fill-slate-500 transition-colors duration-200 group-hover:fill-[#FF61F6] dark:fill-slate-400"
-        aria-hidden="true"
-      >
-        <path d="M4.25 1h15.5A3.25 3.25 0 0 1 23 4.25v15.5A3.25 3.25 0 0 1 19.75 23H4.25A3.25 3.25 0 0 1 1 19.75V4.25A3.25 3.25 0 0 1 4.25 1zm1.35 6.4l2.74 4.53-2.9 4.67h2.17l1.82-3.22 1.84 3.22h2.2l-2.91-4.7 2.74-4.5h-2.14l-1.69 3.04-1.68-3.04H5.6zm11.27-.24v2.92a2.95 2.95 0 0 0-1.27-.27c-1.88 0-3.22 1.43-3.22 3.47 0 2.05 1.29 3.47 3.16 3.47.69 0 1.32-.24 1.78-.72l.14.57h1.68V7.16h-2.27zm-1.15 4.26c.48 0 .89.18 1.15.49v2.75a1.52 1.52 0 0 1-1.14.48c-.94 0-1.54-.73-1.54-1.86 0-1.12.6-1.86 1.53-1.86z" />
-      </svg>
-    ),
-  },
-  {
     name: 'Illustrator',
-    category: 'Vectorial · Principal',
+    categoryEs: 'Vectorial · Marca',
+    categoryEn: 'Vector · Brand',
     icon: (
       <svg
         viewBox="0 0 24 24"
@@ -238,7 +158,7 @@ const TECH_ITEMS: readonly TechItem[] = [
   },
 ];
 
-function TechCard({ item }: { item: TechItem }) {
+function TechCard({ item, isEn }: { item: TechItem; isEn: boolean }) {
   return (
     <div className="group flex shrink-0 items-center gap-3.5 px-2 py-2">
       <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200/90 bg-white shadow-xs transition-colors duration-200 group-hover:border-slate-300 dark:border-slate-800 dark:bg-[#111827] dark:shadow-none dark:group-hover:border-slate-700">
@@ -249,7 +169,7 @@ function TechCard({ item }: { item: TechItem }) {
           {item.name}
         </p>
         <p className="font-mono text-[11px] text-slate-500 whitespace-nowrap dark:text-slate-400">
-          {item.category}
+          {isEn ? item.categoryEn : item.categoryEs}
         </p>
       </div>
     </div>
@@ -257,6 +177,8 @@ function TechCard({ item }: { item: TechItem }) {
 }
 
 export function TechSlider() {
+  const { language } = useLanguage();
+  const isEn = language === 'en';
   const prefersReducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
 
   return (
@@ -268,27 +190,31 @@ export function TechSlider() {
         <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <p className="mb-2 font-mono text-xs font-medium tracking-widest text-blue-600 uppercase dark:text-blue-400">
-              Stack tecnológico
+              {isEn ? 'Production stack' : 'Stack de producción'}
             </p>
             <h2
               id="tech-slider-heading"
               className="text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl dark:text-white"
             >
-              Herramientas y tecnologías que utilizo
+              {isEn
+                ? 'Tools I ship with daily'
+                : 'Herramientas con las que llevo productos a producción'}
             </h2>
           </div>
           <p className="max-w-md text-sm text-slate-600 dark:text-slate-400">
-            Desde prototipado visual hasta interfaces web multiplataforma, sitios estáticos y APIs backend.
+            {isEn
+              ? 'Focused on design systems, typed frontend, and edge deployment.'
+              : 'Enfocado en sistemas de diseño, frontend tipado y despliegue ligero.'}
           </p>
         </div>
       </FadeIn>
 
-      <FadeIn delay={0.12}>
+      <FadeIn delay={0.08}>
         {prefersReducedMotion ? (
-          <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-            {TECH_ITEMS.map((item) => (
+          <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-5">
+            {PRODUCTION_TECH_ITEMS.map((item) => (
               <li key={item.name}>
-                <TechCard item={item} />
+                <TechCard item={item} isEn={isEn} />
               </li>
             ))}
           </ul>
@@ -296,9 +222,9 @@ export function TechSlider() {
           <div className="group relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
             <div className="animate-tech-marquee flex w-max group-hover:[animation-play-state:paused] group-focus-within:[animation-play-state:paused]">
               <ul className="flex shrink-0 items-center gap-8 pr-8 sm:gap-12 sm:pr-12">
-                {TECH_ITEMS.map((item) => (
+                {PRODUCTION_TECH_ITEMS.map((item) => (
                   <li key={item.name} className="shrink-0">
-                    <TechCard item={item} />
+                    <TechCard item={item} isEn={isEn} />
                   </li>
                 ))}
               </ul>
@@ -306,15 +232,21 @@ export function TechSlider() {
                 aria-hidden="true"
                 className="flex shrink-0 items-center gap-8 pr-8 sm:gap-12 sm:pr-12"
               >
-                {TECH_ITEMS.map((item) => (
+                {PRODUCTION_TECH_ITEMS.map((item) => (
                   <li key={`${item.name}-dup`} className="shrink-0">
-                    <TechCard item={item} />
+                    <TechCard item={item} isEn={isEn} />
                   </li>
                 ))}
               </ul>
             </div>
           </div>
         )}
+
+        <p className="mt-7 font-mono text-xs text-slate-500 dark:text-slate-400">
+          {isEn
+            ? 'Complementary / foundational experience: Angular · Next.js · Svelte · Astro · Node.js · Express · Adobe XD'
+            : 'Base complementaria / académica: Angular · Next.js · Svelte · Astro · Node.js · Express · Adobe XD'}
+        </p>
       </FadeIn>
     </section>
   );

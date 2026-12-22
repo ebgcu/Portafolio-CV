@@ -2,16 +2,18 @@ import { motion } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 import developerWorkspaceImg from '@/assets/images/developer_hoodie_workspace_1797228182637.webp';
 import ebgLogoDark from '@/assets/logo/ebg-logo-dark.webp';
+import { CopyEmailButton } from '@/components/ui/CopyEmailButton';
 import { FadeIn } from '@/components/ui/FadeIn';
 import { MagneticButton } from '@/components/ui/MagneticButton';
 import { MetallicText } from '@/components/ui/MetallicText';
 import { ProjectCard } from '@/components/ui/ProjectCard';
-import { QuoteSlider } from '@/components/ui/QuoteSlider';
 import { SafeExternalLink } from '@/components/ui/SafeExternalLink';
 import { SafeImage } from '@/components/ui/SafeImage';
 import { TechSlider } from '@/components/ui/TechSlider';
-import { AUTHOR, CLOSING_QUOTES, PROJECTS } from '@/data/portfolio';
+import { useLanguage } from '@/context/LanguageContext';
+import { getPortfolioContent } from '@/data/portfolio';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
+import { usePageMeta } from '@/hooks/usePageMeta';
 import type { ThemeMode } from '@/types/portfolio';
 
 interface HomeProps {
@@ -19,9 +21,21 @@ interface HomeProps {
 }
 
 export default function Home({ theme }: HomeProps) {
+  const { language } = useLanguage();
+  const isEn = language === 'en';
+  const { author, projects } = getPortfolioContent(language);
   const [isHoveringTech, setIsHoveringTech] = useState(false);
   const techListRef = useRef<HTMLUListElement>(null);
   const prefersReducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
+
+  usePageMeta({
+    title: isEn
+      ? 'Edgar Betancourt — Product Designer & Frontend Developer'
+      : 'Edgar Betancourt — Product Designer & Frontend Developer',
+    description: isEn
+      ? 'Portfolio of Edgar Betancourt Galvez: Product Designer & Frontend Developer specializing in Figma, React, Vue, TypeScript, Tailwind CSS, and Cloudflare Workers.'
+      : 'Portafolio de Edgar Betancourt Galvez: Product Designer y Desarrollador Frontend especializado en Figma, React, Vue, TypeScript y Tailwind CSS.',
+  });
 
   useEffect(() => {
     const listEl = techListRef.current;
@@ -40,7 +54,7 @@ export default function Home({ theme }: HomeProps) {
 
   return (
     <>
-      <section className="relative flex min-h-[85svh] flex-col items-center justify-center overflow-hidden px-4 pt-32 pb-16 text-center sm:px-6 sm:pt-40 sm:pb-20">
+      <section className="relative flex min-h-[82svh] flex-col items-center justify-center overflow-hidden px-4 pt-32 pb-16 text-center sm:px-6 sm:pt-36 sm:pb-20">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,#0f172a0b_1px,transparent_1px),linear-gradient(to_bottom,#0f172a0b_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_65%_55%_at_50%_0%,#000_70%,transparent_100%)] dark:bg-[linear-gradient(to_right,#ffffff0e_1px,transparent_1px),linear-gradient(to_bottom,#ffffff0e_1px,transparent_1px)]"
@@ -51,57 +65,49 @@ export default function Home({ theme }: HomeProps) {
         />
 
         <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 36 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.15 }}
-          transition={{ duration: 1.15, ease: [0.22, 1, 0.36, 1] }}
-          className="flex w-full max-w-3xl flex-col items-center space-y-7 text-center sm:space-y-8"
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          className="flex w-full max-w-3xl flex-col items-center space-y-6 text-center sm:space-y-7"
         >
           <p className="font-mono text-xs font-medium tracking-[0.16em] text-slate-600 uppercase dark:text-slate-400">
-            {AUTHOR.eyebrow}
+            {author.eyebrow}
           </p>
 
-          <h1 className="w-full text-[clamp(2.25rem,8vw,5.25rem)] leading-[1.06] font-bold tracking-tighter text-balance">
-            <MetallicText theme={theme}>{AUTHOR.shortName}</MetallicText>
+          <h1 className="w-full text-[clamp(2.25rem,7.5vw,5rem)] leading-[1.06] font-bold tracking-tighter text-balance">
+            <MetallicText theme={theme}>{author.shortName}</MetallicText>
           </h1>
 
-          <figure className="mx-auto max-w-2xl pt-1 text-center">
-            <div
-              aria-hidden="true"
-              className="mb-3 flex items-center justify-center gap-3"
-            >
-              <span className="h-px w-12 bg-gradient-to-r from-transparent to-slate-300 dark:to-slate-700" />
-              <span className="font-serif text-3xl leading-none text-blue-600/85 select-none dark:text-blue-400/85">
-                “
-              </span>
-              <span className="h-px w-12 bg-gradient-to-l from-transparent to-slate-300 dark:to-slate-700" />
-            </div>
+          <p className="mx-auto max-w-2xl text-base leading-relaxed text-balance text-slate-600 sm:text-lg md:text-xl dark:text-slate-300">
+            {author.heroLead}
+          </p>
 
-            <blockquote className="font-serif text-lg leading-[1.78] font-normal italic tracking-[0.01em] text-balance text-slate-700 sm:text-xl md:text-[1.35rem] dark:text-slate-200/95">
-              {AUTHOR.heroLead}
-            </blockquote>
-
-            <div
-              aria-hidden="true"
-              className="mt-4 flex items-center justify-center"
-            >
-              <span className="h-px w-24 bg-gradient-to-r from-transparent via-slate-300 to-transparent dark:via-slate-700" />
-            </div>
-          </figure>
-
-          <div className="flex w-full flex-col items-center gap-8 pt-4">
+          <div className="flex w-full flex-col items-center gap-8 pt-2">
             <MagneticButton
-              href={AUTHOR.gmailComposeUrl}
+              href={author.mailtoUrl}
               disabled={isHoveringTech}
             >
-              Hablemos
+              {isEn ? "Let's talk" : 'Hablemos'}
             </MagneticButton>
 
             <ul
               ref={techListRef}
-              aria-label="Tecnologías principales"
-              className="mt-4 flex flex-wrap justify-center gap-6 opacity-75 transition-opacity duration-300 hover:opacity-100 sm:gap-8"
+              aria-label={isEn ? 'Core production stack' : 'Stack principal de producción'}
+              className="mt-2 flex flex-wrap justify-center gap-6 opacity-80 transition-opacity duration-200 hover:opacity-100 sm:gap-8"
             >
+              <li className="group flex flex-col items-center gap-2">
+                <svg
+                  viewBox="0 0 24 24"
+                  className="h-6 w-6 fill-slate-500 transition-colors duration-200 group-hover:fill-[#F24E1E] dark:fill-slate-400"
+                  aria-hidden="true"
+                >
+                  <path d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.043 3.019 1.665 0 3.019-1.355 3.019-3.019v-3.019H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z" />
+                </svg>
+                <span className="text-xs text-slate-500 transition-colors group-hover:text-slate-900 dark:group-hover:text-slate-200">
+                  Figma
+                </span>
+              </li>
+
               <li className="group flex flex-col items-center gap-2">
                 <svg
                   viewBox="-11.5 -10.23174 23 20.46348"
@@ -123,13 +129,13 @@ export default function Home({ theme }: HomeProps) {
               <li className="group flex flex-col items-center gap-2">
                 <svg
                   viewBox="0 0 24 24"
-                  className="h-6 w-6 fill-slate-500 transition-colors duration-200 group-hover:fill-[#06B6D4] dark:fill-slate-400"
+                  className="h-6 w-6 fill-slate-500 transition-colors duration-200 group-hover:fill-[#4FC08D] dark:fill-slate-400"
                   aria-hidden="true"
                 >
-                  <path d="M12.001,4.8c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 C13.666,10.618,15.027,12,18.001,12c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C16.337,6.182,14.976,4.8,12.001,4.8z M6.001,12c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 c1.177,1.194,2.538,2.576,5.512,2.576c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C10.337,13.382,8.976,12,6.001,12z" />
+                  <path d="M19.197 1.608h-3.688L12 7.685 8.491 1.608H1.5l10.5 18.184L22.5 1.608h-3.303zM4.94 3.608h2.393L12 11.693l4.667-8.085h2.393L12 15.838 4.94 3.608z" />
                 </svg>
                 <span className="text-xs text-slate-500 transition-colors group-hover:text-slate-900 dark:group-hover:text-slate-200">
-                  Tailwind
+                  Vue
                 </span>
               </li>
 
@@ -149,27 +155,26 @@ export default function Home({ theme }: HomeProps) {
               <li className="group flex flex-col items-center gap-2">
                 <svg
                   viewBox="0 0 24 24"
-                  className="h-6 w-6 fill-slate-500 transition-colors duration-200 group-hover:fill-[#F24E1E] dark:fill-slate-400"
+                  className="h-6 w-6 fill-slate-500 transition-colors duration-200 group-hover:fill-[#06B6D4] dark:fill-slate-400"
                   aria-hidden="true"
                 >
-                  <path d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.043 3.019 1.665 0 3.019-1.355 3.019-3.019v-3.019H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z" />
+                  <path d="M12.001,4.8c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 C13.666,10.618,15.027,12,18.001,12c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C16.337,6.182,14.976,4.8,12.001,4.8z M6.001,12c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 c1.177,1.194,2.538,2.576,5.512,2.576c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C10.337,13.382,8.976,12,6.001,12z" />
                 </svg>
                 <span className="text-xs text-slate-500 transition-colors group-hover:text-slate-900 dark:group-hover:text-slate-200">
-                  Figma
+                  Tailwind
                 </span>
               </li>
 
               <li className="group flex flex-col items-center gap-2">
                 <svg
                   viewBox="0 0 24 24"
-                  className="h-6 w-6 fill-slate-500 transition-colors duration-200 group-hover:fill-slate-950 dark:fill-slate-400 dark:group-hover:fill-white"
+                  className="h-6 w-6 fill-slate-500 transition-colors duration-200 group-hover:fill-[#F38020] dark:fill-slate-400"
                   aria-hidden="true"
                 >
-                  <path d="M11.5725 0c-.1763 0-.3098.0013-.3584.0067-.0516.0053-.2159.021-.3636.0328-3.4088.3073-6.1462 2.351-7.2838 5.4248C2.9993 8.0491 2.7278 10.1698 2.9285 12.3456c.3325 3.6042 2.2338 6.7304 5.2612 8.5696 3.4386 2.0897 7.5157 2.0879 10.9559-.0046 2.2338-1.3634 4.0061-3.3876 4.8791-5.8478.2179-.6147.3438-1.1999.4225-1.8814.0682-.5856.099-1.1858.0776-1.7859-.2135-5.9099-4.5468-11.093-10.4047-11.3911C11.8952.0031 11.7096 0 11.5725 0zm-.0772 1.2937c4.7627.2396 8.7373 3.8953 9.2066 8.6277.1177 1.1902.0485 2.2923-.2082 3.3791-.0845.3534-.1117.4581-.1648.6378-.3374 1.1444-.9338 2.1912-1.7213 3.0457-.2232.242-.3665.3906-.6004.6021-1.0164.921-2.2217 1.5956-3.5446 1.9783-.6047.1751-1.1887.2756-1.8247.3137-.1994.0119-.622.0141-.8321.0045-3.8047-.1744-7.0319-2.8773-7.7256-6.5603-.1297-.6889-.1807-1.3415-.1612-2.063.0312-1.1637.2529-2.2272.6622-3.2204.6878-1.6695 1.8542-3.0364 3.3623-3.9413.5874-.3528 1.2284-.6145 1.8994-.7756.5794-.1394 1.2185-.2074 1.8247-.2123.0578-.0005.1155-.0004.1732 0z" />
-                  <path d="M15.2368 7.6753h-1.2897v6.1875h1.2897v-3.7697l3.0471 4.5752c.1208.1763.2086.2539.3041.2539.1197 0 .1938-.09.1938-.2267v-7.019c0-.1367-.0741-.2267-.1938-.2267h-.0941l-3.2571 4.8316V7.6753z" />
+                  <path d="M16.509 16.447c.147-.507.09-.976-.16-1.321-.231-.317-.614-.503-1.08-.525l-8.803-.114a.18.18 0 0 1-.146-.077.185.185 0 0 1-.024-.163.237.237 0 0 1 .209-.156l8.884-.115c1.053-.048 2.195-.902 2.596-1.946l.507-1.32a.394.394 0 0 0 .017-.213C17.926 7.89 15.616 6 12.86 6c-2.548 0-4.716 1.647-5.493 3.937a2.52 2.52 0 0 0-1.76-.491c-1.179.118-2.126 1.07-2.238 2.25a2.58 2.58 0 0 0 .068.867C1.508 12.62 0 14.2 0 16.14c0 .172.013.341.036.508a.198.198 0 0 0 .195.171h15.963a.245.245 0 0 0 .234-.175l.08-.197zM19.354 11.454c-.082 0-.163.003-.244.008a.157.157 0 0 0-.139.11l-.346 1.196c-.148.507-.09.976.16 1.321.23.318.613.503 1.079.525l1.884.114c.06.004.112.035.145.077.033.046.042.104.024.163a.237.237 0 0 1-.209.156l-1.958.114c-1.058.049-2.2.903-2.6 1.947l-.141.367c-.026.07.024.144.098.144h6.736a.184.184 0 0 0 .178-.135A4.642 4.642 0 0 0 24 16.101c0-2.566-2.08-4.647-4.646-4.647z" />
                 </svg>
                 <span className="text-xs text-slate-500 transition-colors group-hover:text-slate-900 dark:group-hover:text-slate-200">
-                  Next.js
+                  Cloudflare
                 </span>
               </li>
             </ul>
@@ -181,19 +186,21 @@ export default function Home({ theme }: HomeProps) {
         <FadeIn>
           <div className="mb-10 text-left sm:mb-12">
             <h2 className="mb-3 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl dark:text-white">
-              Proyectos Seleccionados
+              {isEn ? 'Selected Case Studies' : 'Casos de Estudio'}
             </h2>
             <p className="text-base text-slate-600 sm:text-lg dark:text-slate-400">
-              Una muestra de mi trabajo reciente.
+              {isEn
+                ? 'Production work and real UX/frontend scope — no placeholders.'
+                : 'Productos reales en producción y participación verificable — sin rellenos.'}
             </p>
           </div>
         </FadeIn>
 
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
-          {PROJECTS.map((project, index) => (
+          {projects.map((project, index) => (
             <FadeIn
               key={project.id}
-              delay={index * 0.14}
+              delay={index * 0.08}
               className={project.featured ? 'md:col-span-2' : ''}
             >
               <ProjectCard project={project} featured={Boolean(project.featured)} />
@@ -210,10 +217,10 @@ export default function Home({ theme }: HomeProps) {
           <div className="md:col-span-7">
             <FadeIn>
               <h2 className="mb-6 text-3xl font-bold tracking-tight text-slate-950 sm:mb-8 sm:text-4xl dark:text-white">
-                Sobre mí
+                {isEn ? 'About me' : 'Sobre mí'}
               </h2>
               <div className="space-y-5 text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-400">
-                {AUTHOR.aboutParagraphs.map((paragraph) => (
+                {author.aboutParagraphs.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
               </div>
@@ -221,14 +228,18 @@ export default function Home({ theme }: HomeProps) {
           </div>
 
           <div className="relative flex justify-center md:col-span-5 md:justify-end">
-            <FadeIn delay={0.2}>
+            <FadeIn delay={0.1}>
               <div className="relative aspect-[4/5] w-64 max-w-full overflow-hidden rounded-3xl border border-slate-200/90 bg-[#0b1120] shadow-[0_20px_50px_-15px_rgba(15,23,42,0.22)] sm:w-[280px] dark:border-slate-800 dark:shadow-none">
                 <SafeImage
                   src={developerWorkspaceImg}
-                  alt="Diseñador de producto y desarrollador trabajando con sudadera en oficina doméstica"
-                  fallbackTitle={AUTHOR.shortName}
+                  alt={
+                    isEn
+                      ? 'Product designer and developer working in a home office'
+                      : 'Diseñador de producto y desarrollador trabajando con sudadera en oficina doméstica'
+                  }
+                  fallbackTitle={author.shortName}
                   loading="lazy"
-                  className="h-full w-full object-cover object-center"
+                  className="absolute inset-0 h-full w-full object-cover object-center"
                 />
                 <div
                   aria-hidden="true"
@@ -236,7 +247,7 @@ export default function Home({ theme }: HomeProps) {
                 />
                 <div className="relative z-10 flex h-full flex-col justify-between p-7">
                   <span className="font-mono text-xs font-medium text-blue-300">
-                    {AUTHOR.location}
+                    {author.location}
                   </span>
                   <div>
                     <img
@@ -249,7 +260,7 @@ export default function Home({ theme }: HomeProps) {
                       className="h-10 w-auto object-contain sm:h-11"
                     />
                     <p className="mt-2.5 text-sm font-medium text-slate-200">
-                      {AUTHOR.role}
+                      {author.role}
                     </p>
                   </div>
                 </div>
@@ -266,37 +277,64 @@ export default function Home({ theme }: HomeProps) {
       <TechSlider />
 
       <section
-        aria-label="Citas de diseño y cierre"
-        className="mx-auto w-full max-w-4xl border-t border-slate-200/80 px-4 py-20 text-center sm:px-6 sm:py-28 dark:border-slate-800/80"
+        aria-labelledby="closing-cta-heading"
+        className="mx-auto w-full max-w-4xl border-t border-slate-200/80 px-4 py-20 sm:px-6 sm:py-24 dark:border-slate-800/80"
       >
         <FadeIn>
-          <QuoteSlider quotes={CLOSING_QUOTES} intervalMs={5000} />
-
-          <div className="mt-10 space-y-5">
-            <p className="mx-auto max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-400">
-              {AUTHOR.closingInvite}
+          <div className="rounded-3xl border border-slate-200/90 bg-white p-7 text-left shadow-[0_12px_36px_-12px_rgba(15,23,42,0.08)] sm:p-10 md:p-12 dark:border-slate-800 dark:bg-[#111827] dark:shadow-none">
+            <p className="mb-3 font-mono text-xs font-medium tracking-widest text-blue-600 uppercase dark:text-blue-400">
+              {author.closingEyebrow}
+            </p>
+            <h2
+              id="closing-cta-heading"
+              className="mb-4 max-w-2xl text-2xl font-bold tracking-tight text-balance text-slate-950 sm:text-3xl md:text-4xl dark:text-white"
+            >
+              {author.closingTitle}
+            </h2>
+            <p className="mb-6 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
+              {author.closingBody}
             </p>
 
-            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-semibold">
+            <ul className="mb-8 space-y-2.5 text-sm text-slate-700 sm:text-base dark:text-slate-300">
+              {author.closingBullets.map((item) => (
+                <li key={item} className="flex items-start gap-2.5">
+                  <span
+                    aria-hidden="true"
+                    className="mt-0.5 font-bold text-blue-600 dark:text-blue-400"
+                  >
+                    ✓
+                  </span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-3 text-sm font-semibold">
               <SafeExternalLink
-                href={AUTHOR.gmailComposeUrl}
-                className="inline-flex min-h-[40px] items-center gap-1.5 text-blue-600 underline decoration-blue-600/30 underline-offset-4 transition-colors hover:text-blue-700 hover:decoration-blue-600 dark:text-blue-400 dark:decoration-blue-400/30 dark:hover:text-blue-300"
+                href={author.mailtoUrl}
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-white shadow-xs transition-colors hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600"
               >
-                <span>Escribir por Gmail</span>
+                <span>{isEn ? 'Send email' : 'Enviar correo'}</span>
                 <span aria-hidden="true">→</span>
               </SafeExternalLink>
-              <span
-                aria-hidden="true"
-                className="text-slate-300 dark:text-slate-700"
-              >
-                ·
-              </span>
+              <CopyEmailButton
+                label={isEn ? 'Copy email' : 'Copiar correo'}
+                copiedLabel={isEn ? 'Copied!' : '¡Copiado!'}
+                className="min-h-[44px] rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-slate-800 hover:border-slate-300 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-200 dark:hover:border-slate-600"
+              />
               <SafeExternalLink
-                href={AUTHOR.telegramUrl}
-                className="inline-flex min-h-[40px] items-center gap-1.5 text-slate-700 underline decoration-slate-300 underline-offset-4 transition-colors hover:text-slate-950 dark:text-slate-300 dark:decoration-slate-700 dark:hover:text-white"
+                href={author.gmailComposeUrl}
+                className="inline-flex min-h-[40px] items-center gap-1 text-slate-600 underline decoration-slate-300 underline-offset-4 transition-colors hover:text-slate-950 dark:text-slate-400 dark:decoration-slate-700 dark:hover:text-white"
               >
-                <span>Mensaje directo en Telegram ({AUTHOR.telegramHandle})</span>
-                <span aria-hidden="true">→</span>
+                <span>Gmail Web</span>
+                <span aria-hidden="true">↗</span>
+              </SafeExternalLink>
+              <SafeExternalLink
+                href={author.telegramUrl}
+                className="inline-flex min-h-[40px] items-center gap-1 text-slate-700 underline decoration-slate-300 underline-offset-4 transition-colors hover:text-slate-950 dark:text-slate-300 dark:decoration-slate-700 dark:hover:text-white"
+              >
+                <span>Telegram ({author.telegramHandle})</span>
+                <span aria-hidden="true">↗</span>
               </SafeExternalLink>
             </div>
           </div>

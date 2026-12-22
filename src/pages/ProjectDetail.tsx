@@ -4,26 +4,44 @@ import { Link, useParams } from 'react-router-dom';
 import { FadeIn } from '@/components/ui/FadeIn';
 import { SafeExternalLink } from '@/components/ui/SafeExternalLink';
 import { SafeImage } from '@/components/ui/SafeImage';
-import { PROJECTS } from '@/data/portfolio';
+import { useLanguage } from '@/context/LanguageContext';
+import { getPortfolioContent } from '@/data/portfolio';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
+import { usePageMeta } from '@/hooks/usePageMeta';
 
 export default function ProjectDetail() {
   const { id } = useParams<{ id: string }>();
+  const { language } = useLanguage();
+  const isEn = language === 'en';
+  const { projects } = getPortfolioContent(language);
   const prefersReducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
-  const project = PROJECTS.find((item) => item.id === id);
+  const project = projects.find((item) => item.id === id);
+
+  usePageMeta({
+    title: project
+      ? `${project.title} — Edgar Betancourt`
+      : isEn
+        ? 'Project not found — Edgar Betancourt'
+        : 'Proyecto no encontrado — Edgar Betancourt',
+    description: project
+      ? project.shortDescription
+      : isEn
+        ? 'The requested case study is not available in Edgar Betancourt’s portfolio.'
+        : 'El caso de estudio solicitado no se encuentra disponible en el portafolio de Edgar Betancourt.',
+  });
 
   if (!project) {
     return (
       <div className="flex min-h-[75svh] items-center justify-center px-4 pt-24">
         <div className="text-center">
           <h1 className="mb-4 text-3xl font-bold text-slate-950 sm:text-4xl dark:text-white">
-            Proyecto no encontrado
+            {isEn ? 'Project not found' : 'Proyecto no encontrado'}
           </h1>
           <Link
             to="/"
             className="inline-flex min-h-[44px] items-center text-sm font-medium text-blue-600 underline underline-offset-4 hover:text-blue-700 dark:text-blue-400"
           >
-            Volver al inicio
+            {isEn ? 'Back to home' : 'Volver al inicio'}
           </Link>
         </div>
       </div>
@@ -37,17 +55,16 @@ export default function ProjectDetail() {
     <article className="pt-28 pb-20 sm:pt-32 sm:pb-24">
       <header className="mx-auto mb-12 max-w-4xl px-4 sm:mb-16 sm:px-6">
         <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 32 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.15 }}
-          transition={{ duration: 1.05, ease: [0.22, 1, 0.36, 1] }}
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
         >
           <Link
             to="/"
             className="mb-6 inline-flex min-h-[40px] items-center gap-2 text-sm text-slate-600 transition-colors hover:text-slate-950 dark:text-slate-400 dark:hover:text-white"
           >
             <span aria-hidden="true">←</span>
-            <span>Volver al inicio</span>
+            <span>{isEn ? 'Back to home' : 'Volver al inicio'}</span>
           </Link>
           <p className="mb-3 font-mono text-xs font-semibold tracking-widest text-blue-600 uppercase dark:text-blue-400">
             {project.category}
@@ -65,7 +82,7 @@ export default function ProjectDetail() {
                 href={project.liveUrl}
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-700 whitespace-nowrap shrink-0 dark:bg-blue-500 dark:hover:bg-blue-600"
               >
-                <span>Visitar sitio en vivo</span>
+                <span>{isEn ? 'Visit live site' : 'Visitar sitio en vivo'}</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </SafeExternalLink>
             </div>
@@ -73,27 +90,59 @@ export default function ProjectDetail() {
         </motion.div>
       </header>
 
-      <FadeIn>
-        <div className="mx-auto mb-16 max-w-6xl px-4 sm:mb-24 sm:px-6">
-          <div className="aspect-video overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 sm:rounded-3xl dark:border-slate-800 dark:bg-slate-900">
-            <SafeImage
-              src={heroSrc}
-              alt={heroAlt}
-              fallbackTitle={project.title}
-              loading="eager"
-              fetchPriority="high"
-              className="h-full w-full object-cover object-top"
-            />
+      {heroSrc ? (
+        <FadeIn>
+          <div className="mx-auto mb-16 max-w-6xl px-4 sm:mb-24 sm:px-6">
+            <div className="aspect-[16/10] overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 sm:rounded-3xl dark:border-slate-800 dark:bg-slate-900">
+              <SafeImage
+                src={heroSrc}
+                alt={heroAlt}
+                fallbackTitle={project.title}
+                loading="eager"
+                fetchPriority="high"
+                className="h-full w-full object-cover object-top"
+              />
+            </div>
           </div>
-        </div>
-      </FadeIn>
+        </FadeIn>
+      ) : (
+        project.visualCard && (
+          <FadeIn>
+            <div className="mx-auto mb-16 max-w-4xl px-4 sm:mb-20 sm:px-6">
+              <div className="rounded-3xl border border-slate-800 bg-gradient-to-br from-[#0f172a] via-[#0b1120] to-[#0c1a3a] p-8 sm:p-10">
+                <p className="mb-2 font-mono text-xs font-medium tracking-widest text-blue-400 uppercase">
+                  {project.visualCard.badge}
+                </p>
+                <p className="mb-6 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                  {project.visualCard.headline}
+                </p>
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  {project.visualCard.items.map((entry) => (
+                    <div
+                      key={entry.name}
+                      className="rounded-2xl border border-slate-700/70 bg-slate-900/70 p-5"
+                    >
+                      <p className="text-base font-semibold text-white">
+                        {entry.name}
+                      </p>
+                      <p className="mt-1 font-mono text-xs text-slate-300">
+                        {entry.scope}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </FadeIn>
+        )
+      )}
 
       <FadeIn>
-        <div className="mx-auto mb-16 max-w-4xl px-4 sm:mb-24 sm:px-6">
+        <div className="mx-auto mb-14 max-w-4xl px-4 sm:mb-20 sm:px-6">
           <div className="grid grid-cols-1 gap-6 border-y border-slate-200 py-8 md:grid-cols-3 md:gap-8 dark:border-slate-800">
             <div>
               <h2 className="mb-2 font-mono text-xs font-bold tracking-widest text-slate-500 uppercase dark:text-slate-400">
-                Rol
+                {isEn ? 'Role' : 'Rol'}
               </h2>
               <p className="font-medium text-slate-900 dark:text-slate-100">
                 {project.role}
@@ -101,7 +150,7 @@ export default function ProjectDetail() {
             </div>
             <div>
               <h2 className="mb-2 font-mono text-xs font-bold tracking-widest text-slate-500 uppercase dark:text-slate-400">
-                Estado / Timeline
+                {isEn ? 'Status / Timeline' : 'Estado / Timeline'}
               </h2>
               <p className="font-medium text-slate-900 tabular-nums dark:text-slate-100">
                 {project.timeline}
@@ -109,13 +158,31 @@ export default function ProjectDetail() {
             </div>
             <div>
               <h2 className="mb-2 font-mono text-xs font-bold tracking-widest text-slate-500 uppercase dark:text-slate-400">
-                Tecnologías
+                {isEn ? 'Stack' : 'Tecnologías'}
               </h2>
               <p className="font-medium text-slate-900 dark:text-slate-100">
                 {project.tools.join(' · ')}
               </p>
             </div>
           </div>
+
+          {project.metrics && project.metrics.length > 0 && (
+            <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
+              {project.metrics.map((metric) => (
+                <div
+                  key={metric.label}
+                  className="rounded-2xl border border-slate-200/90 bg-white p-4 dark:border-slate-800 dark:bg-[#111827]"
+                >
+                  <p className="text-xl font-bold tracking-tight text-blue-600 tabular-nums sm:text-2xl dark:text-blue-400">
+                    {metric.value}
+                  </p>
+                  <p className="mt-1 text-xs leading-snug text-slate-600 dark:text-slate-400">
+                    {metric.label}
+                  </p>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </FadeIn>
 
@@ -123,7 +190,7 @@ export default function ProjectDetail() {
         <FadeIn>
           <section>
             <h2 className="mb-4 text-2xl font-bold text-slate-950 sm:mb-6 sm:text-3xl dark:text-white">
-              El Reto
+              {isEn ? 'The Challenge' : 'El Reto'}
             </h2>
             <p className="text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-400">
               {project.challenge}
@@ -134,7 +201,7 @@ export default function ProjectDetail() {
         <FadeIn>
           <section>
             <h2 className="mb-4 text-2xl font-bold text-slate-950 sm:mb-6 sm:text-3xl dark:text-white">
-              La Solución
+              {isEn ? 'The Solution' : 'La Solución'}
             </h2>
             <p className="text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-400">
               {project.solution}
@@ -142,11 +209,66 @@ export default function ProjectDetail() {
           </section>
         </FadeIn>
 
+        {project.userFlow && project.userFlow.length > 0 && (
+          <FadeIn>
+            <section>
+              <h2 className="mb-6 text-2xl font-bold text-slate-950 sm:text-3xl dark:text-white">
+                {isEn ? 'User Flow' : 'Flujo de Usuario'}
+              </h2>
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                {project.userFlow.map((item) => (
+                  <div
+                    key={item.step}
+                    className="rounded-2xl border border-slate-200/90 bg-white p-5 dark:border-slate-800 dark:bg-[#111827]"
+                  >
+                    <p className="mb-1.5 font-mono text-xs font-semibold text-blue-600 dark:text-blue-400">
+                      {item.step}
+                    </p>
+                    <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                      {item.detail}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          </FadeIn>
+        )}
+
+        {project.designDecisions && project.designDecisions.length > 0 && (
+          <FadeIn>
+            <section>
+              <h2 className="mb-6 text-2xl font-bold text-slate-950 sm:text-3xl dark:text-white">
+                {isEn ? 'Key UX Decisions & Trade-offs' : 'Decisiones UX y Trade-offs'}
+              </h2>
+              <div className="space-y-4">
+                {project.designDecisions.map((decision) => (
+                  <div
+                    key={decision.chosen}
+                    className="rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-[#111827]"
+                  >
+                    <p className="text-xs font-medium text-slate-500 line-through dark:text-slate-400">
+                      {isEn ? 'Discarded: ' : 'Descartado: '}
+                      {decision.discarded}
+                    </p>
+                    <p className="mt-1.5 text-base font-semibold text-slate-950 dark:text-white">
+                      {isEn ? 'Chosen: ' : 'Elegido: '}
+                      {decision.chosen}
+                    </p>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                      {decision.rationale}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          </FadeIn>
+        )}
+
         {project.highlights && project.highlights.length > 0 && (
           <FadeIn>
             <section>
               <h2 className="mb-6 text-2xl font-bold text-slate-950 sm:text-3xl dark:text-white">
-                Funcionalidades y Arquitectura
+                {isEn ? 'Features & Scope' : 'Funcionalidades y Alcance'}
               </h2>
               <div className="divide-y divide-slate-200 border-y border-slate-200 dark:divide-slate-800 dark:border-slate-800">
                 {project.highlights.map((item, index) => (
@@ -175,7 +297,7 @@ export default function ProjectDetail() {
           <FadeIn>
             <section className="space-y-8">
               <h2 className="text-2xl font-bold text-slate-950 sm:text-3xl dark:text-white">
-                Vistas de la Aplicación
+                {isEn ? 'Application Screens' : 'Vistas de la Aplicación'}
               </h2>
               <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
                 {project.gallery.map((screen) => {
@@ -191,7 +313,7 @@ export default function ProjectDetail() {
                       key={screen.caption}
                       className={`overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-[0_6px_24px_-6px_rgba(15,23,42,0.07)] dark:border-slate-800 dark:bg-[#0d1322] dark:shadow-none ${colSpan}`}
                     >
-                      <div className="overflow-hidden bg-[#060911]">
+                      <div className="overflow-hidden bg-slate-100 dark:bg-[#060911]">
                         <SafeImage
                           src={screen.src}
                           alt={screen.alt}
@@ -218,7 +340,7 @@ export default function ProjectDetail() {
           <FadeIn>
             <section>
               <h2 className="mb-5 text-2xl font-bold text-slate-950 sm:text-3xl dark:text-white">
-                Público Objetivo
+                {isEn ? 'Target Users' : 'Público Objetivo'}
               </h2>
               <ul className="space-y-3">
                 {project.targetAudience.map((audience) => (
@@ -240,27 +362,10 @@ export default function ProjectDetail() {
           </FadeIn>
         )}
 
-        {project.processImages.length > 0 && (
-          <section className="space-y-8">
-            {project.processImages.map((img, index) => (
-              <FadeIn key={`${project.id}-img-${index}`} delay={index * 0.1}>
-                <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 dark:border-slate-800 dark:bg-slate-900">
-                  <SafeImage
-                    src={img}
-                    alt={`${project.title} — vista de diseño ${index + 1}`}
-                    fallbackTitle={project.title}
-                    className="h-auto w-full object-cover"
-                  />
-                </div>
-              </FadeIn>
-            ))}
-          </section>
-        )}
-
         <FadeIn>
           <section className="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-[0_6px_24px_-6px_rgba(15,23,42,0.06)] sm:p-8 md:p-12 dark:border-slate-800 dark:bg-[#111827] dark:shadow-none">
             <h2 className="mb-6 text-2xl font-bold text-slate-950 sm:mb-8 sm:text-3xl dark:text-white">
-              Valor e Impacto
+              {isEn ? 'Outcome & Verifiable Impact' : 'Resultados e Impacto'}
             </h2>
             <ul className="space-y-4">
               {project.results.map((result) => (
@@ -288,7 +393,7 @@ export default function ProjectDetail() {
             to="/"
             className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-slate-300 px-8 py-3 font-medium text-slate-900 transition-colors hover:border-slate-950 dark:border-slate-700 dark:text-slate-100 dark:hover:border-white"
           >
-            Volver a todos los proyectos
+            {isEn ? 'Back to all case studies' : 'Volver a todos los proyectos'}
           </Link>
 
           {project.liveUrl && (
@@ -296,7 +401,7 @@ export default function ProjectDetail() {
               href={project.liveUrl}
               className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-blue-600 px-8 py-3 font-medium text-white transition-colors hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600"
             >
-              <span>Visitar sitio en vivo</span>
+              <span>{isEn ? 'Visit live site' : 'Visitar sitio en vivo'}</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </SafeExternalLink>
           )}

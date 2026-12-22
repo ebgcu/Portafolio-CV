@@ -1,9 +1,11 @@
 import { Link } from 'react-router-dom';
 import ebgLogoDark from '@/assets/logo/ebg-logo-dark.webp';
 import ebgLogoLight from '@/assets/logo/ebg-logo-light.webp';
+import { CopyEmailButton } from '@/components/ui/CopyEmailButton';
 import { FadeIn } from '@/components/ui/FadeIn';
 import { SafeExternalLink } from '@/components/ui/SafeExternalLink';
-import { AUTHOR, SOCIAL_LINKS } from '@/data/portfolio';
+import { useLanguage } from '@/context/LanguageContext';
+import { getPortfolioContent } from '@/data/portfolio';
 import type { SocialLinkItem, ThemeMode } from '@/types/portfolio';
 
 const CURRENT_YEAR = new Date().getFullYear();
@@ -60,92 +62,110 @@ function SocialBrandIcon({ platform }: { platform?: SocialLinkItem['platform'] }
 }
 
 export function Footer({ theme }: FooterProps) {
+  const { language } = useLanguage();
+  const isEn = language === 'en';
+  const { author, socialLinks } = getPortfolioContent(language);
+
   return (
-    <footer className="w-full border-t border-slate-200/90 bg-slate-100/80 pt-14 pb-8 transition-colors duration-500 dark:border-slate-800 dark:bg-[#0f172a]">
+    <footer className="w-full border-t border-slate-200/90 bg-slate-100/80 pt-14 pb-8 transition-colors duration-300 dark:border-slate-800 dark:bg-[#0f172a]">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <FadeIn>
           <div className="mb-12 grid grid-cols-1 gap-10 sm:grid-cols-2 md:grid-cols-3 md:gap-12">
-          <div className="space-y-3.5">
-            <Link
-              to="/"
-              aria-label={`${AUTHOR.shortName} — EBG Creative Designs, ir al inicio`}
-              className="inline-flex items-center transition-opacity hover:opacity-85"
-            >
-              <img
-                src={theme === 'dark' ? ebgLogoDark : ebgLogoLight}
-                alt="EBG Creative Designs"
-                width={688}
-                height={296}
-                loading="lazy"
-                decoding="async"
-                className="h-10 w-auto object-contain sm:h-11"
-              />
-            </Link>
-            <p className="max-w-xs text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-400">
-              {AUTHOR.footerTagline}
-            </p>
-          </div>
+            <div className="space-y-3.5">
+              <Link
+                to="/"
+                aria-label={
+                  isEn
+                    ? `${author.shortName} — EBG Creative Designs, go home`
+                    : `${author.shortName} — EBG Creative Designs, ir al inicio`
+                }
+                className="inline-flex items-center transition-opacity hover:opacity-85"
+              >
+                <img
+                  src={theme === 'dark' ? ebgLogoDark : ebgLogoLight}
+                  alt="EBG Creative Designs"
+                  width={688}
+                  height={296}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-10 w-auto object-contain sm:h-11"
+                />
+              </Link>
+              <p className="max-w-xs text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-400">
+                {author.footerTagline}
+              </p>
+            </div>
 
-          <div>
-            <h4 className="mb-4 text-sm font-semibold text-slate-950 dark:text-white">
-              Navegación
-            </h4>
-            <ul className="space-y-2.5 text-sm">
-              <li>
-                <Link
-                  to="/"
-                  className="inline-flex min-h-[36px] items-center text-slate-600 transition-colors hover:text-slate-950 dark:text-slate-400 dark:hover:text-white"
-                >
-                  Inicio
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/cv"
-                  className="inline-flex min-h-[36px] items-center text-slate-600 transition-colors hover:text-slate-950 dark:text-slate-400 dark:hover:text-white"
-                >
-                  Ver CV
-                </Link>
-              </li>
-              <li>
-                <SafeExternalLink
-                  href={AUTHOR.gmailComposeUrl}
-                  className="inline-flex min-h-[36px] items-center text-slate-600 transition-colors hover:text-slate-950 dark:text-slate-400 dark:hover:text-white"
-                >
-                  Contacto
-                </SafeExternalLink>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="mb-4 text-sm font-semibold text-slate-950 dark:text-white">
-              Conectemos
-            </h4>
-            <ul className="space-y-2.5 text-sm">
-              {SOCIAL_LINKS.map((link) => (
-                <li key={link.label}>
-                  <SafeExternalLink
-                    href={link.href}
-                    aria-label={link.ariaLabel ?? link.label}
-                    className="inline-flex min-h-[36px] items-center gap-2.5 text-slate-600 transition-colors hover:text-slate-950 dark:text-slate-400 dark:hover:text-white"
+            <div>
+              <h4 className="mb-4 text-sm font-semibold text-slate-950 dark:text-white">
+                {isEn ? 'Navigation' : 'Navegación'}
+              </h4>
+              <ul className="space-y-2.5 text-sm">
+                <li>
+                  <Link
+                    to="/"
+                    className="inline-flex min-h-[36px] items-center text-slate-600 transition-colors hover:text-slate-950 dark:text-slate-400 dark:hover:text-white"
                   >
-                    <SocialBrandIcon platform={link.platform} />
-                    <span>{link.label}</span>
-                    <span aria-hidden="true">↗</span>
+                    {isEn ? 'Home' : 'Inicio'}
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/cv"
+                    className="inline-flex min-h-[36px] items-center text-slate-600 transition-colors hover:text-slate-950 dark:text-slate-400 dark:hover:text-white"
+                  >
+                    {isEn ? 'View Resume' : 'Ver CV'}
+                  </Link>
+                </li>
+                <li>
+                  <SafeExternalLink
+                    href={author.mailtoUrl}
+                    className="inline-flex min-h-[36px] items-center text-slate-600 transition-colors hover:text-slate-950 dark:text-slate-400 dark:hover:text-white"
+                  >
+                    {isEn ? 'Contact' : 'Contacto'}
                   </SafeExternalLink>
                 </li>
-              ))}
-            </ul>
-          </div>
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="mb-4 text-sm font-semibold text-slate-950 dark:text-white">
+                {isEn ? 'Direct contact' : 'Contacto directo'}
+              </h4>
+              <ul className="space-y-2.5 text-sm">
+                {socialLinks.map((link) => (
+                  <li key={link.label}>
+                    <SafeExternalLink
+                      href={link.href}
+                      aria-label={link.ariaLabel ?? link.label}
+                      className="inline-flex min-h-[36px] items-center gap-2.5 text-slate-600 transition-colors hover:text-slate-950 dark:text-slate-400 dark:hover:text-white"
+                    >
+                      <SocialBrandIcon platform={link.platform} />
+                      <span>{link.label}</span>
+                      {link.href.startsWith('https://') && (
+                        <span aria-hidden="true">↗</span>
+                      )}
+                    </SafeExternalLink>
+                  </li>
+                ))}
+                <li>
+                  <CopyEmailButton
+                    label={isEn ? 'Copy email' : 'Copiar correo'}
+                    copiedLabel={isEn ? 'Copied' : 'Copiado'}
+                    className="min-h-[36px] text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white"
+                  />
+                </li>
+              </ul>
+            </div>
           </div>
         </FadeIn>
 
         <div className="flex flex-col items-center justify-between gap-3 border-t border-slate-200 pt-7 text-xs text-slate-500 sm:flex-row sm:text-sm dark:border-slate-800 dark:text-slate-400">
           <p className="tabular-nums">
-            © {CURRENT_YEAR} {AUTHOR.fullName}. Todos los derechos reservados.
+            © {CURRENT_YEAR} {author.fullName}.{' '}
+            {isEn ? 'All rights reserved.' : 'Todos los derechos reservados.'}
           </p>
-          <p>React · TypeScript · Tailwind CSS · Sitio estático en GitHub Pages</p>
+          <p>React · TypeScript · Tailwind CSS · GitHub Pages</p>
         </div>
       </div>
     </footer>
