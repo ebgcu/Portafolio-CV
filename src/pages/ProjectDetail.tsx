@@ -1,6 +1,7 @@
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { motion } from 'motion/react';
 import { Link, useParams } from 'react-router-dom';
+import { ConceptPreview } from '@/components/ui/ConceptPreview';
 import { FadeIn } from '@/components/ui/FadeIn';
 import { SafeExternalLink } from '@/components/ui/SafeExternalLink';
 import { SafeImage } from '@/components/ui/SafeImage';
@@ -13,9 +14,9 @@ export default function ProjectDetail() {
   const { id } = useParams<{ id: string }>();
   const { language } = useLanguage();
   const isEn = language === 'en';
-  const { projects } = getPortfolioContent(language);
+  const { projects, conceptProjects } = getPortfolioContent(language);
   const prefersReducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
-  const project = projects.find((item) => item.id === id);
+  const project = [...projects, ...conceptProjects].find((item) => item.id === id);
 
   usePageMeta({
     title: project
@@ -79,15 +80,28 @@ export default function ProjectDetail() {
             {project.shortDescription}
           </p>
 
-          {project.liveUrl && (
-            <div className="mt-8">
-              <SafeExternalLink
-                href={project.liveUrl}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-700 whitespace-nowrap shrink-0 dark:bg-blue-500 dark:hover:bg-blue-600"
-              >
-                <span>{isEn ? 'Visit live site' : 'Visitar sitio en vivo'}</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </SafeExternalLink>
+          {(project.liveUrl || project.demoRoute) && (
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              {project.demoRoute && (
+                <Link
+                  to={project.demoRoute}
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-700 whitespace-nowrap shrink-0 dark:bg-blue-500 dark:hover:bg-blue-600"
+                >
+                  <span>
+                    {isEn ? 'Open interactive demo' : 'Probar demo interactiva'}
+                  </span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              )}
+              {project.liveUrl && (
+                <SafeExternalLink
+                  href={project.liveUrl}
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-700 whitespace-nowrap shrink-0 dark:bg-blue-500 dark:hover:bg-blue-600"
+                >
+                  <span>{isEn ? 'Visit live site' : 'Visitar sitio en vivo'}</span>
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </SafeExternalLink>
+              )}
             </div>
           )}
         </motion.div>
@@ -104,6 +118,18 @@ export default function ProjectDetail() {
                 loading="eager"
                 fetchPriority="high"
                 className="h-full w-full object-cover object-top"
+              />
+            </div>
+          </div>
+        </FadeIn>
+      ) : project.previewVariant ? (
+        <FadeIn>
+          <div className="mx-auto mb-16 max-w-5xl px-4 sm:mb-20 sm:px-6">
+            <div className="aspect-[16/10] overflow-hidden rounded-2xl border border-slate-200 shadow-[0_14px_40px_-14px_rgba(15,23,42,0.14)] sm:rounded-3xl dark:border-slate-800 dark:shadow-none">
+              <ConceptPreview
+                variant={project.previewVariant}
+                compact={false}
+                isEn={isEn}
               />
             </div>
           </div>
@@ -398,6 +424,18 @@ export default function ProjectDetail() {
           >
             {isEn ? 'Back to all case studies' : 'Volver a todos los proyectos'}
           </Link>
+
+          {project.demoRoute && (
+            <Link
+              to={project.demoRoute}
+              className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-blue-600 px-8 py-3 font-medium text-white transition-colors hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600"
+            >
+              <span>
+                {isEn ? 'Open interactive demo' : 'Probar demo interactiva'}
+              </span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          )}
 
           {project.liveUrl && (
             <SafeExternalLink

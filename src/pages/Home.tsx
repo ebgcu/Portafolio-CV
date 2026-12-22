@@ -2,6 +2,7 @@ import { motion } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 import developerWorkspaceImg from '@/assets/images/developer_hoodie_workspace_1797228182637.webp';
 import ebgLogoDark from '@/assets/logo/ebg-logo-dark.webp';
+import { ConceptProjectsSection } from '@/components/ui/ConceptProjectsSection';
 import { CopyEmailButton } from '@/components/ui/CopyEmailButton';
 import { FadeIn } from '@/components/ui/FadeIn';
 import { LabSection } from '@/components/ui/LabSection';
@@ -24,7 +25,7 @@ interface HomeProps {
 export default function Home({ theme }: HomeProps) {
   const { language } = useLanguage();
   const isEn = language === 'en';
-  const { author, projects, services } = getPortfolioContent(language);
+  const { author, projects, conceptProjects, services } = getPortfolioContent(language);
   const [isHoveringTech, setIsHoveringTech] = useState(false);
   const [projectFilter, setProjectFilter] = useState<'all' | 'live' | 'upcoming'>('all');
   const techListRef = useRef<HTMLUListElement>(null);
@@ -87,8 +88,8 @@ export default function Home({ theme }: HomeProps) {
               />
               <span>
                 {isEn
-                  ? 'Available for remote roles & projects · UTC-5'
-                  : 'Disponible para trabajo y proyectos remotos · UTC-5'}
+                  ? 'Available for remote roles & flexible collaboration'
+                  : 'Disponible para trabajo y colaboración remota flexible'}
               </span>
             </p>
             <p className="font-mono text-xs font-medium tracking-[0.16em] text-slate-600 uppercase dark:text-slate-400">
@@ -100,9 +101,14 @@ export default function Home({ theme }: HomeProps) {
             <MetallicText theme={theme}>{author.shortName}</MetallicText>
           </h1>
 
-          <p className="mx-auto max-w-xl text-sm leading-relaxed text-balance text-slate-600 sm:text-base dark:text-slate-400">
-            {author.heroLead}
-          </p>
+          <div className="mx-auto max-w-2xl space-y-3">
+            <p className="text-base leading-snug font-semibold tracking-tight text-balance text-slate-900 sm:text-xl dark:text-slate-100">
+              {author.heroHeadline}
+            </p>
+            <p className="mx-auto max-w-xl text-sm leading-relaxed text-balance text-slate-600 sm:text-base dark:text-slate-400">
+              {author.heroLead}
+            </p>
+          </div>
 
           <div className="flex w-full flex-col items-center gap-8 pt-2">
             <MagneticButton
@@ -267,6 +273,8 @@ export default function Home({ theme }: HomeProps) {
           ))}
         </div>
       </section>
+
+      <ConceptProjectsSection projects={conceptProjects} isEn={isEn} />
 
       <section
         id="servicios"

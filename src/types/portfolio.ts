@@ -52,6 +52,9 @@ export interface ProjectItem {
   readonly timeline: string;
   readonly tools: readonly string[];
   readonly liveUrl?: string;
+  readonly demoRoute?: string;
+  readonly previewVariant?: 'saas' | 'analytics' | 'booking';
+  readonly isConcept?: boolean;
   readonly featured?: boolean;
   readonly status?: 'live' | 'upcoming';
   readonly challenge: string;
@@ -101,4 +104,11 @@ export interface ServiceItem {
   readonly audience: string;
   readonly description: string;
   readonly deliverables: readonly string[];
+}
+
+export interface LanguageProficiency {
+  readonly name: string;
+  readonly reading: string;
+  readonly writing: string;
+  readonly speaking: string;
 }

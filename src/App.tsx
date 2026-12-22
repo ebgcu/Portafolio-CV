@@ -1,5 +1,5 @@
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
-import { useEffect } from 'react';
+import { Suspense, lazy, useEffect } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import { Footer } from '@/components/layout/Footer';
 import { Navbar } from '@/components/layout/Navbar';
@@ -10,6 +10,10 @@ import CV from '@/pages/CV';
 import Home from '@/pages/Home';
 import NotFound from '@/pages/NotFound';
 import ProjectDetail from '@/pages/ProjectDetail';
+
+const SaasLandingDemo = lazy(() => import('@/pages/demos/SaasLandingDemo'));
+const AnalyticsDashboardDemo = lazy(() => import('@/pages/demos/AnalyticsDashboardDemo'));
+const BookingSystemDemo = lazy(() => import('@/pages/demos/BookingSystemDemo'));
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -59,12 +63,26 @@ function AppShell() {
               exit={prefersReducedMotion ? undefined : { opacity: 0 }}
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             >
-              <Routes location={location}>
-                <Route path="/" element={<Home theme={theme} />} />
-                <Route path="/cv" element={<CV />} />
-                <Route path="/proyecto/:id" element={<ProjectDetail />} />
-                <Route path="*" element={<NotFound />} />
-              </Routes>
+              <Suspense
+                fallback={
+                  <output
+                    aria-live="polite"
+                    className="flex min-h-[60svh] items-center justify-center font-mono text-xs text-slate-500 dark:text-slate-400"
+                  >
+                    {language === 'en' ? 'Loading demo...' : 'Cargando demo...'}
+                  </output>
+                }
+              >
+                <Routes location={location}>
+                  <Route path="/" element={<Home theme={theme} />} />
+                  <Route path="/cv" element={<CV />} />
+                  <Route path="/proyecto/:id" element={<ProjectDetail />} />
+                  <Route path="/demo/saas-landing" element={<SaasLandingDemo />} />
+                  <Route path="/demo/analytics-dashboard" element={<AnalyticsDashboardDemo />} />
+                  <Route path="/demo/booking-system" element={<BookingSystemDemo />} />
+                  <Route path="*" element={<NotFound />} />
+                </Routes>
+              </Suspense>
             </motion.div>
           </AnimatePresence>
         </main>

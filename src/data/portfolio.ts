@@ -13,6 +13,7 @@ import novaPhoneImg from '@/assets/nova/nova-phone.webp';
 import type {
   ExperienceItem,
   Language,
+  LanguageProficiency,
   PersonalProjectItem,
   ProjectItem,
   ServiceItem,
@@ -46,6 +47,7 @@ export interface PortfolioContent {
     readonly telegramHandle: string;
     readonly telegramUrl: string;
     readonly location: string;
+    readonly heroHeadline: string;
     readonly heroLead: string;
     readonly aboutParagraphs: readonly string[];
     readonly cvStory: string;
@@ -56,6 +58,7 @@ export interface PortfolioContent {
     readonly closingBullets: readonly string[];
   };
   readonly projects: readonly ProjectItem[];
+  readonly conceptProjects: readonly ProjectItem[];
   readonly services: readonly ServiceItem[];
   readonly experience: readonly ExperienceItem[];
   readonly personalProjects: readonly PersonalProjectItem[];
@@ -67,6 +70,7 @@ export interface PortfolioContent {
   readonly skillGroups: readonly SkillGroup[];
   readonly uxResearch: readonly string[];
   readonly languages: readonly string[];
+  readonly languageProficiencies: readonly LanguageProficiency[];
   readonly socialLinks: readonly SocialLinkItem[];
 }
 
@@ -82,19 +86,21 @@ const ES_CONTENT: PortfolioContent = {
       'https://mail.google.com/mail/?view=cm&fs=1&to=edbetgar%40gmail.com',
     telegramHandle: '@edg4rt',
     telegramUrl: 'https://t.me/edg4rt',
-    location: 'Remoto (LATAM · UTC-5)',
+    location: 'Colaboración remota',
+    heroHeadline:
+      'Convierto ideas complejas en experiencias digitales claras, funcionales y listas para crecer.',
     heroLead:
-      'Diseño interfaces intuitivas y desarrollo productos web listos para producción.',
+      'Combino estrategia UX, diseño de interfaces y desarrollo frontend para crear productos digitales de principio a fin.',
     aboutParagraphs: [
-      'Ingeniero Informático, Product Designer y Desarrollador Frontend con más de 5 años de experiencia creando productos digitales web y móviles. Uno investigación de flujos, diseño de interfaces y código de producción para reducir fricción entre diseño e ingeniería.',
-      'Más allá del diseño visual, disfruto construir productos completos de extremo a extremo: desde la arquitectura de información y el prototipado interactivo hasta el despliegue real en la web, cuidando rendimiento, accesibilidad y claridad en cada pantalla.',
-      'Mi stack diario de producción es Figma, React, Vue, TypeScript, Tailwind CSS y Cloudflare Workers. Como base complementaria y académica también trabajo con Angular, Next.js, Svelte, Astro, Node.js y Express.',
+      'Ingeniero Informático con más de 5 años de experiencia (desde diciembre de 2020) en diseño UI/UX y desarrollo frontend para productos web y móviles.',
+      'He participado en plataformas de alcance nacional como Ticket y ENZONA, y he llevado productos propios desde la definición de flujos y sistemas de componentes en Figma hasta su implementación y despliegue en producción.',
+      'Tecnologías de uso profesional: Figma, React, Vue, TypeScript, Tailwind CSS y Cloudflare Workers. Conocimientos complementarios o académicos: Angular, Next.js, Svelte, Astro, Node.js y Express.',
     ],
     cvStory:
-      'Ingeniero Informático y Product Designer con más de 5 años de experiencia diseñando y construyendo productos digitales web y móviles centrados en el usuario. Especializado en diseño UI/UX, sistemas de diseño en Figma y desarrollo frontend con React, Vue, TypeScript y Tailwind CSS. Experiencia comprobada en plataformas nacionales de alto tráfico (Ticket y ENZONA), mantenimiento de portales institucionales y desarrollo integral de aplicaciones web en Cloudflare Workers.',
+      'Ingeniero Informático con más de 5 años de experiencia en diseño UI/UX y desarrollo frontend para aplicaciones web y móviles. Especializado en sistemas de componentes en Figma y construcción de interfaces con React, Vue, TypeScript y Tailwind CSS, con participación en plataformas nacionales de alto alcance (Ticket y ENZONA) y desarrollo integral de productos desplegados en Cloudflare Workers.',
     footerTagline:
       'Diseño UI/UX y desarrollo frontend para productos web y móviles en producción.',
-    closingEyebrow: 'Disponibilidad · Remoto LATAM (UTC-5)',
+    closingEyebrow: 'Disponibilidad · Colaboración remota',
     closingTitle:
       '¿Necesitas un perfil que diseñe el producto y lo entregue en código?',
     closingBody:
@@ -420,6 +426,200 @@ const ES_CONTENT: PortfolioContent = {
       processImages: [],
     },
   ],
+  conceptProjects: [
+    {
+      id: 'planflow-saas',
+      isConcept: true,
+      previewVariant: 'saas',
+      demoRoute: '/demo/saas-landing',
+      title: 'PlanFlow — Landing Page SaaS',
+      category: 'Proyecto conceptual · UI & Conversión',
+      shortDescription:
+        'Exploración de landing page para una herramienta SaaS de coordinación operativa: jerarquía editorial, tabla de precios mensual/anual interactiva y arquitectura adaptable.',
+      imageAlt: 'Vista previa conceptual de la landing page SaaS PlanFlow',
+      role: 'Product Designer & Frontend Developer',
+      timeline: 'Exploración conceptual',
+      tools: ['React', 'TypeScript', 'Tailwind CSS'],
+      challenge:
+        'Estructurar una página de producto SaaS capaz de explicar el valor de una herramienta compleja en segundos sin saturar con bloques repetitivos, jerga vacía ni testimonios inventados.',
+      solution:
+        'Se diseñó una narrativa progresiva de cinco bloques: propuesta de valor clara en el hero, beneficios operativos verificables, comparativa de funciones, selector interactivo mensual/anual con cálculo inmediato de ahorro y llamados a la acción consistentes en móvil y escritorio.',
+      userFlow: [
+        {
+          step: '01 · Propuesta de valor',
+          detail: 'Titular orientado al resultado, subtítulo conciso y CTA primario acompañado de acción secundaria sin fricción.',
+        },
+        {
+          step: '02 · Funciones y ventajas',
+          detail: 'Rejilla limpia de capacidades y sección de ventajas operativas reales del producto, evitando prueba social ficticia.',
+        },
+        {
+          step: '03 · Planes interactivos',
+          detail: 'Conmutador accesible de facturación mensual o anual que recalcula los importes al instante y destaca el plan recomendado.',
+        },
+        {
+          step: '04 · Conversión responsive',
+          detail: 'Cierre directo y navegación anclada con contraste adecuado y objetivos táctiles cómodos en pantallas pequeñas.',
+        },
+      ],
+      designDecisions: [
+        {
+          discarded: 'Testimonios y logotipos de empresas inventados',
+          chosen: 'Sección de ventajas operativas concretas',
+          rationale: 'Mantiene la honestidad del proyecto conceptual y explica por qué el producto resulta útil sin fabricar credibilidad.',
+        },
+        {
+          discarded: 'Tres planes idénticos con tablas interminables',
+          chosen: 'Jerarquía visual clara entre plan inicial, equipo y organización',
+          rationale: 'Reduce la carga cognitiva y permite comparar las diferencias clave de un solo vistazo.',
+        },
+      ],
+      highlights: [
+        {
+          title: 'Selector de facturación interactivo',
+          description: 'Cambio fluido entre ciclo mensual y anual con actualización inmediata de precios y ahorro porcentual.',
+        },
+        {
+          title: 'Diseño totalmente responsive',
+          description: 'Maquetación pensada para leerse con comodidad desde 360px hasta monitores de escritorio.',
+        },
+      ],
+      results: [
+        'Demuestra arquitectura de información orientada a conversión sin recurrir a relleno visual.',
+        'Incluye demo interactiva completa en cliente con soporte de tema claro y oscuro.',
+        'Implementación modular en React y TypeScript sin dependencias adicionales.',
+      ],
+      processImages: [],
+    },
+    {
+      id: 'pulsepanel-analytics',
+      isConcept: true,
+      previewVariant: 'analytics',
+      demoRoute: '/demo/analytics-dashboard',
+      title: 'PulsePanel — Dashboard de Analítica',
+      category: 'Proyecto conceptual · Datos & UI',
+      shortDescription:
+        'Panel de seguimiento comercial con KPIs, gráfico SVG interactivo, filtros por rango de fechas, tabla de actividad y estados reales de carga y vacío.',
+      imageAlt: 'Vista previa conceptual del dashboard de analítica PulsePanel',
+      role: 'Product Designer & Frontend Developer',
+      timeline: 'Exploración conceptual',
+      tools: ['React', 'TypeScript', 'Tailwind CSS', 'SVG'],
+      challenge:
+        'Presentar métricas clave, evolución temporal y registros recientes en una interfaz densa pero legible, contemplando los estados que suelen omitirse en maquetas estáticas (carga y ausencia de datos).',
+      solution:
+        'Se construyó un tablero modular con cuatro indicadores principales, un gráfico de barras y tendencia en SVG puro que responde al filtro de periodo (7, 30 y 90 días), tabla de actividad reciente y controles explícitos para simular el skeleton de carga y el estado vacío.',
+      userFlow: [
+        {
+          step: '01 · Resumen ejecutivo',
+          detail: 'Cuatro tarjetas KPI con valores tabulares y variación porcentual respecto al periodo anterior.',
+        },
+        {
+          step: '02 · Filtrado temporal',
+          detail: 'Selector de rango (7d / 30d / 90d) que sincroniza KPIs, gráfico de evolución y filas visibles.',
+        },
+        {
+          step: '03 · Estados de sistema',
+          detail: 'Modos seleccionables de datos, carga (skeleton) y estado vacío con acción clara para restablecer.',
+        },
+        {
+          step: '04 · Inspección detallada',
+          detail: 'Tabla responsive de operaciones de demostración con etiquetas de estado legibles en ambos temas.',
+        },
+      ],
+      designDecisions: [
+        {
+          discarded: 'Librería pesada de gráficos para un prototipo ligero',
+          chosen: 'Gráfico SVG accesible y nativo en React',
+          rationale: 'Evita añadir dependencias innecesarias, mantiene la nitidez vectorial y permite tooltips interactivos con cero peso extra.',
+        },
+        {
+          discarded: 'Mostrar solo el escenario ideal lleno de datos',
+          chosen: 'Incluir controles reales para estado de carga y vacío',
+          rationale: 'Refleja criterio de producto y frontend al resolver cómo se comporta la interfaz antes y después de recibir datos.',
+        },
+      ],
+      highlights: [
+        {
+          title: 'Datos de demostración etiquetados',
+          description: 'Aviso visible y discreto que aclara que todas las cifras son ficticias para fines de demostración.',
+        },
+        {
+          title: 'Números tabulares y alto contraste',
+          description: 'Alineación limpia con tabular-nums para facilitar la lectura comparativa en tablas y tarjetas.',
+        },
+      ],
+      results: [
+        'Demuestra dominio de visualización de datos ligera y manejo de estados de interfaz.',
+        'Incluye demo interactiva con filtros de periodo, tooltip por barra y simulación de skeleton/vacío.',
+        'Cero librerías externas adicionales y soporte completo para modo claro y oscuro.',
+      ],
+      processImages: [],
+    },
+    {
+      id: 'citaclaro-booking',
+      isConcept: true,
+      previewVariant: 'booking',
+      demoRoute: '/demo/booking-system',
+      title: 'CitaClaro — Sistema de Reservas',
+      category: 'Proyecto conceptual · Flujos & Formularios',
+      shortDescription:
+        'Flujo interactivo de reservas en cuatro pasos: selección de servicio, fecha, horario disponible, formulario con validación en línea y pantalla de confirmación.',
+      imageAlt: 'Vista previa conceptual del sistema de reservas CitaClaro',
+      role: 'Product Designer & Frontend Developer',
+      timeline: 'Exploración conceptual',
+      tools: ['React', 'TypeScript', 'Tailwind CSS'],
+      challenge:
+        'Reducir el abandono habitual en formularios de citas al dividir decisiones dependientes en pasos breves, claros y reversibles, con validación inmediata antes de confirmar.',
+      solution:
+        'Se diseñó un asistente paso a paso con indicador de progreso, resumen persistente de la selección, horarios con disponibilidad simulada, validación accesible de nombre, correo y teléfono, y confirmación final con código de referencia temporal y botón de reinicio.',
+      userFlow: [
+        {
+          step: '01 · Servicio',
+          detail: 'Tarjetas claras con duración estimada y descripción breve para elegir la sesión adecuada.',
+        },
+        {
+          step: '02 · Fecha',
+          detail: 'Selector visual de próximos días hábiles con estados de selección y accesibilidad por teclado.',
+        },
+        {
+          step: '03 · Horario',
+          detail: 'Franjas horarias diferenciando turnos libres y ocupados para evitar elecciones inválidas.',
+        },
+        {
+          step: '04 · Datos y confirmación',
+          detail: 'Validación en línea de campos obligatorios y comprobante final con código de demo y opción para crear otra cita.',
+        },
+      ],
+      designDecisions: [
+        {
+          discarded: 'Formulario largo de una sola pantalla con todos los campos',
+          chosen: 'Progresión guiada en cuatro pasos con navegación atrás/adelante',
+          rationale: 'Mantiene el foco en una sola decisión por pantalla y reduce los errores de entrada.',
+        },
+        {
+          discarded: 'Simular pasarela de pago o backend falso',
+          chosen: 'Confirmación puramente en cliente claramente identificada como demo',
+          rationale: 'Prioriza la transparencia y permite probar todo el recorrido sin riesgos ni integraciones ficticias.',
+        },
+      ],
+      highlights: [
+        {
+          title: 'Validación en línea clara',
+          description: 'Mensajes específicos asociados a cada campo mediante aria-invalid y aria-describedby.',
+        },
+        {
+          title: 'Resumen en tiempo real',
+          description: 'Panel lateral que acompaña la reserva mostrando servicio, fecha y hora antes de confirmar.',
+        },
+      ],
+      results: [
+        'Demuestra diseño de flujos transaccionales completos con retroalimentación clara en cada paso.',
+        'Incluye validación real en cliente, gestión de horarios ocupados y código de referencia de demostración.',
+        'Totalmente funcional en navegador sin backend, pagos ni dependencias externas.',
+      ],
+      processImages: [],
+    },
+  ],
   services: [
     {
       number: '01',
@@ -462,12 +662,12 @@ const ES_CONTENT: PortfolioContent = {
     {
       period: '2026 — Presente',
       role: 'Product Designer & Frontend Developer',
-      organization: 'Freelance · Zeinnaturals, Labiofarm y proyectos independientes',
+      organization: 'Freelance · Proyectos independientes y clientes en salud y comercio',
       current: true,
       highlights: [
-        'Diseñé y desarrollé landing pages y aplicaciones web responsivas orientadas a captación de leads, catálogos comerciales y gestión de usuarios en salud y comercio.',
-        'Conceptualicé, diseñé y desplegué en producción productos web completos (Encuentra.cu y NOVA Store) sobre Cloudflare Workers con enfoque mobile-first.',
-        'Estandaricé sistemas de componentes reutilizables entre Figma y código para acelerar iteraciones y mantener consistencia visual.',
+        'Responsable del diseño UI/UX y desarrollo frontend de aplicaciones web completas en producción (Encuentra.cu y NOVA Store), desplegadas sobre Cloudflare Workers.',
+        'Creación de landing pages y catálogos responsivos para iniciativas en salud y comercio (como Zeinnaturals y Labiofarm), cuidando claridad de flujos y rendimiento móvil.',
+        'Definición de sistemas de componentes reutilizables entre Figma y código para acelerar iteraciones y sostener coherencia visual.',
       ],
       stack: ['Figma', 'React', 'TypeScript', 'Tailwind CSS', 'Vite', 'Cloudflare Workers'],
     },
@@ -476,8 +676,8 @@ const ES_CONTENT: PortfolioContent = {
       role: 'Especialista en Administración de Redes y Portales Web',
       organization: 'Emgef',
       highlights: [
-        'Administré la infraestructura de red corporativa garantizando continuidad operativa y soporte técnico a equipos internos.',
-        'Ejecuté el mantenimiento continuo, actualización estructural y soporte de interfaz de los portales web institucionales.',
+        'Asumí la administración operativa de la infraestructura de red corporativa y soporte técnico directo a equipos internos.',
+        'Gestioné el mantenimiento continuo, actualización estructural y mejoras de interfaz de los portales web institucionales.',
       ],
       stack: ['HTML/CSS', 'Administración de Redes', 'Mantenimiento Web'],
     },
@@ -486,8 +686,8 @@ const ES_CONTENT: PortfolioContent = {
       role: 'Especialista en Administración de Redes y Portales Web',
       organization: 'Salud Pública',
       highlights: [
-        'Mantuve operativos y actualizados los portales web institucionales del sector salud, velando por disponibilidad y correcta presentación de contenidos.',
-        'Gestioné la red local y brindé soporte técnico directo para asegurar la continuidad de los servicios digitales internos.',
+        'Mantuve la disponibilidad operativa y actualización de contenidos e interfaz en portales web institucionales del sector salud.',
+        'Administré la red local y ofrecí soporte técnico orientado a la continuidad de servicios digitales internos.',
       ],
       stack: ['HTML/CSS', 'Administración de Redes', 'Portales Institucionales'],
     },
@@ -496,9 +696,9 @@ const ES_CONTENT: PortfolioContent = {
       role: 'Diseñador de Interfaces (UI/UX) & Desarrollador Frontend',
       organization: 'XETID',
       highlights: [
-        'Ticket (Web y propuesta APK): Lideré el equipo de diseño UI/UX dentro de un equipo multidisciplinario y programé componentes frontend en Vue junto con integraciones de API; la plataforma alcanzó miles de usuarios y recaudó cerca de 10 millones de CUP.',
-        'ENZONA (Web y propuesta APK): Elaboré propuestas de diseño de interfaces para la plataforma nacional centralizada de pagos electrónicos y cuentas bancarias (+2–3 millones de usuarios).',
-        'Diseñé flujos interactivos, prototipos en Figma y vistas centradas en usabilidad para servicios públicos de alto tráfico.',
+        'Ticket (Web y propuesta APK): Participé en un equipo multidisciplinario liderando el diseño UI/UX y programando componentes frontend en Vue integrados con APIs. La plataforma opera a escala nacional y, como contexto global del producto, llegó a miles de usuarios y cerca de 10 millones de CUP recaudados.',
+        'ENZONA (Web y propuesta APK): Contribuí elaborando propuestas de diseño de interfaces enfocadas en usabilidad para una plataforma nacional de pagos electrónicos con alcance de millones de usuarios (rol centrado en diseño UI, sin desarrollo backend).',
+        'Elaboré flujos interactivos, wireframes y prototipos en Figma orientados a reducir errores en servicios públicos digitales.',
       ],
       stack: ['Figma', 'Vue', 'HTML/CSS', 'Consumo de APIs', 'Prototipado UI'],
     },
@@ -573,8 +773,22 @@ const ES_CONTENT: PortfolioContent = {
     'Prototipado iterativo de flujos',
   ],
   languages: [
-    'Español (Nativo)',
-    'Inglés (Comprensión lectora y comunicación escrita técnica fluida)',
+    'Español — Nativo (comprensión, escritura y expresión oral)',
+    'Inglés — Lectura y escritura técnica (expresión oral no especificada)',
+  ],
+  languageProficiencies: [
+    {
+      name: 'Español',
+      reading: 'Nativo',
+      writing: 'Nativo',
+      speaking: 'Nativo',
+    },
+    {
+      name: 'Inglés',
+      reading: 'Lectura técnica (sin nivel certificado)',
+      writing: 'Escritura técnica funcional (sin nivel certificado)',
+      speaking: 'Por confirmar',
+    },
   ],
   socialLinks: [
     {
@@ -604,19 +818,21 @@ const EN_CONTENT: PortfolioContent = {
       'https://mail.google.com/mail/?view=cm&fs=1&to=edbetgar%40gmail.com',
     telegramHandle: '@edg4rt',
     telegramUrl: 'https://t.me/edg4rt',
-    location: 'Remote (LATAM · UTC-5)',
+    location: 'Remote collaboration',
+    heroHeadline:
+      'I turn complex ideas into clear, functional digital experiences built to scale.',
     heroLead:
-      'I design intuitive interfaces and ship production-ready web products.',
+      'I combine UX strategy, interface design, and frontend engineering to create digital products end to end.',
     aboutParagraphs: [
-      'Computer Engineer, Product Designer, and Frontend Developer with 5+ years of experience building web and mobile digital products. I bridge flow research, interface craft, and production code to remove friction between design and engineering.',
-      'Beyond visual craft, I enjoy building complete end-to-end products: from information architecture and interactive prototyping to live web deployment, focusing on speed, accessibility, and clarity across every screen.',
-      'My daily production stack is Figma, React, Vue, TypeScript, Tailwind CSS, and Cloudflare Workers. I also hold foundational and academic experience with Angular, Next.js, Svelte, Astro, Node.js, and Express.',
+      'Computer Engineer with 5+ years of experience (since December 2020) across UI/UX design and frontend engineering for web and mobile products.',
+      'I have contributed to national-scale platforms such as Ticket and ENZONA, and shipped end-to-end products from user flows and Figma component systems through production deployment.',
+      'Professional stack: Figma, React, Vue, TypeScript, Tailwind CSS, and Cloudflare Workers. Complementary or academic familiarity: Angular, Next.js, Svelte, Astro, Node.js, and Express.',
     ],
     cvStory:
-      'Computer Engineer and Product Designer with 5+ years of experience designing and shipping user-centered web and mobile products. Specialized in UI/UX design, Figma design systems, and frontend engineering with React, Vue, TypeScript, and Tailwind CSS. Proven track record across high-traffic national platforms (Ticket and ENZONA), institutional web maintenance, and serverless web apps on Cloudflare Workers.',
+      'Computer Engineer with 5+ years of experience in UI/UX design and frontend engineering for web and mobile applications. Focused on Figma component systems and building production interfaces with React, Vue, TypeScript, and Tailwind CSS, including contributions to high-reach national platforms (Ticket and ENZONA) and end-to-end web products deployed on Cloudflare Workers.',
     footerTagline:
       'UI/UX design and frontend engineering for production web and mobile products.',
-    closingEyebrow: 'Availability · Remote LATAM (UTC-5)',
+    closingEyebrow: 'Availability · Remote collaboration',
     closingTitle:
       'Need someone who can design the product and ship it in code?',
     closingBody:
@@ -942,6 +1158,200 @@ const EN_CONTENT: PortfolioContent = {
       processImages: [],
     },
   ],
+  conceptProjects: [
+    {
+      id: 'planflow-saas',
+      isConcept: true,
+      previewVariant: 'saas',
+      demoRoute: '/demo/saas-landing',
+      title: 'PlanFlow — SaaS Landing Page',
+      category: 'Concept Project · UI & Conversion',
+      shortDescription:
+        'Landing page exploration for an operational coordination SaaS: clear editorial hierarchy, interactive monthly/annual pricing toggle, and responsive structure.',
+      imageAlt: 'Concept preview of the PlanFlow SaaS landing page',
+      role: 'Product Designer & Frontend Developer',
+      timeline: 'Concept exploration',
+      tools: ['React', 'TypeScript', 'Tailwind CSS'],
+      challenge:
+        'Structure a SaaS product page that communicates a complex workflow in seconds without repetitive blocks, hollow copy, or fabricated testimonials.',
+      solution:
+        'Built a progressive five-section narrative: outcome-led hero, tangible operational benefits, capability overview, interactive monthly/annual pricing toggle with instant savings calculation, and consistent CTAs across mobile and desktop.',
+      userFlow: [
+        {
+          step: '01 · Value proposition',
+          detail: 'Outcome-driven headline, concise supporting copy, and a clear primary CTA paired with a low-friction secondary action.',
+        },
+        {
+          step: '02 · Features & benefits',
+          detail: 'Focused grid of capabilities and concrete operational advantages instead of fake social proof.',
+        },
+        {
+          step: '03 · Interactive pricing',
+          detail: 'Accessible billing-cycle toggle recalculating rates instantly while highlighting the recommended tier.',
+        },
+        {
+          step: '04 · Responsive conversion',
+          detail: 'Direct closing section and anchor navigation with strong contrast and comfortable touch targets.',
+        },
+      ],
+      designDecisions: [
+        {
+          discarded: 'Invented testimonials and fictional client logos',
+          chosen: 'Concrete product benefits section',
+          rationale: 'Preserves transparency for a concept project while still explaining why the product creates value.',
+        },
+        {
+          discarded: 'Dense feature matrices across identical tiers',
+          chosen: 'Clear visual hierarchy across Starter, Team, and Organization',
+          rationale: 'Lowers cognitive load and makes meaningful differences easy to scan.',
+        },
+      ],
+      highlights: [
+        {
+          title: 'Interactive billing switch',
+          description: 'Smooth monthly/annual toggle updating prices and percentage savings immediately.',
+        },
+        {
+          title: 'Fully responsive layout',
+          description: 'Designed to stay readable and balanced from 360px phones to wide desktop monitors.',
+        },
+      ],
+      results: [
+        'Demonstrates conversion-focused information architecture without visual filler.',
+        'Includes a working client-side demo supporting both light and dark themes.',
+        'Modular React and TypeScript implementation with zero added dependencies.',
+      ],
+      processImages: [],
+    },
+    {
+      id: 'pulsepanel-analytics',
+      isConcept: true,
+      previewVariant: 'analytics',
+      demoRoute: '/demo/analytics-dashboard',
+      title: 'PulsePanel — Analytics Dashboard',
+      category: 'Concept Project · Data & UI',
+      shortDescription:
+        'Commercial tracking dashboard featuring KPI cards, an interactive SVG chart, date-range filters, an activity table, and real loading/empty states.',
+      imageAlt: 'Concept preview of the PulsePanel analytics dashboard',
+      role: 'Product Designer & Frontend Developer',
+      timeline: 'Concept exploration',
+      tools: ['React', 'TypeScript', 'Tailwind CSS', 'SVG'],
+      challenge:
+        'Display key metrics, time-series trends, and recent records inside a dense yet scannable interface while covering the states static mockups usually ignore (loading and empty data).',
+      solution:
+        'Designed a modular dashboard with four KPI cards, a pure SVG evolution chart synced to date-range filters (7d, 30d, 90d), a recent activity table, and explicit controls to preview the loading skeleton and empty state.',
+      userFlow: [
+        {
+          step: '01 · Executive summary',
+          detail: 'Four KPI cards using tabular numerals and relative delta against the previous period.',
+        },
+        {
+          step: '02 · Date filtering',
+          detail: 'Period switch (7d / 30d / 90d) updating KPIs, evolution chart, and visible table rows in sync.',
+        },
+        {
+          step: '03 · System states',
+          detail: 'Interactive toggles for populated data, loading skeleton, and empty state with a reset action.',
+        },
+        {
+          step: '04 · Record inspection',
+          detail: 'Responsive demo activity table with clear status labels across light and dark modes.',
+        },
+      ],
+      designDecisions: [
+        {
+          discarded: 'Heavy third-party charting library for a lightweight prototype',
+          chosen: 'Accessible native SVG chart in React',
+          rationale: 'Avoids unnecessary bundle weight, stays razor-sharp at any scale, and supports hover/focus tooltips.',
+        },
+        {
+          discarded: 'Showing only the ideal populated happy path',
+          chosen: 'Dedicated controls for loading skeleton and empty state',
+          rationale: 'Reflects real product and frontend engineering judgment for asynchronous interfaces.',
+        },
+      ],
+      highlights: [
+        {
+          title: 'Clearly labeled demo data',
+          description: 'Subtle visible notice clarifying that every figure is simulated for demonstration.',
+        },
+        {
+          title: 'Tabular numerals & crisp contrast',
+          description: 'Aligned numbers with tabular-nums to speed up scanning across cards and rows.',
+        },
+      ],
+      results: [
+        'Demonstrates lightweight data visualization and explicit UI state management.',
+        'Ships with an interactive demo including period filters, bar tooltips, skeleton, and empty state.',
+        'Zero external charting dependencies with full light/dark theme support.',
+      ],
+      processImages: [],
+    },
+    {
+      id: 'citaclaro-booking',
+      isConcept: true,
+      previewVariant: 'booking',
+      demoRoute: '/demo/booking-system',
+      title: 'CitaClaro — Booking System',
+      category: 'Concept Project · Flows & Forms',
+      shortDescription:
+        'Four-step interactive booking flow: service selection, date picker, available time slots, inline-validated client form, and confirmation screen.',
+      imageAlt: 'Concept preview of the CitaClaro booking system',
+      role: 'Product Designer & Frontend Developer',
+      timeline: 'Concept exploration',
+      tools: ['React', 'TypeScript', 'Tailwind CSS'],
+      challenge:
+        'Reduce drop-off common in appointment forms by splitting dependent choices into brief, reversible steps with clear inline validation before confirming.',
+      solution:
+        'Created a guided four-step assistant with progress indicator, live selection summary, simulated busy/available slots, accessible validation for name, email, and phone, and a confirmation card with a demo reference code and reset button.',
+      userFlow: [
+        {
+          step: '01 · Service',
+          detail: 'Concise cards showing estimated duration and scope to choose the right session.',
+        },
+        {
+          step: '02 · Date',
+          detail: 'Visual picker for upcoming business days with clear keyboard and selection states.',
+        },
+        {
+          step: '03 · Time slot',
+          detail: 'Slots clearly distinguishing open vs unavailable times to prevent invalid bookings.',
+        },
+        {
+          step: '04 · Details & confirmation',
+          detail: 'Real inline validation plus a confirmation screen with a demo code and option to start over.',
+        },
+      ],
+      designDecisions: [
+        {
+          discarded: 'Single long form stacking every input at once',
+          chosen: 'Four-step guided progression with back/next navigation',
+          rationale: 'Keeps attention on one decision per screen and lowers input mistakes.',
+        },
+        {
+          discarded: 'Faking a payment gateway or server request',
+          chosen: 'Client-only confirmation transparently labeled as a demo',
+          rationale: 'Keeps the prototype honest while letting visitors test the entire flow safely.',
+        },
+      ],
+      highlights: [
+        {
+          title: 'Accessible inline validation',
+          description: 'Field-specific messages wired with aria-invalid and aria-describedby.',
+        },
+        {
+          title: 'Live booking summary',
+          description: 'Side panel keeping service, date, and time visible throughout the flow.',
+        },
+      ],
+      results: [
+        'Demonstrates multi-step transactional UX with immediate feedback on every action.',
+        'Includes client-side validation, unavailable slot handling, and generated demo confirmation code.',
+        'Works entirely in-browser without backend services, payments, or external libraries.',
+      ],
+      processImages: [],
+    },
+  ],
   services: [
     {
       number: '01',
@@ -984,12 +1394,12 @@ const EN_CONTENT: PortfolioContent = {
     {
       period: '2026 — Present',
       role: 'Product Designer & Frontend Developer',
-      organization: 'Freelance · Zeinnaturals, Labiofarm & independent clients',
+      organization: 'Freelance · Independent products & health/commerce clients',
       current: true,
       highlights: [
-        'Designed and built responsive landing pages and web apps focused on lead capture, commercial catalogs, and user management in health and commerce.',
-        'Conceptualized, designed, and deployed end-to-end products (Encuentra.cu and NOVA Store) on Cloudflare Workers with a mobile-first focus.',
-        'Standardized reusable component systems between Figma and code to speed up iteration and keep visual consistency.',
+        'Owned UI/UX design and frontend engineering for complete production web apps (Encuentra.cu and NOVA Store), deployed on Cloudflare Workers.',
+        'Built responsive landing pages and catalog views for health and commerce initiatives (such as Zeinnaturals and Labiofarm), focused on clear flows and mobile performance.',
+        'Standardized reusable component systems between Figma and code to accelerate iteration and keep visual consistency.',
       ],
       stack: ['Figma', 'React', 'TypeScript', 'Tailwind CSS', 'Vite', 'Cloudflare Workers'],
     },
@@ -998,8 +1408,8 @@ const EN_CONTENT: PortfolioContent = {
       role: 'Network & Web Portal Administrator',
       organization: 'Emgef',
       highlights: [
-        'Administered corporate network infrastructure ensuring uptime and direct technical support for internal teams.',
-        'Handled ongoing maintenance, structural updates, and UI support for institutional web portals.',
+        'Owned operational administration of corporate network infrastructure and direct technical support for internal teams.',
+        'Handled ongoing maintenance, structural updates, and UI improvements across institutional web portals.',
       ],
       stack: ['HTML/CSS', 'Network Administration', 'Web Maintenance'],
     },
@@ -1008,8 +1418,8 @@ const EN_CONTENT: PortfolioContent = {
       role: 'Network & Web Portal Administrator',
       organization: 'Public Health Sector',
       highlights: [
-        'Maintained and updated institutional health-sector web portals, ensuring availability and clear content presentation.',
-        'Managed local network infrastructure and direct IT support for internal digital services.',
+        'Maintained availability, content updates, and interface presentation for institutional health-sector web portals.',
+        'Administered local network infrastructure and delivered technical support supporting internal digital services.',
       ],
       stack: ['HTML/CSS', 'Network Administration', 'Institutional Portals'],
     },
@@ -1018,9 +1428,9 @@ const EN_CONTENT: PortfolioContent = {
       role: 'UI/UX Designer & Frontend Developer',
       organization: 'XETID',
       highlights: [
-        'Ticket (Web & APK proposal): Led UI/UX design within a multidisciplinary team and built Vue frontend components with API integrations; reached thousands of users and nearly 10M CUP processed.',
-        'ENZONA (Web & APK proposal): Created UI design proposals for the national centralized electronic payments and banking platform (2–3M+ users).',
-        'Designed interactive flows, Figma prototypes, and usability-focused screens for high-traffic public services.',
+        'Ticket (Web & APK proposal): Contributed within a multidisciplinary team by leading UI/UX design and building Vue frontend components integrated with APIs. As overall platform context, Ticket operates nationwide, reaching thousands of users and nearly 10M CUP processed globally.',
+        'ENZONA (Web & APK proposal): Created UI design proposals focused on usability for a national electronic payments platform serving millions of users (UI design scope, not backend engineering).',
+        'Designed interactive flows, wireframes, and Figma prototypes aimed at reducing errors in public digital services.',
       ],
       stack: ['Figma', 'Vue', 'HTML/CSS', 'API Integration', 'UI Prototyping'],
     },
@@ -1095,8 +1505,22 @@ const EN_CONTENT: PortfolioContent = {
     'Iterative flow prototyping',
   ],
   languages: [
-    'Spanish (Native)',
-    'English (Fluent technical reading and written communication)',
+    'Spanish — Native (reading, writing, and speaking)',
+    'English — Technical reading and writing (speaking level not specified)',
+  ],
+  languageProficiencies: [
+    {
+      name: 'Spanish',
+      reading: 'Native',
+      writing: 'Native',
+      speaking: 'Native',
+    },
+    {
+      name: 'English',
+      reading: 'Technical reading (no certified level)',
+      writing: 'Functional technical writing (no certified level)',
+      speaking: 'To be confirmed',
+    },
   ],
   socialLinks: [
     {

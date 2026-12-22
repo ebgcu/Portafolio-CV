@@ -20,7 +20,7 @@ export default function CV() {
     author,
     education,
     experience,
-    languages,
+    languageProficiencies,
     personalProjects,
     skillGroups,
     uxResearch,
@@ -252,11 +252,21 @@ export default function CV() {
           <h3 className="mb-4 border-b border-slate-200 pb-2 text-xs font-bold tracking-widest text-slate-500 uppercase dark:border-slate-800 dark:text-slate-400 print:mb-3 print:border-slate-300 print:text-slate-700">
             {isEn ? 'Languages' : 'Idiomas'}
           </h3>
-          <ul className="space-y-1 text-sm text-slate-700 dark:text-slate-300 print:text-xs print:text-slate-800">
-            {languages.map((lang) => (
-              <li key={lang}>{lang}</li>
+          <div className="space-y-3 text-sm text-slate-700 dark:text-slate-300 print:space-y-2 print:text-xs print:text-slate-800">
+            {languageProficiencies.map((lang) => (
+              <div key={lang.name}>
+                <p className="font-semibold text-slate-950 dark:text-white print:text-slate-950">
+                  {lang.name}
+                </p>
+                <p className="mt-0.5 leading-relaxed">
+                  {isEn ? 'Reading: ' : 'Lectura: '}
+                  {lang.reading} · {isEn ? 'Writing: ' : 'Escritura: '}
+                  {lang.writing} · {isEn ? 'Speaking: ' : 'Expresión oral: '}
+                  {lang.speaking}
+                </p>
+              </div>
             ))}
-          </ul>
+          </div>
         </section>
       </div>
     </div>
