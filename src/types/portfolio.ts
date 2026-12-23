@@ -99,6 +99,23 @@ export interface ExperienceItem {
   readonly current?: boolean;
 }
 
+export interface PlatformExperienceItem {
+  readonly id: 'ticket' | 'enzona';
+  readonly name: string;
+  readonly scopeLabel: string;
+  readonly period: string;
+  readonly organization: string;
+  readonly context: string;
+  readonly role: string;
+  readonly responsibilities: readonly string[];
+  readonly designAndFrontend: string;
+  readonly decisions: readonly string[];
+  readonly confirmedTech: readonly string[];
+  readonly teamAndOwnership: string;
+  readonly platformContextNote?: string;
+  readonly screenshotNote: string;
+}
+
 export interface PersonalProjectItem {
   readonly title: string;
   readonly description: string;

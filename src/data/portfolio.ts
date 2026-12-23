@@ -15,6 +15,7 @@ import type {
   Language,
   LanguageProficiency,
   PersonalProjectItem,
+  PlatformExperienceItem,
   ProjectItem,
   ServiceItem,
   SkillGroup,
@@ -73,6 +74,7 @@ export interface PortfolioContent {
   readonly conceptProjects: readonly ProjectItem[];
   readonly services: readonly ServiceItem[];
   readonly experience: readonly ExperienceItem[];
+  readonly platformExperience: readonly PlatformExperienceItem[];
   readonly personalProjects: readonly PersonalProjectItem[];
   readonly education: {
     readonly period: string;
@@ -885,11 +887,66 @@ const ES_CONTENT: PortfolioContent = {
       role: 'Diseñador de Interfaces (UI/UX) & Desarrollador Frontend',
       organization: 'XETID',
       highlights: [
-        'Ticket (Web y propuesta APK): Participé en un equipo multidisciplinario liderando el diseño UI/UX y programando componentes frontend en Vue integrados con APIs. La plataforma opera a escala nacional y, como contexto global del producto, llegó a miles de usuarios y cerca de 10 millones de CUP recaudados.',
-        'ENZONA (Web y propuesta APK): Contribuí elaborando propuestas de diseño de interfaces enfocadas en usabilidad para una plataforma nacional de pagos electrónicos con alcance de millones de usuarios (rol centrado en diseño UI, sin desarrollo backend).',
-        'Elaboré flujos interactivos, wireframes y prototipos en Figma orientados a reducir errores en servicios públicos digitales.',
+        'Ticket (Web y propuesta APK): En un equipo multidisciplinario lideré el diseño UI/UX (flujos, wireframes y prototipos en Figma) y desarrollé componentes frontend en Vue integrados con APIs para la interfaz web.',
+        'ENZONA (Web y propuesta APK): Elaboré propuestas de diseño de interfaces (UI) en Figma enfocadas en usabilidad para la experiencia web y móvil (alcance exclusivo de diseño UI, sin desarrollo frontend de producción ni backend).',
+        'Contexto de plataforma: ambos productos operan a escala nacional bajo propiedad de XETID; las métricas globales reportadas para Ticket (miles de usuarios y cerca de 10 millones de CUP recaudados) reflejan el alcance del producto completo, no resultados individuales.',
       ],
       stack: ['Figma', 'Vue', 'HTML/CSS', 'Consumo de APIs', 'Prototipado UI'],
+    },
+  ],
+  platformExperience: [
+    {
+      id: 'ticket',
+      name: 'Ticket',
+      scopeLabel: 'Web y propuesta APK · UI/UX + Frontend',
+      period: 'Dic 2020 — 2024',
+      organization: 'XETID',
+      context:
+        'Plataforma nacional orientada a servicios públicos digitales y gestión de reservas/turnos en línea, desarrollada y operada de forma institucional por XETID.',
+      role: 'Liderazgo de diseño UI/UX y desarrollo frontend (en equipo multidisciplinario)',
+      responsibilities: [
+        'Lideré la definición visual y de experiencia de usuario (UI/UX) para la versión web y la propuesta de aplicación móvil (APK).',
+        'Construí componentes frontend reutilizables en Vue integrados con APIs del proyecto.',
+        'Elaboré flujos interactivos, wireframes y prototipos en Figma para validar recorridos antes de llevarlos a desarrollo.',
+      ],
+      designAndFrontend:
+        'Participación activa en ambas capas: diseño de interfaz en Figma e implementación de componentes frontend en Vue/HTML/CSS conectados a APIs. No incluye autoría de backend ni arquitectura de infraestructura.',
+      decisions: [
+        'Priorizar prototipos y flujos interactivos en Figma antes de codificar para detectar fricciones y reducir errores en trámites digitales públicos.',
+        'Estructurar la interfaz web en componentes Vue reutilizables acoplados a las APIs existentes para mantener coherencia visual entre pantallas.',
+      ],
+      confirmedTech: ['Figma', 'Vue', 'HTML/CSS', 'Consumo de APIs', 'Prototipado UI'],
+      teamAndOwnership:
+        'Producto institucional perteneciente a XETID, desarrollado junto a un equipo multidisciplinario (backend, producto y operación). Mi participación no equivale a la autoría completa de la plataforma.',
+      platformContextNote:
+        'Contexto global del producto (no atribuible de forma individual): alcance nacional con miles de usuarios y cerca de 10 millones de CUP recaudados.',
+      screenshotNote:
+        'Capturas auténticas no incluidas: no existen recursos gráficos públicos de la plataforma almacenados en este repositorio.',
+    },
+    {
+      id: 'enzona',
+      name: 'ENZONA',
+      scopeLabel: 'Web y propuesta APK · Solo Diseño UI',
+      period: 'Dic 2020 — 2024',
+      organization: 'XETID',
+      context:
+        'Plataforma nacional de pagos electrónicos con alcance de millones de usuarios en Cuba, operada y mantenida institucionalmente por XETID.',
+      role: 'Propuestas de diseño de interfaces (UI)',
+      responsibilities: [
+        'Elaboré propuestas de diseño de interfaces (UI) enfocadas en usabilidad para la web y una propuesta de aplicación móvil (APK).',
+        'Construí wireframes y prototipos interactivos en Figma orientados a clarificar flujos sensibles y minimizar errores de uso.',
+      ],
+      designAndFrontend:
+        'Alcance exclusivamente de diseño de interfaces (UI) y prototipado en Figma. No se atribuye desarrollo frontend de producción ni programación backend en esta plataforma.',
+      decisions: [
+        'Enfocar las propuestas visuales en la legibilidad y claridad de pasos para reducir fricciones y posibles errores dentro de un entorno de pagos de uso masivo.',
+        'Presentar alternativas mediante prototipos interactivos en Figma para facilitar su revisión junto al equipo antes de cualquier decisión de implementación.',
+      ],
+      confirmedTech: ['Figma', 'Wireframing', 'Prototipado UI'],
+      teamAndOwnership:
+        'Plataforma nacional propiedad de XETID con equipos dedicados de ingeniería, seguridad, producto y operaciones. Mi rol se limitó a propuestas de diseño UI dentro de ese ecosistema.',
+      screenshotNote:
+        'Capturas auténticas no incluidas: no existen propuestas ni vistas públicas de ENZONA almacenadas en este repositorio.',
     },
   ],
   personalProjects: [
@@ -1794,11 +1851,66 @@ const EN_CONTENT: PortfolioContent = {
       role: 'UI/UX Designer & Frontend Developer',
       organization: 'XETID',
       highlights: [
-        'Ticket (Web & APK proposal): Contributed within a multidisciplinary team by leading UI/UX design and building Vue frontend components integrated with APIs. As overall platform context, Ticket operates nationwide, reaching thousands of users and nearly 10M CUP processed globally.',
-        'ENZONA (Web & APK proposal): Created UI design proposals focused on usability for a national electronic payments platform serving millions of users (UI design scope, not backend engineering).',
-        'Designed interactive flows, wireframes, and Figma prototypes aimed at reducing errors in public digital services.',
+        'Ticket (Web & APK proposal): Within a multidisciplinary team, led UI/UX design (flows, wireframes, and Figma prototypes) and built Vue frontend components integrated with APIs for the web interface.',
+        'ENZONA (Web & APK proposal): Produced usability-focused UI design proposals in Figma for the web and mobile experience (UI design scope only—no production frontend or backend engineering).',
+        'Platform context: both products operate nationwide under XETID ownership; global Ticket figures (thousands of users and nearly 10M CUP processed) reflect the overall platform, not individual attribution.',
       ],
       stack: ['Figma', 'Vue', 'HTML/CSS', 'API Integration', 'UI Prototyping'],
+    },
+  ],
+  platformExperience: [
+    {
+      id: 'ticket',
+      name: 'Ticket',
+      scopeLabel: 'Web & APK proposal · UI/UX + Frontend',
+      period: 'Dec 2020 — 2024',
+      organization: 'XETID',
+      context:
+        'National platform supporting digital public services and online booking/queuing workflows, developed and operated institutionally by XETID.',
+      role: 'UI/UX design lead & frontend contributor (multidisciplinary team)',
+      responsibilities: [
+        'Led visual and UX design for the web interface and the mobile app (APK) proposal.',
+        'Implemented reusable frontend components in Vue integrated with project APIs.',
+        'Created interactive flows, wireframes, and Figma prototypes to validate journeys ahead of engineering.',
+      ],
+      designAndFrontend:
+        'Active across both layers: UI/UX design in Figma and Vue/HTML/CSS frontend component implementation connected to APIs. Does not include backend or infrastructure ownership.',
+      decisions: [
+        'Prioritized interactive Figma prototypes before coding to surface usability friction and reduce errors in public digital services.',
+        'Structured the web UI into reusable Vue components wired to existing APIs to preserve visual consistency across screens.',
+      ],
+      confirmedTech: ['Figma', 'Vue', 'HTML/CSS', 'API Integration', 'UI Prototyping'],
+      teamAndOwnership:
+        'Institutional product owned by XETID and built alongside a multidisciplinary team (backend, product, and operations). My work does not represent sole authorship of the platform.',
+      platformContextNote:
+        'Overall platform context (not individually attributed): nationwide reach with thousands of users and nearly 10M CUP processed.',
+      screenshotNote:
+        'Authentic screenshots omitted: no verified public screenshots of Ticket are stored in this repository.',
+    },
+    {
+      id: 'enzona',
+      name: 'ENZONA',
+      scopeLabel: 'Web & APK proposal · UI Design Only',
+      period: 'Dec 2020 — 2024',
+      organization: 'XETID',
+      context:
+        'National electronic payments platform reaching millions of users in Cuba, operated and maintained institutionally by XETID.',
+      role: 'UI design proposals contributor',
+      responsibilities: [
+        'Produced usability-focused interface (UI) design proposals for the web experience and a mobile app (APK) proposal.',
+        'Built wireframes and interactive Figma prototypes aimed at clarifying sensitive flows and reducing user errors.',
+      ],
+      designAndFrontend:
+        'Strictly UI design and Figma prototyping scope. No production frontend engineering or backend development is claimed for this platform.',
+      decisions: [
+        'Focused visual proposals on readability and step-by-step clarity to reduce friction and potential mistakes inside a high-reach payment context.',
+        'Delivered alternatives as interactive Figma prototypes so the team could review interactions prior to any implementation decision.',
+      ],
+      confirmedTech: ['Figma', 'Wireframing', 'UI Prototyping'],
+      teamAndOwnership:
+        'National platform owned by XETID with dedicated engineering, security, product, and operations teams. My role was limited to UI design proposals within that ecosystem.',
+      screenshotNote:
+        'Authentic screenshots omitted: no public ENZONA screens or design proposals are stored in this repository.',
     },
   ],
   personalProjects: [

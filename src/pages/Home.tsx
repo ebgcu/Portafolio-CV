@@ -2,6 +2,7 @@ import { motion } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 import developerWorkspaceImg from '@/assets/images/developer_hoodie_workspace_1797228182637.webp';
 import ebgLogoDark from '@/assets/logo/ebg-logo-dark.webp';
+import { PlatformExperienceSection } from '@/components/sections/PlatformExperienceSection';
 import { ConceptProjectsSection } from '@/components/ui/ConceptProjectsSection';
 import { CopyEmailButton } from '@/components/ui/CopyEmailButton';
 import { FadeIn } from '@/components/ui/FadeIn';
@@ -25,7 +26,8 @@ interface HomeProps {
 export default function Home({ theme }: HomeProps) {
   const { language } = useLanguage();
   const isEn = language === 'en';
-  const { author, projects, conceptProjects, services } = getPortfolioContent(language);
+  const { author, projects, conceptProjects, services, platformExperience } =
+    getPortfolioContent(language);
   const [isHoveringTech, setIsHoveringTech] = useState(false);
   const [projectFilter, setProjectFilter] = useState<'all' | 'live' | 'upcoming'>('all');
   const techListRef = useRef<HTMLUListElement>(null);
@@ -394,6 +396,8 @@ export default function Home({ theme }: HomeProps) {
           </div>
         </div>
       </section>
+
+      <PlatformExperienceSection items={platformExperience} isEn={isEn} />
 
       <LabSection />
 
