@@ -1,6 +1,6 @@
-import { ArrowRight, Check, Layers, ShieldCheck, Sparkles, Workflow } from 'lucide-react';
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { ArrowRight, Check, CheckCircle2, Layers, ShieldCheck, Sparkles, Workflow } from 'lucide-react';
+import { type FormEvent, useState } from 'react';
+import { DemoBanner, DemoSummaryFooter } from '@/components/ui/DemoChrome';
 import { useLanguage } from '@/context/LanguageContext';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
@@ -28,7 +28,26 @@ export default function SaasLandingDemo() {
   const { language } = useLanguage();
   const isEn = language === 'en';
   const [billing, setBilling] = useState<BillingCycle>('annual');
+  const [seats, setSeats] = useState<number>(8);
   const [selectedPlan, setSelectedPlan] = useState<string | null>(null);
+  const [requestEmail, setRequestEmail] = useState('');
+  const [emailError, setEmailError] = useState('');
+  const [submittedEmail, setSubmittedEmail] = useState<string | null>(null);
+
+  const handleRequestDemo = (event: FormEvent) => {
+    event.preventDefault();
+    const cleaned = requestEmail.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleaned)) {
+      setEmailError(
+        isEn
+          ? 'Please enter a valid work email address.'
+          : 'Introduce un correo electrónico válido.',
+      );
+      return;
+    }
+    setEmailError('');
+    setSubmittedEmail(cleaned);
+  };
 
   usePageMeta({
     title: isEn
@@ -210,29 +229,12 @@ export default function SaasLandingDemo() {
 
   return (
     <div className="min-h-screen pt-24 pb-20 sm:pt-28">
-      <div className="border-y border-blue-200/80 bg-blue-50/70 dark:border-blue-900/60 dark:bg-blue-950/30">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-2.5 text-xs sm:px-6">
-          <p className="font-mono font-medium text-blue-800 dark:text-blue-200">
-            {isEn
-              ? 'Concept demo · Interactive frontend preview (no live backend)'
-              : 'Demo conceptual · Vista interactiva en cliente (sin backend real)'}
-          </p>
-          <div className="flex items-center gap-4">
-            <Link
-              to="/proyecto/planflow-saas"
-              className="font-semibold text-blue-700 underline underline-offset-4 hover:text-blue-900 dark:text-blue-300 dark:hover:text-white"
-            >
-              {isEn ? 'Read case study' : 'Ver caso de estudio'}
-            </Link>
-            <Link
-              to="/"
-              className="font-medium text-slate-700 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white"
-            >
-              {isEn ? 'Back to portfolio' : 'Volver al portafolio'}
-            </Link>
-          </div>
-        </div>
-      </div>
+      <DemoBanner
+        isEn={isEn}
+        caseStudyPath="/proyecto/planflow-saas"
+        noteEs="Vista interactiva en cliente (sin backend real ni cobros)"
+        noteEn="Interactive client-side preview (no live backend or billing)"
+      />
 
       <section className="mx-auto max-w-5xl px-4 py-16 text-center sm:px-6 sm:py-24">
         <p className="mb-4 font-mono text-xs font-semibold tracking-widest text-blue-600 uppercase dark:text-blue-400">
@@ -385,6 +387,34 @@ export default function SaasLandingDemo() {
           </fieldset>
         </div>
 
+        <div className="mb-8 flex flex-col justify-between gap-4 rounded-2xl border border-slate-200/90 bg-white p-5 sm:flex-row sm:items-center dark:border-slate-800 dark:bg-[#111827]">
+          <div className="flex-1">
+            <label
+              htmlFor="planflow-seats"
+              className="flex flex-wrap items-baseline justify-between gap-2 text-sm font-semibold text-slate-900 dark:text-white"
+            >
+              <span>{isEn ? 'Team size estimator' : 'Estimador de usuarios del equipo'}</span>
+              <span className="font-mono text-xs text-blue-600 tabular-nums dark:text-blue-400">
+                {seats} {isEn ? (seats === 1 ? 'user' : 'users') : seats === 1 ? 'usuario' : 'usuarios'}
+              </span>
+            </label>
+            <input
+              id="planflow-seats"
+              type="range"
+              min={1}
+              max={50}
+              value={seats}
+              onChange={(event) => setSeats(Number(event.target.value))}
+              className="mt-2.5 h-2 w-full cursor-pointer accent-blue-600"
+            />
+          </div>
+          <p className="font-mono text-xs text-slate-500 sm:text-right dark:text-slate-400">
+            {isEn
+              ? 'Totals below update live per tier.'
+              : 'Los totales por plan se actualizan en tiempo real.'}
+          </p>
+        </div>
+
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
           {plans.map((plan) => {
             const price = billing === 'annual' ? plan.annualPrice : plan.monthlyPrice;
@@ -412,13 +442,20 @@ export default function SaasLandingDemo() {
                   {plan.description}
                 </p>
 
-                <div className="my-6 flex items-baseline gap-1.5 border-y border-slate-200 py-5 dark:border-slate-800">
-                  <span className="text-4xl font-bold tracking-tight text-slate-950 tabular-nums dark:text-white">
-                    ${price}
-                  </span>
-                  <span className="text-sm text-slate-500 dark:text-slate-400">
-                    {isEn ? '/ user / mo' : '/ usuario / mes'}
-                  </span>
+                <div className="my-6 border-y border-slate-200 py-5 dark:border-slate-800">
+                  <div className="flex items-baseline gap-1.5">
+                    <span className="text-4xl font-bold tracking-tight text-slate-950 tabular-nums dark:text-white">
+                      ${price}
+                    </span>
+                    <span className="text-sm text-slate-500 dark:text-slate-400">
+                      {isEn ? '/ user / mo' : '/ usuario / mes'}
+                    </span>
+                  </div>
+                  <p className="mt-1.5 font-mono text-xs text-slate-600 tabular-nums dark:text-slate-400">
+                    {isEn
+                      ? `Est. $${price * seats}/mo for ${seats} ${seats === 1 ? 'user' : 'users'}`
+                      : `Est. $${price * seats}/mes para ${seats} ${seats === 1 ? 'usuario' : 'usuarios'}`}
+                  </p>
                 </div>
 
                 <ul className="mb-8 flex-1 space-y-3 text-sm text-slate-700 dark:text-slate-300">
@@ -435,7 +472,11 @@ export default function SaasLandingDemo() {
 
                 <button
                   type="button"
-                  onClick={() => setSelectedPlan(plan.id)}
+                  onClick={() => {
+                    setSelectedPlan(plan.id);
+                    setSubmittedEmail(null);
+                    setEmailError('');
+                  }}
                   className={`min-h-[44px] w-full cursor-pointer rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors ${
                     plan.highlighted
                       ? 'bg-blue-600 text-white hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600'
@@ -454,16 +495,90 @@ export default function SaasLandingDemo() {
         </div>
 
         {selectedPlan && (
-          <output
-            aria-live="polite"
-            className="mt-6 block rounded-xl border border-emerald-200 bg-emerald-50/80 px-4 py-3 text-center text-sm text-emerald-900 dark:border-emerald-900/60 dark:bg-emerald-950/30 dark:text-emerald-200"
-          >
-            {isEn
-              ? `Demo selection updated: ${plans.find((p) => p.id === selectedPlan)?.name ?? selectedPlan} (${billing === 'annual' ? 'annual' : 'monthly'} cycle). No account or charge is created.`
-              : `Selección de demo actualizada: plan ${plans.find((p) => p.id === selectedPlan)?.name ?? selectedPlan} (ciclo ${billing === 'annual' ? 'anual' : 'mensual'}). No se crea cuenta ni cobro.`}
-          </output>
+          <div className="mt-8 rounded-2xl border border-blue-200/90 bg-white p-6 dark:border-blue-900/60 dark:bg-[#111827]">
+            {submittedEmail ? (
+              <output aria-live="polite" className="flex flex-col items-center gap-2 text-center">
+                <CheckCircle2 className="h-6 w-6 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+                <p className="text-sm font-semibold text-slate-950 dark:text-white">
+                  {isEn
+                    ? `Demo request simulated for ${plans.find((p) => p.id === selectedPlan)?.name ?? selectedPlan} (${billing === 'annual' ? 'annual' : 'monthly'}, ${seats} ${seats === 1 ? 'user' : 'users'}).`
+                    : `Solicitud simulada para el plan ${plans.find((p) => p.id === selectedPlan)?.name ?? selectedPlan} (${billing === 'annual' ? 'anual' : 'mensual'}, ${seats} ${seats === 1 ? 'usuario' : 'usuarios'}).`}
+                </p>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  {isEn
+                    ? `No email was sent to ${submittedEmail} and no account or charge was created.`
+                    : `No se envió correo a ${submittedEmail} ni se creó cuenta o cobro real.`}
+                </p>
+              </output>
+            ) : (
+              <form
+                onSubmit={handleRequestDemo}
+                noValidate
+                className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between"
+              >
+                <div className="flex-1">
+                  <p className="text-sm font-semibold text-slate-950 dark:text-white">
+                    {isEn
+                      ? `Request demo · ${plans.find((p) => p.id === selectedPlan)?.name ?? selectedPlan} (${billing === 'annual' ? 'annual' : 'monthly'}, ${seats} ${seats === 1 ? 'user' : 'users'})`
+                      : `Solicitar demo · Plan ${plans.find((p) => p.id === selectedPlan)?.name ?? selectedPlan} (${billing === 'annual' ? 'anual' : 'mensual'}, ${seats} ${seats === 1 ? 'usuario' : 'usuarios'})`}
+                  </p>
+                  <label
+                    htmlFor="planflow-email"
+                    className="mt-2 block text-xs font-medium text-slate-600 dark:text-slate-400"
+                  >
+                    {isEn ? 'Work email (simulated, not sent)' : 'Correo electrónico (simulado, no se envía)'}
+                  </label>
+                  <input
+                    id="planflow-email"
+                    type="email"
+                    value={requestEmail}
+                    onChange={(event) => {
+                      setRequestEmail(event.target.value);
+                      if (emailError) setEmailError('');
+                    }}
+                    aria-invalid={Boolean(emailError)}
+                    aria-describedby={emailError ? 'planflow-email-error' : undefined}
+                    placeholder="name@example.com"
+                    className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-950 focus:border-blue-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                  />
+                  {emailError && (
+                    <p
+                      id="planflow-email-error"
+                      role="alert"
+                      className="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400"
+                    >
+                      {emailError}
+                    </p>
+                  )}
+                </div>
+                <button
+                  type="submit"
+                  className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center justify-center rounded-lg bg-blue-600 px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600"
+                >
+                  {isEn ? 'Send demo request' : 'Enviar solicitud demo'}
+                </button>
+              </form>
+            )}
+          </div>
         )}
       </section>
+
+      <DemoSummaryFooter
+        isEn={isEn}
+        objectiveEs="Demostrar estructura de landing SaaS enfocada en claridad comercial, comparación transparente de planes y conversión sin fricción."
+        objectiveEn="Demonstrate a SaaS landing layout built around clear value messaging, transparent pricing comparison, and low-friction conversion."
+        featuresEs={[
+          'Selector de ciclo mensual y anual (-20%)',
+          'Estimador en tiempo real por cantidad de usuarios',
+          'Selección de plan con formulario y validación en cliente',
+        ]}
+        featuresEn={[
+          'Monthly and annual (-20%) billing switcher',
+          'Real-time cost estimator by team size',
+          'Plan selection with validated client-side request form',
+        ]}
+        stack={['React', 'TypeScript', 'Tailwind CSS', 'Figma']}
+      />
     </div>
   );
 }

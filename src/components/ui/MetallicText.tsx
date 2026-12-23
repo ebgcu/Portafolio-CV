@@ -18,7 +18,7 @@ export function MetallicText({
 
   return (
     <span
-      className={`inline-block bg-gradient-to-br bg-clip-text text-transparent ${gradientClass} ${className}`}
+      className={`-mb-[0.16em] inline-block bg-gradient-to-br bg-clip-text px-[0.03em] pb-[0.16em] text-transparent ${gradientClass} ${className}`}
     >
       {children}
     </span>

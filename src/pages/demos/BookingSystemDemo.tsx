@@ -1,6 +1,6 @@
 import { ArrowLeft, ArrowRight, CheckCircle2, Clock, RotateCcw } from 'lucide-react';
 import { type FormEvent, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { DemoBanner, DemoSummaryFooter } from '@/components/ui/DemoChrome';
 import { useLanguage } from '@/context/LanguageContext';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
@@ -62,14 +62,49 @@ const DAYS: readonly DayOption[] = [
   { id: 'd5', weekdayEs: 'Vie', weekdayEn: 'Fri', day: '16', monthEs: 'May', monthEn: 'May' },
 ];
 
-const TIME_SLOTS: readonly TimeSlot[] = [
-  { time: '09:30', available: true },
-  { time: '10:30', available: false },
-  { time: '11:30', available: true },
-  { time: '14:00', available: true },
-  { time: '15:30', available: false },
-  { time: '16:30', available: true },
-];
+const DAY_SLOTS: Record<string, readonly TimeSlot[]> = {
+  d1: [
+    { time: '09:30', available: true },
+    { time: '10:30', available: false },
+    { time: '11:30', available: true },
+    { time: '14:00', available: true },
+    { time: '15:30', available: false },
+    { time: '16:30', available: true },
+  ],
+  d2: [
+    { time: '09:30', available: false },
+    { time: '10:30', available: true },
+    { time: '11:30', available: true },
+    { time: '14:00', available: false },
+    { time: '15:30', available: true },
+    { time: '16:30', available: true },
+  ],
+  d3: [
+    { time: '09:30', available: true },
+    { time: '10:30', available: true },
+    { time: '11:30', available: false },
+    { time: '14:00', available: true },
+    { time: '15:30', available: true },
+    { time: '16:30', available: false },
+  ],
+  d4: [
+    { time: '09:30', available: true },
+    { time: '10:30', available: false },
+    { time: '11:30', available: false },
+    { time: '14:00', available: true },
+    { time: '15:30', available: true },
+    { time: '16:30', available: true },
+  ],
+  d5: [
+    { time: '09:30', available: true },
+    { time: '10:30', available: true },
+    { time: '11:30', available: true },
+    { time: '14:00', available: false },
+    { time: '15:30', available: false },
+    { time: '16:30', available: true },
+  ],
+};
+const DEFAULT_SLOTS: readonly TimeSlot[] = DAY_SLOTS.d1 ?? [];
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -108,6 +143,17 @@ export default function BookingSystemDemo() {
 
   const selectedService = SERVICES.find((s) => s.id === selectedServiceId) ?? SERVICES[0];
   const selectedDay = DAYS.find((d) => d.id === selectedDayId) ?? DAYS[0];
+  const timeSlots = DAY_SLOTS[selectedDayId] ?? DEFAULT_SLOTS;
+
+  const handleSelectDay = (dayId: string) => {
+    setSelectedDayId(dayId);
+    const nextSlots = DAY_SLOTS[dayId] ?? DEFAULT_SLOTS;
+    const stillAvailable = nextSlots.some((s) => s.time === selectedTime && s.available);
+    if (!stillAvailable) {
+      const firstOpen = nextSlots.find((s) => s.available);
+      if (firstOpen) setSelectedTime(firstOpen.time);
+    }
+  };
 
   const validateAndConfirm = (event: FormEvent) => {
     event.preventDefault();
@@ -161,29 +207,12 @@ export default function BookingSystemDemo() {
 
   return (
     <div className="min-h-screen pt-24 pb-20 sm:pt-28">
-      <div className="border-y border-blue-200/80 bg-blue-50/70 dark:border-blue-900/60 dark:bg-blue-950/30">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-2.5 text-xs sm:px-6">
-          <p className="font-mono font-medium text-blue-800 dark:text-blue-200">
-            {isEn
-              ? 'Concept demo · Client-side booking flow only (no backend or payment)'
-              : 'Demo conceptual · Flujo local sin backend ni cobros reales'}
-          </p>
-          <div className="flex items-center gap-4">
-            <Link
-              to="/proyecto/citaclaro-booking"
-              className="font-semibold text-blue-700 underline underline-offset-4 hover:text-blue-900 dark:text-blue-300 dark:hover:text-white"
-            >
-              {isEn ? 'Read case study' : 'Ver caso de estudio'}
-            </Link>
-            <Link
-              to="/"
-              className="font-medium text-slate-700 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white"
-            >
-              {isEn ? 'Back to portfolio' : 'Volver al portafolio'}
-            </Link>
-          </div>
-        </div>
-      </div>
+      <DemoBanner
+        isEn={isEn}
+        caseStudyPath="/proyecto/citaclaro-booking"
+        noteEs="Flujo local sin backend ni cobros reales"
+        noteEn="Client-side booking flow only (no backend or payment)"
+      />
 
       <div className="mx-auto max-w-5xl px-4 pt-10 sm:px-6 sm:pt-12">
         <header className="mb-8">
@@ -201,26 +230,35 @@ export default function BookingSystemDemo() {
               const stepNum = (idx + 1) as 1 | 2 | 3 | 4;
               const isCurrent = step === stepNum;
               const isDone = step > stepNum;
+              const canJump = stepNum <= step;
               return (
-                <li key={label} className="space-y-2">
-                  <div
-                    className={`h-1.5 rounded-full transition-colors ${
-                      isDone || isCurrent
-                        ? 'bg-blue-600 dark:bg-blue-400'
-                        : 'bg-slate-200 dark:bg-slate-800'
-                    }`}
-                  />
-                  <p
-                    className={`font-mono text-[11px] font-semibold ${
-                      isCurrent
-                        ? 'text-blue-600 dark:text-blue-400'
-                        : isDone
-                          ? 'text-slate-800 dark:text-slate-200'
-                          : 'text-slate-500 dark:text-slate-400'
-                    }`}
+                <li key={label}>
+                  <button
+                    type="button"
+                    disabled={!canJump}
+                    onClick={() => setStep(stepNum)}
+                    aria-current={isCurrent ? 'step' : undefined}
+                    className={`w-full space-y-2 text-left ${canJump ? 'cursor-pointer' : 'cursor-not-allowed'}`}
                   >
-                    0{stepNum} · {label}
-                  </p>
+                    <div
+                      className={`h-1.5 rounded-full transition-colors ${
+                        isDone || isCurrent
+                          ? 'bg-blue-600 dark:bg-blue-400'
+                          : 'bg-slate-200 dark:bg-slate-800'
+                      }`}
+                    />
+                    <p
+                      className={`font-mono text-[11px] font-semibold ${
+                        isCurrent
+                          ? 'text-blue-600 dark:text-blue-400'
+                          : isDone
+                            ? 'text-slate-800 hover:text-blue-600 dark:text-slate-200 dark:hover:text-blue-400'
+                            : 'text-slate-500 dark:text-slate-400'
+                      }`}
+                    >
+                      0{stepNum} · {label}
+                    </p>
+                  </button>
                 </li>
               );
             })}
@@ -291,7 +329,7 @@ export default function BookingSystemDemo() {
                         <button
                           key={item.id}
                           type="button"
-                          onClick={() => setSelectedDayId(item.id)}
+                          onClick={() => handleSelectDay(item.id)}
                           aria-pressed={active}
                           className={`flex cursor-pointer flex-col items-center rounded-xl border px-3 py-4 transition-colors ${
                             active
@@ -350,7 +388,7 @@ export default function BookingSystemDemo() {
                       : 'Los horarios ocupados aparecen deshabilitados para evitar conflictos.'}
                   </p>
                   <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-                    {TIME_SLOTS.map((slot) => {
+                    {timeSlots.map((slot) => {
                       const active = selectedTime === slot.time && slot.available;
                       return (
                         <button
@@ -596,6 +634,27 @@ export default function BookingSystemDemo() {
           </aside>
         </div>
       </div>
+
+      <DemoSummaryFooter
+        isEn={isEn}
+        objectiveEs="Guiar al usuario por un proceso de reserva en pasos breves, reduciendo errores de disponibilidad y validación de datos."
+        objectiveEn="Guide users through a short multi-step booking flow, reducing availability conflicts and form-entry errors."
+        featuresEs={[
+          'Progreso interactivo en 4 pasos (servicio, fecha, horario y datos)',
+          'Disponibilidad de horarios distinta según el día seleccionado',
+          'Validación inline en cliente y confirmación con código de referencia',
+        ]}
+        featuresEn={[
+          'Interactive 4-step progress (service, date, time, details)',
+          'Day-specific time slot availability with automatic fallback',
+          'Inline client validation and confirmation reference code',
+        ]}
+        stack={
+          isEn
+            ? ['React', 'TypeScript', 'Tailwind CSS', 'Inline validation']
+            : ['React', 'TypeScript', 'Tailwind CSS', 'Validación inline']
+        }
+      />
     </div>
   );
 }

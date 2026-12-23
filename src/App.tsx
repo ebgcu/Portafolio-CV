@@ -1,5 +1,5 @@
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
-import { Suspense, lazy, useEffect } from 'react';
+import { Suspense, lazy, useEffect, useRef } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import { Footer } from '@/components/layout/Footer';
 import { Navbar } from '@/components/layout/Navbar';
@@ -17,9 +17,11 @@ const BookingSystemDemo = lazy(() => import('@/pages/demos/BookingSystemDemo'));
 
 function ScrollToTop() {
   const { pathname } = useLocation();
+  const prevPathnameRef = useRef(pathname);
 
   useEffect(() => {
-    if (pathname) {
+    if (prevPathnameRef.current !== pathname) {
+      prevPathnameRef.current = pathname;
       window.scrollTo(0, 0);
     }
   }, [pathname]);

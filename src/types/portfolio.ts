@@ -105,6 +105,14 @@ export interface PlatformExperienceItem {
   readonly scopeLabel: string;
   readonly period: string;
   readonly organization: string;
+  readonly coverImage?: string;
+  readonly imageAlt?: string;
+  readonly mobileImage?: string;
+  readonly mobileImageAlt?: string;
+  readonly mediaLayout?: 'web-mobile' | 'mobile-pair';
+  readonly imageCaption?: string;
+  readonly platformUrl?: string;
+  readonly platformUrlLabel?: string;
   readonly context: string;
   readonly role: string;
   readonly responsibilities: readonly string[];

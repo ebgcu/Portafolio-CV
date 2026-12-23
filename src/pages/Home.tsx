@@ -237,7 +237,7 @@ export default function Home({ theme }: HomeProps) {
                   { id: 'live', label: isEn ? 'In production' : 'En producción' },
                   { id: 'upcoming', label: isEn ? 'In progress' : 'En preparación' },
                 ] as const
-              ).map((tab) => {
+              ).map((tab, index, tabs) => {
                 const isActive = projectFilter === tab.id;
                 return (
                   <button
@@ -245,7 +245,26 @@ export default function Home({ theme }: HomeProps) {
                     type="button"
                     role="tab"
                     aria-selected={isActive}
+                    tabIndex={isActive ? 0 : -1}
                     onClick={() => setProjectFilter(tab.id)}
+                    onKeyDown={(event) => {
+                      let nextIndex = -1;
+                      if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+                      else if (event.key === 'ArrowLeft')
+                        nextIndex = (index - 1 + tabs.length) % tabs.length;
+                      else if (event.key === 'Home') nextIndex = 0;
+                      else if (event.key === 'End') nextIndex = tabs.length - 1;
+                      const nextTab = nextIndex !== -1 ? tabs[nextIndex] : undefined;
+                      if (nextTab) {
+                        event.preventDefault();
+                        setProjectFilter(nextTab.id);
+                        const buttons =
+                          event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>(
+                            '[role="tab"]',
+                          );
+                        buttons?.[nextIndex]?.focus();
+                      }
+                    }}
                     className={`-mb-px inline-flex min-h-[40px] cursor-pointer items-center border-b-2 pb-2 text-sm font-semibold whitespace-nowrap transition-colors ${
                       isActive
                         ? 'border-blue-600 text-blue-600 dark:border-blue-400 dark:text-blue-400'

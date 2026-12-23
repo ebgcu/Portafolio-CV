@@ -9,6 +9,35 @@ interface ConceptProjectsSectionProps {
   isEn: boolean;
 }
 
+const DEMO_HIGHLIGHTS: Record<
+  string,
+  {
+    readonly objectiveEs: string;
+    readonly objectiveEn: string;
+    readonly featuresEs: readonly string[];
+    readonly featuresEn: readonly string[];
+  }
+> = {
+  'planflow-saas': {
+    objectiveEs: 'Explorar jerarquía comercial y precios claros para un SaaS de coordinación.',
+    objectiveEn: 'Explore clear product messaging and pricing UX for a workflow SaaS.',
+    featuresEs: ['Selector mensual / anual', 'Estimador de usuarios', 'Solicitud de demo validada'],
+    featuresEn: ['Monthly / annual toggle', 'Seat cost estimator', 'Validated demo request form'],
+  },
+  'pulsepanel-analytics': {
+    objectiveEs: 'Mostrar lectura de KPIs, estados de carga/vacío y filtrado en un panel operativo.',
+    objectiveEn: 'Showcase KPI hierarchy, loading/empty states, and filtering in an ops dashboard.',
+    featuresEs: ['Filtros 7d / 30d / 90d', 'Gráfico SVG interactivo', 'Tabla filtrable y ordenable'],
+    featuresEn: ['7d / 30d / 90d filters', 'Interactive SVG chart', 'Filterable & sortable table'],
+  },
+  'citaclaro-booking': {
+    objectiveEs: 'Guiar una reserva completa en pasos claros evitando errores de agenda.',
+    objectiveEn: 'Guide a multi-step booking flow with clear rules to prevent scheduling errors.',
+    featuresEs: ['Flujo guiado de 4 pasos', 'Horarios según el día', 'Validación y código demo'],
+    featuresEn: ['4-step guided flow', 'Day-specific slot availability', 'Validation & demo code'],
+  },
+};
+
 export function ConceptProjectsSection({ projects, isEn }: ConceptProjectsSectionProps) {
   return (
     <section
@@ -18,67 +47,88 @@ export function ConceptProjectsSection({ projects, isEn }: ConceptProjectsSectio
       <FadeIn>
         <div className="mb-10 max-w-2xl sm:mb-12">
           <p className="mb-2 font-mono text-xs font-semibold tracking-widest text-blue-600 uppercase dark:text-blue-400">
-            {isEn ? 'Concept Projects' : 'Proyectos conceptuales'}
+            {isEn ? 'Concept Projects · Interactive Demos' : 'Proyectos conceptuales · Demos interactivas'}
           </p>
           <h2 className="mb-3 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl dark:text-white">
             {isEn
-              ? 'Design & Development Explorations'
-              : 'Exploraciones de diseño y desarrollo'}
+              ? 'Functional interface demonstrations'
+              : 'Demostraciones interactivas de producto'}
           </h2>
           <p className="text-base text-slate-600 sm:text-lg dark:text-slate-400">
             {isEn
-              ? 'Self-initiated interactive prototypes showcasing UI systems, data states, and multi-step flows — clearly separated from production work.'
-              : 'Prototipos interactivos propios para demostrar sistemas de interfaz, estados de datos y flujos completos, separados de los productos en producción.'}
+              ? 'Self-initiated interactive prototypes built to test UI systems, real controls, data states, and multi-step flows — clearly separated from client or production work.'
+              : 'Prototipos interactivos propios con controles reales, estados de datos y flujos completos, separados claramente de los productos reales en producción.'}
           </p>
         </div>
       </FadeIn>
 
       <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
-        {projects.map((project, index) => (
-          <FadeIn key={project.id} delay={index * 0.06} className="h-full">
-            <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-[0_8px_28px_-10px_rgba(15,23,42,0.08)] dark:border-slate-800 dark:bg-[#111827] dark:shadow-none">
-              <div className="aspect-[16/11] overflow-hidden border-b border-slate-200/80 dark:border-slate-800">
-                <ConceptPreview
-                  variant={project.previewVariant ?? 'saas'}
-                  isEn={isEn}
-                />
-              </div>
-
-              <div className="flex flex-1 flex-col p-6">
-                <p className="mb-2 font-mono text-[11px] font-semibold tracking-wider text-blue-600 uppercase dark:text-blue-400">
-                  {isEn ? 'Concept Project' : 'Proyecto conceptual'}
-                </p>
-                <h3 className="text-xl font-bold tracking-tight text-slate-950 dark:text-white">
-                  {project.title}
-                </h3>
-                <p className="mt-2.5 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                  {project.shortDescription}
-                </p>
-                <p className="mt-4 font-mono text-xs text-slate-500 dark:text-slate-400">
-                  {project.tools.join(' · ')}
-                </p>
-
-                <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-slate-200/80 pt-4 text-sm font-semibold dark:border-slate-800">
-                  {project.demoRoute && (
-                    <Link
-                      to={project.demoRoute}
-                      className="inline-flex items-center gap-1.5 text-blue-600 transition-colors hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
-                    >
-                      <span>{isEn ? 'Open demo' : 'Probar demo'}</span>
-                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                    </Link>
-                  )}
-                  <Link
-                    to={`/proyecto/${project.id}`}
-                    className="text-slate-600 underline decoration-slate-300 underline-offset-4 transition-colors hover:text-slate-950 dark:text-slate-400 dark:decoration-slate-700 dark:hover:text-white"
-                  >
-                    {isEn ? 'Case study' : 'Ver caso'}
-                  </Link>
+        {projects.map((project, index) => {
+          const info = DEMO_HIGHLIGHTS[project.id];
+          const features = info ? (isEn ? info.featuresEn : info.featuresEs) : [];
+          return (
+            <FadeIn key={project.id} delay={index * 0.06} className="h-full">
+              <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-[0_8px_28px_-10px_rgba(15,23,42,0.08)] dark:border-slate-800 dark:bg-[#111827] dark:shadow-none">
+                <div className="aspect-[16/11] overflow-hidden border-b border-slate-200/80 dark:border-slate-800">
+                  <ConceptPreview
+                    variant={project.previewVariant ?? 'saas'}
+                    isEn={isEn}
+                  />
                 </div>
-              </div>
-            </article>
-          </FadeIn>
-        ))}
+
+                <div className="flex flex-1 flex-col p-6">
+                  <p className="mb-2 font-mono text-[11px] font-semibold tracking-wider text-blue-600 uppercase dark:text-blue-400">
+                    {isEn ? 'Concept Project' : 'Proyecto conceptual'}
+                  </p>
+                  <h3 className="text-xl font-bold tracking-tight text-slate-950 dark:text-white">
+                    {project.title}
+                  </h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    {info ? (isEn ? info.objectiveEn : info.objectiveEs) : project.shortDescription}
+                  </p>
+
+                  {features.length > 0 && (
+                    <ul className="mt-4 flex-1 space-y-1.5 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
+                      {features.map((feat) => (
+                        <li key={feat} className="flex items-start gap-2">
+                          <span
+                            aria-hidden="true"
+                            className="font-mono text-blue-600 dark:text-blue-400"
+                          >
+                            —
+                          </span>
+                          <span>{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  <p className="mt-4 font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                    {project.tools.join(' · ')}
+                  </p>
+
+                  <div className="mt-6 flex flex-col gap-3 border-t border-slate-200/80 pt-4 dark:border-slate-800">
+                    {project.demoRoute && (
+                      <Link
+                        to={project.demoRoute}
+                        className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600"
+                      >
+                        <span>{isEn ? 'View demo' : 'Ver demostración'}</span>
+                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      </Link>
+                    )}
+                    <Link
+                      to={`/proyecto/${project.id}`}
+                      className="inline-flex min-h-[36px] items-center justify-center text-xs font-semibold text-slate-600 underline decoration-slate-300 underline-offset-4 transition-colors hover:text-slate-950 dark:text-slate-400 dark:decoration-slate-700 dark:hover:text-white"
+                    >
+                      {isEn ? 'Read case study' : 'Ver caso de estudio'}
+                    </Link>
+                  </div>
+                </div>
+              </article>
+            </FadeIn>
+          );
+        })}
       </div>
     </section>
   );

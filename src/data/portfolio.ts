@@ -887,7 +887,7 @@ const ES_CONTENT: PortfolioContent = {
       role: 'Diseñador de Interfaces (UI/UX) & Desarrollador Frontend',
       organization: 'XETID',
       highlights: [
-        'Ticket (Web y propuesta APK): En un equipo multidisciplinario lideré el diseño UI/UX (flujos, wireframes y prototipos en Figma) y desarrollé componentes frontend en Vue integrados con APIs para la interfaz web.',
+        'Ticket (Web y propuesta APK): En un equipo multidisciplinario elaboré propuestas de diseño UI/UX (flujos, wireframes y prototipos en Figma) y desarrollé componentes frontend en Vue integrados con APIs para la interfaz web.',
         'ENZONA (Web y propuesta APK): Elaboré propuestas de diseño de interfaces (UI) en Figma enfocadas en usabilidad para la experiencia web y móvil (alcance exclusivo de diseño UI, sin desarrollo frontend de producción ni backend).',
         'Contexto de plataforma: ambos productos operan a escala nacional bajo propiedad de XETID; las métricas globales reportadas para Ticket (miles de usuarios y cerca de 10 millones de CUP recaudados) reflejan el alcance del producto completo, no resultados individuales.',
       ],
@@ -901,11 +901,22 @@ const ES_CONTENT: PortfolioContent = {
       scopeLabel: 'Web y propuesta APK · UI/UX + Frontend',
       period: 'Dic 2020 — 2024',
       organization: 'XETID',
+      platformUrl: 'https://ticket.xutil.net/',
+      platformUrlLabel: 'ticket.xutil.net',
+      mediaLayout: 'mobile-pair',
+      coverImage: './assets/aistudio/image_cc4d645e.webp',
+      imageAlt:
+        'Captura de la pantalla de inicio de la APK de Ticket con buscador, categorías y secciones de servicios nuevos, populares y recomendados',
+      mobileImage: './assets/aistudio/image_63b77e72.webp',
+      mobileImageAlt:
+        'Captura del menú lateral de la APK de Ticket con accesos a Inicio, Tickets, Prerreservas, Salas de espera, Historial y Favoritos',
+      imageCaption:
+        'Capturas de la aplicación móvil (APK) de Ticket (ticket.xutil.net · propiedad de XETID).',
       context:
         'Plataforma nacional orientada a servicios públicos digitales y gestión de reservas/turnos en línea, desarrollada y operada de forma institucional por XETID.',
-      role: 'Liderazgo de diseño UI/UX y desarrollo frontend (en equipo multidisciplinario)',
+      role: 'Propuestas de diseño UI/UX y desarrollo frontend (en equipo multidisciplinario)',
       responsibilities: [
-        'Lideré la definición visual y de experiencia de usuario (UI/UX) para la versión web y la propuesta de aplicación móvil (APK).',
+        'Elaboré propuestas de diseño visual y experiencia de usuario (UI/UX) para la versión web y la propuesta de aplicación móvil (APK).',
         'Construí componentes frontend reutilizables en Vue integrados con APIs del proyecto.',
         'Elaboré flujos interactivos, wireframes y prototipos en Figma para validar recorridos antes de llevarlos a desarrollo.',
       ],
@@ -921,7 +932,7 @@ const ES_CONTENT: PortfolioContent = {
       platformContextNote:
         'Contexto global del producto (no atribuible de forma individual): alcance nacional con miles de usuarios y cerca de 10 millones de CUP recaudados.',
       screenshotNote:
-        'Capturas auténticas no incluidas: no existen recursos gráficos públicos de la plataforma almacenados en este repositorio.',
+        'Las imágenes corresponden a la APK oficial de Ticket (propiedad de XETID); no representan autoría individual completa del producto.',
     },
     {
       id: 'enzona',
@@ -929,6 +940,16 @@ const ES_CONTENT: PortfolioContent = {
       scopeLabel: 'Web y propuesta APK · Solo Diseño UI',
       period: 'Dic 2020 — 2024',
       organization: 'XETID',
+      platformUrl: 'https://www.enzona.net/',
+      platformUrlLabel: 'enzona.net',
+      coverImage: './assets/aistudio/image_159672c8.webp',
+      imageAlt:
+        'Captura de la portada actual del sitio oficial enzona.net con el banner de dominio seguro y la sección La Plataforma ENZONA',
+      mobileImage: './assets/aistudio/image_64e2df8c.webp',
+      mobileImageAlt:
+        'Captura de la aplicación móvil (APK) de ENZONA con accesos Escanear y Recibir y cuadrícula de servicios financieros y comerciales',
+      imageCaption:
+        'Capturas del sitio web y APK oficial de ENZONA (enzona.net · propiedad de XETID).',
       context:
         'Plataforma nacional de pagos electrónicos con alcance de millones de usuarios en Cuba, operada y mantenida institucionalmente por XETID.',
       role: 'Propuestas de diseño de interfaces (UI)',
@@ -946,7 +967,7 @@ const ES_CONTENT: PortfolioContent = {
       teamAndOwnership:
         'Plataforma nacional propiedad de XETID con equipos dedicados de ingeniería, seguridad, producto y operaciones. Mi rol se limitó a propuestas de diseño UI dentro de ese ecosistema.',
       screenshotNote:
-        'Capturas auténticas no incluidas: no existen propuestas ni vistas públicas de ENZONA almacenadas en este repositorio.',
+        'Las imágenes corresponden al sitio oficial enzona.net y la APK de ENZONA (propiedad de XETID); no representan autoría individual sobre el diseño vigente.',
     },
   ],
   personalProjects: [
@@ -1851,7 +1872,7 @@ const EN_CONTENT: PortfolioContent = {
       role: 'UI/UX Designer & Frontend Developer',
       organization: 'XETID',
       highlights: [
-        'Ticket (Web & APK proposal): Within a multidisciplinary team, led UI/UX design (flows, wireframes, and Figma prototypes) and built Vue frontend components integrated with APIs for the web interface.',
+        'Ticket (Web & APK proposal): Within a multidisciplinary team, produced UI/UX design proposals (flows, wireframes, and Figma prototypes) and built Vue frontend components integrated with APIs for the web interface.',
         'ENZONA (Web & APK proposal): Produced usability-focused UI design proposals in Figma for the web and mobile experience (UI design scope only—no production frontend or backend engineering).',
         'Platform context: both products operate nationwide under XETID ownership; global Ticket figures (thousands of users and nearly 10M CUP processed) reflect the overall platform, not individual attribution.',
       ],
@@ -1865,11 +1886,22 @@ const EN_CONTENT: PortfolioContent = {
       scopeLabel: 'Web & APK proposal · UI/UX + Frontend',
       period: 'Dec 2020 — 2024',
       organization: 'XETID',
+      platformUrl: 'https://ticket.xutil.net/',
+      platformUrlLabel: 'ticket.xutil.net',
+      mediaLayout: 'mobile-pair',
+      coverImage: './assets/aistudio/image_cc4d645e.webp',
+      imageAlt:
+        'Screenshot of the Ticket APK home screen showing search, category filters, and new, popular, and recommended services',
+      mobileImage: './assets/aistudio/image_63b77e72.webp',
+      mobileImageAlt:
+        'Screenshot of the Ticket APK navigation drawer showing Home, Tickets, Pre-bookings, Waiting Rooms, History, and Favorites',
+      imageCaption:
+        'Official Ticket mobile app (APK) screenshots (ticket.xutil.net · owned by XETID).',
       context:
         'National platform supporting digital public services and online booking/queuing workflows, developed and operated institutionally by XETID.',
-      role: 'UI/UX design lead & frontend contributor (multidisciplinary team)',
+      role: 'UI/UX design proposals & frontend contributor (multidisciplinary team)',
       responsibilities: [
-        'Led visual and UX design for the web interface and the mobile app (APK) proposal.',
+        'Created visual and UX design proposals for the web interface and the mobile app (APK) proposal.',
         'Implemented reusable frontend components in Vue integrated with project APIs.',
         'Created interactive flows, wireframes, and Figma prototypes to validate journeys ahead of engineering.',
       ],
@@ -1885,7 +1917,7 @@ const EN_CONTENT: PortfolioContent = {
       platformContextNote:
         'Overall platform context (not individually attributed): nationwide reach with thousands of users and nearly 10M CUP processed.',
       screenshotNote:
-        'Authentic screenshots omitted: no verified public screenshots of Ticket are stored in this repository.',
+        'Screenshots show the official Ticket APK (owned by XETID) and do not imply sole ownership of the platform.',
     },
     {
       id: 'enzona',
@@ -1893,6 +1925,16 @@ const EN_CONTENT: PortfolioContent = {
       scopeLabel: 'Web & APK proposal · UI Design Only',
       period: 'Dec 2020 — 2024',
       organization: 'XETID',
+      platformUrl: 'https://www.enzona.net/',
+      platformUrlLabel: 'enzona.net',
+      coverImage: './assets/aistudio/image_159672c8.webp',
+      imageAlt:
+        'Screenshot of the current official enzona.net homepage showing the secure-domain banner and La Plataforma ENZONA section',
+      mobileImage: './assets/aistudio/image_64e2df8c.webp',
+      mobileImageAlt:
+        'Screenshot of the ENZONA mobile app (APK) showing Scan and Receive actions plus the financial and public services grid',
+      imageCaption:
+        'Official ENZONA web and APK screenshots (enzona.net · owned by XETID).',
       context:
         'National electronic payments platform reaching millions of users in Cuba, operated and maintained institutionally by XETID.',
       role: 'UI design proposals contributor',
@@ -1910,7 +1952,7 @@ const EN_CONTENT: PortfolioContent = {
       teamAndOwnership:
         'National platform owned by XETID with dedicated engineering, security, product, and operations teams. My role was limited to UI design proposals within that ecosystem.',
       screenshotNote:
-        'Authentic screenshots omitted: no public ENZONA screens or design proposals are stored in this repository.',
+        'Screenshots show the official enzona.net website and ENZONA APK (owned by XETID) and do not imply sole ownership of the live design.',
     },
   ],
   personalProjects: [

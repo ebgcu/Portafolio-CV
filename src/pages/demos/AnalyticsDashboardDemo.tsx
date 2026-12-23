@@ -1,6 +1,6 @@
-import { RotateCcw } from 'lucide-react';
+import { ArrowUpDown, RotateCcw, Search } from 'lucide-react';
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { DemoBanner, DemoSummaryFooter } from '@/components/ui/DemoChrome';
 import { useLanguage } from '@/context/LanguageContext';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
@@ -110,12 +110,19 @@ function statusClasses(status: ActivityRow['status']) {
   return 'bg-blue-50 text-blue-700 dark:bg-blue-950/50 dark:text-blue-300';
 }
 
+function parseAmount(val: string) {
+  return Number(val.replace(/[^0-9.]/g, '')) || 0;
+}
+
 export default function AnalyticsDashboardDemo() {
   const { language } = useLanguage();
   const isEn = language === 'en';
   const [range, setRange] = useState<DateRange>('30d');
   const [viewState, setViewState] = useState<ViewState>('data');
   const [activeBarIndex, setActiveBarIndex] = useState<number | null>(null);
+  const [statusFilter, setStatusFilter] = useState<'all' | ActivityRow['status']>('all');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [sortDir, setSortDir] = useState<'none' | 'asc' | 'desc'>('none');
 
   usePageMeta({
     title: isEn
@@ -139,31 +146,31 @@ export default function AnalyticsDashboardDemo() {
     return isEn ? 'Reviewed' : 'Revisado';
   };
 
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+  const filteredRows = dataset.rows
+    .filter((row) => statusFilter === 'all' || row.status === statusFilter)
+    .filter((row) => {
+      if (!normalizedQuery) return true;
+      const channel = (isEn ? row.channelEn : row.channelEs).toLowerCase();
+      return (
+        row.reference.toLowerCase().includes(normalizedQuery) ||
+        channel.includes(normalizedQuery)
+      );
+    })
+    .toSorted((a, b) => {
+      if (sortDir === 'none') return 0;
+      const diff = parseAmount(a.amount) - parseAmount(b.amount);
+      return sortDir === 'asc' ? diff : -diff;
+    });
+
   return (
     <div className="min-h-screen pt-24 pb-20 sm:pt-28">
-      <div className="border-y border-blue-200/80 bg-blue-50/70 dark:border-blue-900/60 dark:bg-blue-950/30">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-2.5 text-xs sm:px-6">
-          <p className="font-mono font-medium text-blue-800 dark:text-blue-200">
-            {isEn
-              ? 'Demo data · All metrics and records shown are simulated for demonstration'
-              : 'Datos de demostración · Todas las cifras y registros mostrados son simulados'}
-          </p>
-          <div className="flex items-center gap-4">
-            <Link
-              to="/proyecto/pulsepanel-analytics"
-              className="font-semibold text-blue-700 underline underline-offset-4 hover:text-blue-900 dark:text-blue-300 dark:hover:text-white"
-            >
-              {isEn ? 'Read case study' : 'Ver caso de estudio'}
-            </Link>
-            <Link
-              to="/"
-              className="font-medium text-slate-700 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white"
-            >
-              {isEn ? 'Back to portfolio' : 'Volver al portafolio'}
-            </Link>
-          </div>
-        </div>
-      </div>
+      <DemoBanner
+        isEn={isEn}
+        caseStudyPath="/proyecto/pulsepanel-analytics"
+        noteEs="Todas las cifras y registros mostrados son simulados"
+        noteEn="All metrics and records shown are simulated for demonstration"
+      />
 
       <div className="mx-auto max-w-6xl px-4 pt-10 sm:px-6 sm:pt-12">
         <header className="mb-8 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
@@ -304,8 +311,8 @@ export default function AnalyticsDashboardDemo() {
                   </h2>
                   <p className="text-xs text-slate-500 dark:text-slate-400">
                     {isEn
-                      ? 'Hover or focus a bar to inspect its simulated value.'
-                      : 'Pasa el cursor o enfoca una barra para ver el valor simulado.'}
+                      ? 'Hover, tap, or focus a bar to inspect its simulated value.'
+                      : 'Pasa el cursor, toca o enfoca una barra para ver el valor simulado.'}
                   </p>
                 </div>
                 <p className="font-mono text-xs font-semibold text-blue-600 tabular-nums dark:text-blue-400">
@@ -356,6 +363,15 @@ export default function AnalyticsDashboardDemo() {
                         key={`${range}-${pointLabel}`}
                         tabIndex={0}
                         aria-label={`${pointLabel}: ${point.value} pts`}
+                        onClick={() =>
+                          setActiveBarIndex((prev) => (prev === index ? null : index))
+                        }
+                        onKeyDown={(event) => {
+                          if (event.key === 'Enter' || event.key === ' ') {
+                            event.preventDefault();
+                            setActiveBarIndex((prev) => (prev === index ? null : index));
+                          }
+                        }}
                         onMouseEnter={() => setActiveBarIndex(index)}
                         onMouseLeave={() => setActiveBarIndex(null)}
                         onFocus={() => setActiveBarIndex(index)}
@@ -390,10 +406,55 @@ export default function AnalyticsDashboardDemo() {
             </section>
 
             <section className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white dark:border-slate-800 dark:bg-[#111827]">
-              <div className="border-b border-slate-200 px-5 py-4 sm:px-6 dark:border-slate-800">
+              <div className="flex flex-col justify-between gap-4 border-b border-slate-200 px-5 py-4 sm:flex-row sm:items-center sm:px-6 dark:border-slate-800">
                 <h2 className="text-lg font-bold text-slate-950 dark:text-white">
                   {isEn ? 'Recent Demo Activity' : 'Actividad Reciente (Demo)'}
                 </h2>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <div className="relative">
+                    <Search
+                      className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-slate-400"
+                      aria-hidden="true"
+                    />
+                    <input
+                      type="search"
+                      value={searchQuery}
+                      onChange={(event) => setSearchQuery(event.target.value)}
+                      aria-label={
+                        isEn ? 'Filter by reference or channel' : 'Filtrar por referencia o canal'
+                      }
+                      placeholder={isEn ? 'Search ref or channel...' : 'Buscar ref. o canal...'}
+                      className="w-44 rounded-lg border border-slate-300 bg-white py-1.5 pr-2.5 pl-8 text-xs text-slate-900 focus:border-blue-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+                    />
+                  </div>
+                  <fieldset
+                    aria-label={isEn ? 'Filter by status' : 'Filtrar por estado'}
+                    className="m-0 inline-flex rounded-lg border border-slate-200 bg-slate-50 p-0.5 dark:border-slate-800 dark:bg-slate-900"
+                  >
+                    {(
+                      [
+                        { id: 'all', label: isEn ? 'All' : 'Todos' },
+                        { id: 'completed', label: isEn ? 'Completed' : 'Completado' },
+                        { id: 'pending', label: isEn ? 'Pending' : 'Pendiente' },
+                        { id: 'reviewed', label: isEn ? 'Reviewed' : 'Revisado' },
+                      ] as const
+                    ).map((opt) => (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        aria-pressed={statusFilter === opt.id}
+                        onClick={() => setStatusFilter(opt.id)}
+                        className={`cursor-pointer rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                          statusFilter === opt.id
+                            ? 'bg-blue-600 text-white dark:bg-blue-500'
+                            : 'text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white'
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                  </fieldset>
+                </div>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[540px] border-collapse text-left text-sm">
@@ -403,33 +464,60 @@ export default function AnalyticsDashboardDemo() {
                       <th className="px-4 py-3">{isEn ? 'Channel' : 'Canal'}</th>
                       <th className="px-4 py-3">{isEn ? 'Status' : 'Estado'}</th>
                       <th className="px-4 py-3">{isEn ? 'Period' : 'Periodo'}</th>
-                      <th className="px-5 py-3 text-right sm:px-6">{isEn ? 'Amount' : 'Importe'}</th>
+                      <th className="px-5 py-3 text-right sm:px-6">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setSortDir((prev) =>
+                              prev === 'none' ? 'desc' : prev === 'desc' ? 'asc' : 'none',
+                            )
+                          }
+                          aria-label={isEn ? 'Sort by amount' : 'Ordenar por importe'}
+                          className="inline-flex cursor-pointer items-center gap-1 uppercase hover:text-blue-600 dark:hover:text-blue-400"
+                        >
+                          <span>{isEn ? 'Amount' : 'Importe'}</span>
+                          <ArrowUpDown className="h-3 w-3" aria-hidden="true" />
+                        </button>
+                      </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-200/80 dark:divide-slate-800/80">
-                    {dataset.rows.map((row) => (
-                      <tr key={row.id} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/30">
-                        <td className="px-5 py-3.5 font-mono text-xs font-semibold text-slate-900 sm:px-6 dark:text-slate-100">
-                          {row.reference}
-                        </td>
-                        <td className="px-4 py-3.5 text-slate-600 dark:text-slate-300">
-                          {isEn ? row.channelEn : row.channelEs}
-                        </td>
-                        <td className="px-4 py-3.5">
-                          <span
-                            className={`inline-block rounded-md px-2 py-0.5 text-xs font-semibold ${statusClasses(row.status)}`}
-                          >
-                            {statusLabel(row.status)}
-                          </span>
-                        </td>
-                        <td className="px-4 py-3.5 text-xs text-slate-500 dark:text-slate-400">
-                          {isEn ? row.dateEn : row.dateEs}
-                        </td>
-                        <td className="px-5 py-3.5 text-right font-mono text-xs font-semibold text-slate-900 tabular-nums sm:px-6 dark:text-slate-100">
-                          {row.amount}
+                    {filteredRows.length === 0 ? (
+                      <tr>
+                        <td
+                          colSpan={5}
+                          className="px-5 py-8 text-center text-sm text-slate-500 dark:text-slate-400"
+                        >
+                          {isEn
+                            ? 'No demo records match the current filter.'
+                            : 'Ningún registro coincide con el filtro actual.'}
                         </td>
                       </tr>
-                    ))}
+                    ) : (
+                      filteredRows.map((row) => (
+                        <tr key={row.id} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/30">
+                          <td className="px-5 py-3.5 font-mono text-xs font-semibold text-slate-900 sm:px-6 dark:text-slate-100">
+                            {row.reference}
+                          </td>
+                          <td className="px-4 py-3.5 text-slate-600 dark:text-slate-300">
+                            {isEn ? row.channelEn : row.channelEs}
+                          </td>
+                          <td className="px-4 py-3.5">
+                            <span
+                              className={`inline-block rounded-md px-2 py-0.5 text-xs font-semibold ${statusClasses(row.status)}`}
+                            >
+                              {statusLabel(row.status)}
+                            </span>
+                          </td>
+                          <td className="px-4 py-3.5 text-xs text-slate-500 dark:text-slate-400">
+                            {isEn ? row.dateEn : row.dateEs}
+                          </td>
+                          <td className="px-5 py-3.5 text-right font-mono text-xs font-semibold text-slate-900 tabular-nums sm:px-6 dark:text-slate-100">
+                            {row.amount}
+                          </td>
+                        </tr>
+                      ))
+                    )}
                   </tbody>
                 </table>
               </div>
@@ -437,6 +525,23 @@ export default function AnalyticsDashboardDemo() {
           </div>
         )}
       </div>
+
+      <DemoSummaryFooter
+        isEn={isEn}
+        objectiveEs="Demostrar jerarquía visual de KPIs, estados de carga y vacío, visualización SVG accesible y filtrado real en paneles operativos."
+        objectiveEn="Demonstrate KPI visual hierarchy, loading and empty states, accessible SVG visualization, and real filtering for operational dashboards."
+        featuresEs={[
+          'Filtros por periodo (7d / 30d / 90d) y simulación de carga/vacío',
+          'Gráfico SVG interactivo con toque, cursor y teclado',
+          'Tabla con búsqueda, filtro por estado y orden por importe',
+        ]}
+        featuresEn={[
+          'Date-range filters (7d / 30d / 90d) plus loading/empty states',
+          'Interactive SVG chart supporting tap, hover, and keyboard',
+          'Table with search, status filter, and amount sorting',
+        ]}
+        stack={['React', 'TypeScript', 'Tailwind CSS', 'SVG']}
+      />
     </div>
   );
 }
