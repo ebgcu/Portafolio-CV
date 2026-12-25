@@ -44,7 +44,7 @@ export default function Home({ theme }: HomeProps) {
       : 'Edgar Betancourt — Product Designer & Frontend Developer',
     description: isEn
       ? 'Portfolio of Edgar Betancourt Galvez: Product Designer & Frontend Developer specializing in Figma, React, Vue, TypeScript, Tailwind CSS, and Cloudflare Workers.'
-      : 'Portafolio de Edgar Betancourt Galvez: Product Designer y Desarrollador Frontend especializado en Figma, React, Vue, TypeScript y Tailwind CSS.',
+      : 'Portafolio de Edgar Betancourt Galvez: Product Designer y Desarrollador Frontend especializado en Figma, React, Vue, TypeScript, Tailwind CSS y Cloudflare Workers.',
     locale: isEn ? 'en_US' : 'es_ES',
     canonicalPath: '',
   });
@@ -133,7 +133,7 @@ export default function Home({ theme }: HomeProps) {
                 >
                   <path d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.043 3.019 1.665 0 3.019-1.355 3.019-3.019v-3.019H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z" />
                 </svg>
-                <span className="text-xs text-slate-500 transition-colors group-hover:text-slate-900 dark:group-hover:text-slate-200">
+                <span className="text-xs text-slate-600 transition-colors group-hover:text-slate-900 dark:text-slate-400 dark:group-hover:text-slate-200">
                   Figma
                 </span>
               </li>
@@ -151,7 +151,7 @@ export default function Home({ theme }: HomeProps) {
                     <ellipse rx="11" ry="4.2" transform="rotate(120)" />
                   </g>
                 </svg>
-                <span className="text-xs text-slate-500 transition-colors group-hover:text-slate-900 dark:group-hover:text-slate-200">
+                <span className="text-xs text-slate-600 transition-colors group-hover:text-slate-900 dark:text-slate-400 dark:group-hover:text-slate-200">
                   React
                 </span>
               </li>
@@ -164,7 +164,7 @@ export default function Home({ theme }: HomeProps) {
                 >
                   <path d="M19.197 1.608h-3.688L12 7.685 8.491 1.608H1.5l10.5 18.184L22.5 1.608h-3.303zM4.94 3.608h2.393L12 11.693l4.667-8.085h2.393L12 15.838 4.94 3.608z" />
                 </svg>
-                <span className="text-xs text-slate-500 transition-colors group-hover:text-slate-900 dark:group-hover:text-slate-200">
+                <span className="text-xs text-slate-600 transition-colors group-hover:text-slate-900 dark:text-slate-400 dark:group-hover:text-slate-200">
                   Vue
                 </span>
               </li>
@@ -177,7 +177,7 @@ export default function Home({ theme }: HomeProps) {
                 >
                   <path d="M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.14a4.925 4.925 0 0 0-1.228-.435 8.68 8.68 0 0 0-1.59-.135c-.576 0-1.05.088-1.422.264-.372.176-.558.47-.558.882 0 .28.108.505.324.676.216.17.54.32.972.45l.94.276c1.048.314 1.81.72 2.286 1.216.476.496.714 1.17.714 2.022 0 1.16-.406 2.04-1.218 2.64-.812.6-1.964.9-3.456.9-1.32 0-2.43-.15-3.33-.45v-2.22c.96.42 1.992.63 3.096.63.6 0 1.08-.1 1.44-.3.36-.2.54-.5.54-.9 0-.32-.12-.56-.36-.72-.24-.16-.6-.3-1.08-.42l-.96-.24c-.96-.24-1.68-.6-2.16-1.08-.48-.48-.72-1.14-.72-1.98 0-1.02.36-1.8 1.08-2.34.72-.54 1.74-.81 3.06-.81zm-9.108.15h7.62v2.22h-2.58v8.22h-2.52V12.12h-2.52z" />
                 </svg>
-                <span className="text-xs text-slate-500 transition-colors group-hover:text-slate-900 dark:group-hover:text-slate-200">
+                <span className="text-xs text-slate-600 transition-colors group-hover:text-slate-900 dark:text-slate-400 dark:group-hover:text-slate-200">
                   TypeScript
                 </span>
               </li>
@@ -190,7 +190,7 @@ export default function Home({ theme }: HomeProps) {
                 >
                   <path d="M12.001,4.8c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 C13.666,10.618,15.027,12,18.001,12c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C16.337,6.182,14.976,4.8,12.001,4.8z M6.001,12c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 c1.177,1.194,2.538,2.576,5.512,2.576c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C10.337,13.382,8.976,12,6.001,12z" />
                 </svg>
-                <span className="text-xs text-slate-500 transition-colors group-hover:text-slate-900 dark:group-hover:text-slate-200">
+                <span className="text-xs text-slate-600 transition-colors group-hover:text-slate-900 dark:text-slate-400 dark:group-hover:text-slate-200">
                   Tailwind
                 </span>
               </li>
@@ -203,7 +203,7 @@ export default function Home({ theme }: HomeProps) {
                 >
                   <path d="M16.509 16.447c.147-.507.09-.976-.16-1.321-.231-.317-.614-.503-1.08-.525l-8.803-.114a.18.18 0 0 1-.146-.077.185.185 0 0 1-.024-.163.237.237 0 0 1 .209-.156l8.884-.115c1.053-.048 2.195-.902 2.596-1.946l.507-1.32a.394.394 0 0 0 .017-.213C17.926 7.89 15.616 6 12.86 6c-2.548 0-4.716 1.647-5.493 3.937a2.52 2.52 0 0 0-1.76-.491c-1.179.118-2.126 1.07-2.238 2.25a2.58 2.58 0 0 0 .068.867C1.508 12.62 0 14.2 0 16.14c0 .172.013.341.036.508a.198.198 0 0 0 .195.171h15.963a.245.245 0 0 0 .234-.175l.08-.197zM19.354 11.454c-.082 0-.163.003-.244.008a.157.157 0 0 0-.139.11l-.346 1.196c-.148.507-.09.976.16 1.321.23.318.613.503 1.079.525l1.884.114c.06.004.112.035.145.077.033.046.042.104.024.163a.237.237 0 0 1-.209.156l-1.958.114c-1.058.049-2.2.903-2.6 1.947l-.141.367c-.026.07.024.144.098.144h6.736a.184.184 0 0 0 .178-.135A4.642 4.642 0 0 0 24 16.101c0-2.566-2.08-4.647-4.646-4.647z" />
                 </svg>
-                <span className="text-xs text-slate-500 transition-colors group-hover:text-slate-900 dark:group-hover:text-slate-200">
+                <span className="text-xs text-slate-600 transition-colors group-hover:text-slate-900 dark:text-slate-400 dark:group-hover:text-slate-200">
                   Cloudflare
                 </span>
               </li>
@@ -212,7 +212,7 @@ export default function Home({ theme }: HomeProps) {
         </motion.div>
       </section>
 
-      <section id="proyectos" className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+      <section id="proyectos" className="mx-auto w-full max-w-6xl scroll-mt-24 px-4 py-16 sm:px-6 sm:py-24">
         <FadeIn>
           <div className="mb-10 flex flex-col justify-between gap-6 sm:mb-12 md:flex-row md:items-end">
             <div className="text-left">
@@ -226,56 +226,58 @@ export default function Home({ theme }: HomeProps) {
               </p>
             </div>
 
-            <div
-              role="tablist"
-              aria-label={isEn ? 'Filter projects' : 'Filtrar proyectos'}
-              className="flex items-center gap-6 border-b border-slate-200 dark:border-slate-800"
-            >
-              {(
-                [
-                  { id: 'all', label: isEn ? 'All' : 'Todos' },
-                  { id: 'live', label: isEn ? 'In production' : 'En producción' },
-                  { id: 'upcoming', label: isEn ? 'In progress' : 'En preparación' },
-                ] as const
-              ).map((tab, index, tabs) => {
-                const isActive = projectFilter === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    tabIndex={isActive ? 0 : -1}
-                    onClick={() => setProjectFilter(tab.id)}
-                    onKeyDown={(event) => {
-                      let nextIndex = -1;
-                      if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
-                      else if (event.key === 'ArrowLeft')
-                        nextIndex = (index - 1 + tabs.length) % tabs.length;
-                      else if (event.key === 'Home') nextIndex = 0;
-                      else if (event.key === 'End') nextIndex = tabs.length - 1;
-                      const nextTab = nextIndex !== -1 ? tabs[nextIndex] : undefined;
-                      if (nextTab) {
-                        event.preventDefault();
-                        setProjectFilter(nextTab.id);
-                        const buttons =
-                          event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>(
-                            '[role="tab"]',
-                          );
-                        buttons?.[nextIndex]?.focus();
-                      }
-                    }}
-                    className={`-mb-px inline-flex min-h-[40px] cursor-pointer items-center border-b-2 pb-2 text-sm font-semibold whitespace-nowrap transition-colors ${
-                      isActive
-                        ? 'border-blue-600 text-blue-600 dark:border-blue-400 dark:text-blue-400'
-                        : 'border-transparent text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
-                    }`}
-                  >
-                    {tab.label}
-                  </button>
-                );
-              })}
-            </div>
+            {projects.some((project) => project.status === 'upcoming') && (
+              <div
+                role="tablist"
+                aria-label={isEn ? 'Filter projects' : 'Filtrar proyectos'}
+                className="flex items-center gap-6 border-b border-slate-200 dark:border-slate-800"
+              >
+                {(
+                  [
+                    { id: 'all', label: isEn ? 'All' : 'Todos' },
+                    { id: 'live', label: isEn ? 'In production' : 'En producción' },
+                    { id: 'upcoming', label: isEn ? 'In progress' : 'En preparación' },
+                  ] as const
+                ).map((tab, index, tabs) => {
+                  const isActive = projectFilter === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      tabIndex={isActive ? 0 : -1}
+                      onClick={() => setProjectFilter(tab.id)}
+                      onKeyDown={(event) => {
+                        let nextIndex = -1;
+                        if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+                        else if (event.key === 'ArrowLeft')
+                          nextIndex = (index - 1 + tabs.length) % tabs.length;
+                        else if (event.key === 'Home') nextIndex = 0;
+                        else if (event.key === 'End') nextIndex = tabs.length - 1;
+                        const nextTab = nextIndex !== -1 ? tabs[nextIndex] : undefined;
+                        if (nextTab) {
+                          event.preventDefault();
+                          setProjectFilter(nextTab.id);
+                          const buttons =
+                            event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>(
+                              '[role="tab"]',
+                            );
+                          buttons?.[nextIndex]?.focus();
+                        }
+                      }}
+                      className={`-mb-px inline-flex min-h-[40px] cursor-pointer items-center border-b-2 pb-2 text-sm font-semibold whitespace-nowrap transition-colors ${
+                        isActive
+                          ? 'border-blue-600 text-blue-600 dark:border-blue-400 dark:text-blue-400'
+                          : 'border-transparent text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
         </FadeIn>
 
@@ -299,7 +301,7 @@ export default function Home({ theme }: HomeProps) {
 
       <section
         id="servicios"
-        className="mx-auto w-full max-w-6xl border-t border-slate-200 px-4 py-16 sm:px-6 sm:py-24 dark:border-slate-800"
+        className="mx-auto w-full max-w-6xl scroll-mt-24 border-t border-slate-200 px-4 py-16 sm:px-6 sm:py-24 dark:border-slate-800"
       >
         <FadeIn>
           <div className="mb-10 max-w-2xl sm:mb-12">
@@ -353,7 +355,7 @@ export default function Home({ theme }: HomeProps) {
 
       <section
         id="sobre-mi"
-        className="mx-auto w-full max-w-6xl border-t border-slate-200 px-4 py-16 sm:px-6 sm:py-24 dark:border-slate-800"
+        className="mx-auto w-full max-w-6xl scroll-mt-24 border-t border-slate-200 px-4 py-16 sm:px-6 sm:py-24 dark:border-slate-800"
       >
         <div className="grid grid-cols-1 items-center gap-12 md:grid-cols-12">
           <div className="md:col-span-7">

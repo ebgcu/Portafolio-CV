@@ -62,7 +62,7 @@ export function LabSection() {
   return (
     <section
       id="lab"
-      className="mx-auto w-full max-w-6xl border-t border-slate-200 px-4 py-16 sm:px-6 sm:py-24 dark:border-slate-800"
+      className="mx-auto w-full max-w-6xl scroll-mt-24 border-t border-slate-200 px-4 py-16 sm:px-6 sm:py-24 dark:border-slate-800"
     >
       <FadeIn>
         <div className="mb-10 max-w-2xl sm:mb-12">
@@ -84,7 +84,7 @@ export function LabSection() {
         <FadeIn delay={0.04}>
           <div className="flex h-full flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-6 dark:border-slate-800 dark:bg-[#111827]">
             <div>
-              <p className="mb-1 font-mono text-[11px] font-medium text-slate-500 dark:text-slate-400">
+              <p className="mb-1 font-mono text-[11px] font-medium text-slate-600 dark:text-slate-400">
                 01 · {isEn ? 'Microinteraction' : 'Microinteracción'}
               </p>
               <h3 className="mb-4 text-lg font-bold text-slate-950 dark:text-white">
@@ -125,7 +125,7 @@ export function LabSection() {
                   className={`inline-flex min-h-[36px] cursor-pointer items-center border-b-2 px-2 pb-1 text-xs font-semibold transition-colors ${
                     springMode === mode
                       ? 'border-blue-600 text-blue-600 dark:border-blue-400 dark:text-blue-400'
-                      : 'border-transparent text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
+                      : 'border-transparent text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
                   }`}
                 >
                   {isEn ? SPRING_CONFIGS[mode].labelEn : SPRING_CONFIGS[mode].labelEs}
@@ -138,7 +138,7 @@ export function LabSection() {
         <FadeIn delay={0.08}>
           <div className="flex h-full flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-6 dark:border-slate-800 dark:bg-[#111827]">
             <div>
-              <p className="mb-1 font-mono text-[11px] font-medium text-slate-500 dark:text-slate-400">
+              <p className="mb-1 font-mono text-[11px] font-medium text-slate-600 dark:text-slate-400">
                 02 · {isEn ? 'Accessibility' : 'Accesibilidad'}
               </p>
               <h3 className="mb-4 text-lg font-bold text-slate-950 dark:text-white">
@@ -176,7 +176,7 @@ export function LabSection() {
                   </button>
                 ))}
               </div>
-              <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
+              <span className="font-mono text-[11px] text-slate-600 dark:text-slate-400">
                 {activePreset.label}
               </span>
             </div>
@@ -186,7 +186,7 @@ export function LabSection() {
         <FadeIn delay={0.12}>
           <div className="flex h-full flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-6 dark:border-slate-800 dark:bg-[#111827]">
             <div>
-              <p className="mb-1 font-mono text-[11px] font-medium text-slate-500 dark:text-slate-400">
+              <p className="mb-1 font-mono text-[11px] font-medium text-slate-600 dark:text-slate-400">
                 03 · {isEn ? 'UI Tokens' : 'Tokens UI'}
               </p>
               <h3 className="mb-4 text-lg font-bold text-slate-950 dark:text-white">
@@ -204,7 +204,7 @@ export function LabSection() {
             </div>
 
             <div className="space-y-2 border-t border-slate-100 pt-4 dark:border-slate-800">
-              <div className="flex items-center justify-between font-mono text-[11px] text-slate-500 dark:text-slate-400">
+              <div className="flex items-center justify-between font-mono text-[11px] text-slate-600 dark:text-slate-400">
                 <label htmlFor="lab-type-scale">
                   {isEn ? 'Size' : 'Tamaño'}
                 </label>

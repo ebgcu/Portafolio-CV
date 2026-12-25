@@ -119,7 +119,7 @@ export default function CV() {
 
       <div className="space-y-10 print:space-y-6">
         <section>
-          <h3 className="mb-5 border-b border-slate-200 pb-2 text-xs font-bold tracking-widest text-slate-500 uppercase dark:border-slate-800 dark:text-slate-400 print:mb-3 print:border-slate-300 print:text-slate-700">
+          <h3 className="mb-5 border-b border-slate-200 pb-2 text-xs font-bold tracking-widest text-slate-600 uppercase dark:border-slate-800 dark:text-slate-400 print:mb-3 print:border-slate-300 print:text-slate-700">
             {isEn ? 'Work Experience' : 'Experiencia Profesional'}
           </h3>
 
@@ -138,7 +138,7 @@ export default function CV() {
                       {item.organization}
                     </p>
                   </div>
-                  <p className="font-mono text-xs font-semibold text-slate-500 tabular-nums dark:text-slate-400 print:text-slate-600">
+                  <p className="font-mono text-xs font-semibold text-slate-600 tabular-nums dark:text-slate-400 print:text-slate-600">
                     {item.period}
                   </p>
                 </div>
@@ -150,7 +150,7 @@ export default function CV() {
                 </ul>
 
                 {item.stack && item.stack.length > 0 && (
-                  <p className="mt-2 font-mono text-xs text-slate-500 dark:text-slate-400 print:mt-1.5 print:text-[10px] print:text-slate-600">
+                  <p className="mt-2 font-mono text-xs text-slate-600 dark:text-slate-400 print:mt-1.5 print:text-[10px] print:text-slate-600">
                     Stack: {item.stack.join(' · ')}
                   </p>
                 )}
@@ -160,7 +160,7 @@ export default function CV() {
         </section>
 
         <section>
-          <h3 className="mb-5 border-b border-slate-200 pb-2 text-xs font-bold tracking-widest text-slate-500 uppercase dark:border-slate-800 dark:text-slate-400 print:mb-3 print:border-slate-300 print:text-slate-700">
+          <h3 className="mb-5 border-b border-slate-200 pb-2 text-xs font-bold tracking-widest text-slate-600 uppercase dark:border-slate-800 dark:text-slate-400 print:mb-3 print:border-slate-300 print:text-slate-700">
             {isEn ? 'Selected Projects' : 'Proyectos Destacados'}
           </h3>
 
@@ -185,7 +185,7 @@ export default function CV() {
                   {proj.description}
                 </p>
                 {proj.stack && (
-                  <p className="mt-1 font-mono text-xs text-slate-500 dark:text-slate-400 print:text-[10px] print:text-slate-600">
+                  <p className="mt-1 font-mono text-xs text-slate-600 dark:text-slate-400 print:text-[10px] print:text-slate-600">
                     {isEn ? 'Stack: ' : 'Tecnologías: '}
                     {proj.stack}
                   </p>
@@ -196,7 +196,7 @@ export default function CV() {
         </section>
 
         <section className="cv-avoid-break">
-          <h3 className="mb-4 border-b border-slate-200 pb-2 text-xs font-bold tracking-widest text-slate-500 uppercase dark:border-slate-800 dark:text-slate-400 print:mb-3 print:border-slate-300 print:text-slate-700">
+          <h3 className="mb-4 border-b border-slate-200 pb-2 text-xs font-bold tracking-widest text-slate-600 uppercase dark:border-slate-800 dark:text-slate-400 print:mb-3 print:border-slate-300 print:text-slate-700">
             {isEn ? 'Technical Skills & Proficiency' : 'Habilidades Técnicas y Nivel de Dominio'}
           </h3>
 
@@ -218,7 +218,7 @@ export default function CV() {
         </section>
 
         <section className="cv-avoid-break">
-          <h3 className="mb-4 border-b border-slate-200 pb-2 text-xs font-bold tracking-widest text-slate-500 uppercase dark:border-slate-800 dark:text-slate-400 print:mb-3 print:border-slate-300 print:text-slate-700">
+          <h3 className="mb-4 border-b border-slate-200 pb-2 text-xs font-bold tracking-widest text-slate-600 uppercase dark:border-slate-800 dark:text-slate-400 print:mb-3 print:border-slate-300 print:text-slate-700">
             {isEn ? 'UX Research' : 'Investigación UX'}
           </h3>
           <p className="text-sm text-slate-700 dark:text-slate-300 print:text-xs print:text-slate-800">
@@ -227,7 +227,7 @@ export default function CV() {
         </section>
 
         <section className="cv-avoid-break">
-          <h3 className="mb-4 border-b border-slate-200 pb-2 text-xs font-bold tracking-widest text-slate-500 uppercase dark:border-slate-800 dark:text-slate-400 print:mb-3 print:border-slate-300 print:text-slate-700">
+          <h3 className="mb-4 border-b border-slate-200 pb-2 text-xs font-bold tracking-widest text-slate-600 uppercase dark:border-slate-800 dark:text-slate-400 print:mb-3 print:border-slate-300 print:text-slate-700">
             {isEn ? 'Education' : 'Educación'}
           </h3>
           <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
@@ -239,14 +239,14 @@ export default function CV() {
                 {education.institution}
               </p>
             </div>
-            <p className="font-mono text-xs font-semibold text-slate-500 tabular-nums dark:text-slate-400 print:text-slate-600">
+            <p className="font-mono text-xs font-semibold text-slate-600 tabular-nums dark:text-slate-400 print:text-slate-600">
               {education.period}
             </p>
           </div>
         </section>
 
         <section className="cv-avoid-break">
-          <h3 className="mb-4 border-b border-slate-200 pb-2 text-xs font-bold tracking-widest text-slate-500 uppercase dark:border-slate-800 dark:text-slate-400 print:mb-3 print:border-slate-300 print:text-slate-700">
+          <h3 className="mb-4 border-b border-slate-200 pb-2 text-xs font-bold tracking-widest text-slate-600 uppercase dark:border-slate-800 dark:text-slate-400 print:mb-3 print:border-slate-300 print:text-slate-700">
             {isEn ? 'Languages' : 'Idiomas'}
           </h3>
           <div className="space-y-3 text-sm text-slate-700 dark:text-slate-300 print:space-y-2 print:text-xs print:text-slate-800">

@@ -97,9 +97,9 @@ export function Footer({ theme }: FooterProps) {
             </div>
 
             <div>
-              <h4 className="mb-4 text-sm font-semibold text-slate-950 dark:text-white">
+              <h2 className="mb-4 text-sm font-semibold text-slate-950 dark:text-white">
                 {isEn ? 'Navigation' : 'Navegación'}
-              </h4>
+              </h2>
               <ul className="space-y-2.5 text-sm">
                 <li>
                   <Link
@@ -129,9 +129,9 @@ export function Footer({ theme }: FooterProps) {
             </div>
 
             <div>
-              <h4 className="mb-4 text-sm font-semibold text-slate-950 dark:text-white">
+              <h2 className="mb-4 text-sm font-semibold text-slate-950 dark:text-white">
                 {isEn ? 'Direct contact' : 'Contacto directo'}
-              </h4>
+              </h2>
               <ul className="space-y-2.5 text-sm">
                 {socialLinks.map((link) => (
                   <li key={link.label}>
@@ -160,7 +160,7 @@ export function Footer({ theme }: FooterProps) {
           </div>
         </FadeIn>
 
-        <div className="flex flex-col items-center justify-between gap-3 border-t border-slate-200 pt-7 text-xs text-slate-500 sm:flex-row sm:text-sm dark:border-slate-800 dark:text-slate-400">
+        <div className="flex flex-col items-center justify-between gap-3 border-t border-slate-200 pt-7 text-xs text-slate-600 sm:flex-row sm:text-sm dark:border-slate-800 dark:text-slate-400">
           <p className="tabular-nums">
             © {CURRENT_YEAR} {author.fullName}.{' '}
             {isEn ? 'All rights reserved.' : 'Todos los derechos reservados.'}

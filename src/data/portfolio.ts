@@ -10,6 +10,13 @@ import novaGuiaImg from '@/assets/nova/nova-guia.webp';
 import novaPcDarkImg from '@/assets/nova/nova-pc-dark.webp';
 import novaPcImg from '@/assets/nova/nova-pc.webp';
 import novaPhoneImg from '@/assets/nova/nova-phone.webp';
+import vigestAboutImg from '@/assets/vigest/vigest-about.webp';
+import vigestAdminImg from '@/assets/vigest/vigest-admin.webp';
+import vigestFlowImg from '@/assets/vigest/vigest-flow.webp';
+import vigestPcImg from '@/assets/vigest/vigest-pc.webp';
+import vigestPhoneImg from '@/assets/vigest/vigest-phone.webp';
+import vigestRequestImg from '@/assets/vigest/vigest-request.webp';
+import vigestServicesImg from '@/assets/vigest/vigest-services.webp';
 import type {
   ExperienceItem,
   Language,
@@ -578,42 +585,220 @@ const ES_CONTENT: PortfolioContent = {
     },
     {
       id: 'vigest',
-      status: 'upcoming',
-      title: 'VIGEST — Gestión de Transporte',
-      category: 'Diseño UI/UX & Frontend · Próximamente',
+      status: 'live',
+      title: 'VIGEST — Red Global de Transporte y Logística',
+      category: 'Plataforma Web · UI/UX, Frontend & Panel Demo',
       shortDescription:
-        'Proyecto individual de gestión y despacho de transporte. El contenido completo, las pantallas y el caso de estudio se añadirán próximamente.',
+        'Sitio web bilingüe (ES/EN) con modo claro/oscuro para gestión de transporte y logística: catálogo de 6 servicios, solicitud modal interactiva y panel administrativo en modo demostración con exportación CSV.',
+      coverImage: vigestPcImg,
+      detailHeroImage: vigestPcImg,
+      detailHeroAlt:
+        'Portada web de VIGEST con fondo aéreo de autopistas, logotipo plateado y naranja, lema Servicio · Movilidad · Confianza y botones Solicitar servicio y Explorar servicios',
       imageAlt:
-        'Tarjeta de presentación del próximo caso de estudio VIGEST — Gestión de Transporte',
-      visualCard: {
-        badge: 'Próximamente · Caso en preparación',
-        headline: 'VIGEST — Gestión y Despacho de Transporte',
-        items: [
-          {
-            name: 'Alcance previsto',
-            scope: 'Flujos de solicitud, asignación y seguimiento de flota',
-          },
-          {
-            name: 'Estado',
-            scope: 'Documentación visual y capturas en preparación',
-          },
+        'Vista principal de VIGEST — Red Global de Transporte y Logística',
+      previewScreens: {
+        desktop: vigestPcImg,
+        mobile: vigestPhoneImg,
+        admin: vigestAdminImg,
+      },
+      heroDesktopCaption:
+        'Portada Web (Escritorio) — Navegación bilingüe ES/EN, cambio de tema y acceso directo a solicitud y panel demo.',
+      heroMobileCaption: 'Móvil — Menú compacto, toggles ES/EN y tema, CTAs apilados.',
+      role: 'Product Designer & Frontend Developer',
+      timeline: 'En vivo · Sitio de demostración',
+      tools: ['Figma', 'React', 'Tailwind CSS', 'GitHub Pages'],
+      liveUrl: 'https://ebgcu.github.io/Vigest/',
+      context:
+        'VIGEST nació como un proyecto individual para diseñar y construir una plataforma escalable de coordinación de transporte y logística (cargas, mudanzas, pasajeros, mensajería, energía, talleres y empleo), desplegada como sitio interactivo de demostración en GitHub Pages.',
+      challenge:
+        'Presentar seis líneas de servicio distintas, un flujo de contratación claro y una consola de seguimiento operativo sin saturar la portada ni obligar al visitante a crear una cuenta para probar la experiencia.',
+      objectives: [
+        'Comunicar propuesta de valor, servicios y proceso en 5 pasos desde una portada limpia y de alto contraste.',
+        'Permitir probar el registro real de una solicitud y verla reflejada al instante en el panel de administración.',
+        'Ofrecer navegación bilingüe ES/EN y soporte nativo de modo claro/oscuro en toda la aplicación.',
+        'Indicar con total transparencia que los datos, contadores y accesos operan de forma local en modo demostración.',
+      ],
+      contribution: {
+        scopeLabel: 'Proyecto individual de extremo a extremo',
+        personal: [
+          'Identidad visual de interfaz (azul marino profundo, naranja de seguridad, tipografía display serif combinada con sans-serif legible) y adaptación claro/oscuro.',
+          'Arquitectura de información de la landing institucional (Nosotros, Misión, Servicios, Comunidad, ¿Cómo funciona?) y del modal de solicitud de servicio.',
+          'Implementación del panel de administración demo con KPIs dinámicos, búsqueda, filtro por servicio, chips de estado, edición en línea y exportación CSV.',
+          'Persistencia local en navegador (localStorage), restauración de datos de ejemplo y despliegue continuo en GitHub Pages.',
+        ],
+        productScope: [
+          'Seis categorías de servicio: Cargas y Mudanzas, Pasajeros, Entregas y Mensajería, Abastecimiento Energético, Talleres y Mantenimiento, y Red de Talento y Empleo.',
+          'Cuatro espacios de comunidad (demo): Comercio y Servicios, Talleres y Repuestos, Energía y Suministros, y Oportunidades de Empleo.',
+          'El panel (#admin) precarga 6 registros de ejemplo (VG-1037 a VG-1042) en ciudades ilustrativas y avisa explícitamente que en producción requeriría autenticación real.',
         ],
       },
-      role: 'Product Designer & Frontend Developer',
-      timeline: 'Próximamente',
-      tools: ['Figma', 'React'],
-      challenge:
-        'El detalle del problema operativo, el contexto y los requerimientos clave de VIGEST se documentarán próximamente en este espacio.',
       solution:
-        'Esta ficha está reservada para el caso de estudio completo de VIGEST: arquitectura de flujos, decisiones de interfaz y capturas reales.',
-      highlights: [
+        'Se diseñó y publicó una aplicación web bilingüe que une una landing editorial de alto contraste con un modal interactivo de solicitud y un panel operativo conectado en cliente mediante localStorage, listo para explorarse sin servidor ni rastreadores externos.',
+      uxProcess: [
         {
-          title: 'Caso de estudio en preparación',
-          description:
-            'Próximamente se incorporará la descripción detallada, los flujos de usuario y las vistas finales del proyecto.',
+          phase: '01 · Arquitectura y contenido',
+          title: 'Ordenar la oferta antes de pasar a código',
+          detail:
+            'Se agruparon seis servicios de transporte y apoyo logístico, cuatro espacios de comunidad y un proceso de cinco pasos para que clientes y proveedores encuentren su entrada en pocos segundos.',
+        },
+        {
+          phase: '02 · Lenguaje visual dual-theme',
+          title: 'Autoridad logística con acento de visibilidad',
+          detail:
+            'El azul marino oscuro aporta estabilidad en hero y servicios, mientras el naranja concentra la atención en acciones principales (Solicitar servicio, estados pendientes y pasos clave) tanto en modo claro como oscuro.',
+        },
+        {
+          phase: '03 · Flujo interactivo sin backend',
+          title: 'Conectar solicitud y consola mediante estado local',
+          detail:
+            'El formulario modal valida campos obligatorios y guarda la nueva solicitud directamente en la tabla del panel (#admin), permitiendo cambiar estados en línea, filtrar resultados, exportar CSV y restaurar los datos demo.',
         },
       ],
-      results: [],
+      informationArchitecture: [
+        {
+          layer: 'Sitio Público',
+          items: [
+            'Hero con CTAs y botón flotante',
+            '¿Quiénes somos? y Misión',
+            '6 servicios y flota integrada',
+            'Proceso en 5 pasos y Comunidad',
+          ],
+        },
+        {
+          layer: 'Captura',
+          items: [
+            'Modal «Solicitar servicio»',
+            'Alta de proveedor / flota',
+            'Prioridad y ruta origen/destino',
+            'Fecha estimada y detalles',
+          ],
+        },
+        {
+          layer: 'Panel Demo (#admin)',
+          items: [
+            '4 KPIs (Total, Pendientes, En proceso, Completadas)',
+            'Buscador y filtro por servicio',
+            'Chips de estado y cambio en línea',
+            'Exportación CSV y Restaurar demo',
+          ],
+        },
+      ],
+      userFlow: [
+        {
+          step: '01 · Envía tu solicitud',
+          detail: 'El usuario elige servicio, prioridad, origen, destino, fecha estimada y detalles desde el modal o el acceso rápido.',
+        },
+        {
+          step: '02 · Te cotizamos',
+          detail: 'La solicitud aparece registrada en el panel demo como pendiente para revisión y asignación de operador.',
+        },
+        {
+          step: '03 · Confirmas',
+          detail: 'En la vista operativa se gestiona el detalle del servicio y el cambio de estado conforme avanza la coordinación.',
+        },
+        {
+          step: '04 · En marcha / Proveedores',
+          detail: 'Seguimiento del servicio hasta completarlo y vía específica («Registrarme como proveedor») para flotas y talleres.',
+        },
+      ],
+      designDecisions: [
+        {
+          discarded: 'Un panel estático con capturas o tabla no interactiva',
+          chosen: 'Panel #admin operativo en cliente con localStorage, exportación CSV y botón «Restaurar demo»',
+          rationale:
+            'Permite probar el ciclo completo de creación, filtrado y cambio de estado de solicitudes sin depender de un servidor ni exponer datos reales.',
+        },
+        {
+          discarded: 'Ocultar el carácter demostrativo del sitio',
+          chosen: 'Aviso visible de «Modo demostración» en el panel y contadores locales sin rastreadores externos',
+          rationale:
+            'Mantiene total honestidad sobre lo que ocurre en navegador y evita confundir registros de ejemplo con operación comercial real.',
+        },
+        {
+          discarded: 'Mantener un único idioma o tema fijo',
+          chosen: 'Conmutadores persistentes ES/EN y claro/oscuro en la barra superior',
+          rationale:
+            'Prepara la plataforma para audiencias internacionales desde el primer nivel de navegación.',
+        },
+      ],
+      technicalImplementation: [
+        'Aplicación SPA desplegada en GitHub Pages con estilos utilitarios (Tailwind CSS) y variables de tema claro/oscuro.',
+        'Internacionalización ES/EN integrada en barra superior, secciones públicas, modal de solicitud y panel de administración.',
+        'Estado reactivo persistido en localStorage para solicitudes y métricas locales, con generación directa de archivo CSV y reinicio limpio de datos demo.',
+        'Navegación responsive con menú móvil desplegable y botón flotante de acceso rápido al formulario.',
+      ],
+      metrics: [
+        { value: '6 servicios', label: 'Categorías de transporte y apoyo' },
+        { value: '5 pasos', label: 'Flujo para clientes y proveedores' },
+        { value: 'CSV', label: 'Exportación directa en panel demo' },
+        { value: 'ES / EN', label: 'Bilingüe y modo claro/oscuro' },
+      ],
+      highlights: [
+        {
+          title: 'Portada bilingüe y dual-theme',
+          description:
+            'Identidad de alto contraste en azul marino y naranja con cambio instantáneo entre español/inglés y tema claro/oscuro.',
+        },
+        {
+          title: 'Catálogo de 6 servicios y comunidad',
+          description:
+            'Cubre cargas y mudanzas, pasajeros, mensajería, energía, talleres y empleo, junto a cuatro espacios de comunidad.',
+        },
+        {
+          title: 'Solicitud modal conectada al panel',
+          description:
+            'Formulario con validación de identificador, contacto, servicio, prioridad, ruta, fecha estimada y notas adicionales.',
+        },
+        {
+          title: 'Panel administrativo demo (#admin)',
+          description:
+            'Incluye KPIs recalculados en vivo, búsqueda, filtros, cambio de estado en línea, vista de detalle, exportación CSV y restauración demo.',
+        },
+      ],
+      targetAudience: [
+        'Personas y comercios que necesitan coordinar mudanzas, envíos urbanos, pasajeros o servicios de apoyo.',
+        'Proveedores, flotas y talleres que buscan incorporarse a una red de transporte estructurada.',
+        'Equipos que evalúan diseño UI/UX e interacción frontend en un flujo logístico completo.',
+      ],
+      gallery: [
+        {
+          src: vigestAboutImg,
+          alt: 'Sección ¿Quiénes somos? de VIGEST con propuesta de movilidad organizada y bloque oscuro de atributos',
+          caption: '¿Quiénes somos? — Narrativa editorial combinada con tarjeta de contraste en azul marino y acentos naranjas.',
+          frame: 'wide',
+        },
+        {
+          src: vigestServicesImg,
+          alt: 'Sección Nuestros Servicios de VIGEST con banner de flota integrada y tarjetas de servicios',
+          caption: 'Nuestros Servicios — Banner de flota integrada y cuadrícula de 6 categorías (cargas, pasajeros, entregas, energía, talleres y empleo).',
+          frame: 'wide',
+        },
+        {
+          src: vigestFlowImg,
+          alt: 'Sección ¿Cómo funciona? de VIGEST mostrando los 5 pasos numerados del proceso',
+          caption: '¿Cómo funciona? — Flujo en 5 pasos para clientes y tarjeta destacada para alta de proveedores.',
+          frame: 'wide',
+        },
+        {
+          src: vigestRequestImg,
+          alt: 'Modal Solicitar servicio de VIGEST con campos de cliente, contacto, servicio, prioridad, ruta y fecha',
+          caption: 'Modal de solicitud — Registro validado que guarda directamente en el panel de administración demo.',
+          frame: 'wide',
+        },
+        {
+          src: vigestAdminImg,
+          alt: 'Panel de Administración demo de VIGEST con aviso de modo demostración, 4 KPIs, filtros y tabla de solicitudes',
+          caption: 'Panel Administrativo (#admin) — Aviso de modo demo, KPIs en vivo, búsqueda, filtros, estados editables y exportación CSV.',
+          frame: 'wide',
+        },
+      ],
+      results: [
+        'Transformó un concepto de transporte y despacho en una demostración web interactiva publicada en GitHub Pages.',
+        'Integró landing bilingüe, formulario de solicitud y panel operativo con filtros, estados y exportación CSV sin backend.',
+        'Documentó de forma transparente la separación entre el modo demostración local y lo que requeriría producción (autenticación y base de datos).',
+      ],
+      resultsNote:
+        'Nota: el sitio publicado en GitHub Pages funciona en modo demostración con persistencia local en el navegador (localStorage), sin backend, autenticación real ni rastreadores externos. Las 6 solicitudes (VG-1037 a VG-1042) y los contadores de actividad son registros de ejemplo.',
       processImages: [],
     },
   ],
@@ -626,7 +811,7 @@ const ES_CONTENT: PortfolioContent = {
       title: 'PlanFlow — Landing Page SaaS',
       category: 'Proyecto conceptual · UI & Conversión',
       shortDescription:
-        'Exploración de landing page para una herramienta SaaS de coordinación operativa: jerarquía editorial, tabla de precios mensual/anual interactiva y arquitectura adaptable.',
+        'Exploración de landing page SaaS con identidad editorial propia: mockup interactivo con tablero Kanban, lista y actividad en vivo, tabla de precios mensual/anual, estimador de asientos y formulario de solicitud validado.',
       imageAlt: 'Vista previa conceptual de la landing page SaaS PlanFlow',
       role: 'Product Designer & Frontend Developer',
       timeline: 'Exploración conceptual',
@@ -634,49 +819,49 @@ const ES_CONTENT: PortfolioContent = {
       challenge:
         'Estructurar una página de producto SaaS capaz de explicar el valor de una herramienta compleja en segundos sin saturar con bloques repetitivos, jerga vacía ni testimonios inventados.',
       solution:
-        'Se diseñó una narrativa progresiva de cinco bloques: propuesta de valor clara en el hero, beneficios operativos verificables, comparativa de funciones, selector interactivo mensual/anual con cálculo inmediato de ahorro y llamados a la acción consistentes en móvil y escritorio.',
+        'Se diseñó una narrativa comercial de inspiración editorial con subnavegación propia, mockup interactivo del producto (tablero Kanban, vista de lista y registro de actividad en vivo), bloques asimétricos de capacidades, precios interactivos mensual/anual con estimador de usuarios y formulario validado.',
       userFlow: [
         {
-          step: '01 · Propuesta de valor',
-          detail: 'Titular orientado al resultado, subtítulo conciso y CTA primario acompañado de acción secundaria sin fricción.',
+          step: '01 · Propuesta de valor y mockup vivo',
+          detail: 'Titular orientado al resultado junto a un tablero Kanban/Lista/Actividad manipulable que refleja el progreso en tiempo real.',
         },
         {
-          step: '02 · Funciones y ventajas',
-          detail: 'Rejilla limpia de capacidades y sección de ventajas operativas reales del producto, evitando prueba social ficticia.',
+          step: '02 · Capacidades y flujo',
+          detail: 'Composición asimétrica centrada en ventajas operativas concretas, sin prueba social inventada ni logotipos ficticios.',
         },
         {
-          step: '03 · Planes interactivos',
-          detail: 'Conmutador accesible de facturación mensual o anual que recalcula los importes al instante y destaca el plan recomendado.',
+          step: '03 · Planes y estimador',
+          detail: 'Conmutador mensual/anual con plan Equipo destacado y estimador interactivo de usuarios (1–50).',
         },
         {
-          step: '04 · Conversión responsive',
-          detail: 'Cierre directo y navegación anclada con contraste adecuado y objetivos táctiles cómodos en pantallas pequeñas.',
+          step: '04 · Solicitud validada',
+          detail: 'Formulario de solicitud de demo en cliente con validación de correo y confirmación clara.',
         },
       ],
       designDecisions: [
         {
           discarded: 'Testimonios y logotipos de empresas inventados',
-          chosen: 'Sección de ventajas operativas concretas',
-          rationale: 'Mantiene la honestidad del proyecto conceptual y explica por qué el producto resulta útil sin fabricar credibilidad.',
+          chosen: 'Mockup interactivo y bloque de capacidades concretas',
+          rationale: 'Mantiene la honestidad del proyecto conceptual y permite evaluar el producto directamente en lugar de fabricar credibilidad.',
         },
         {
           discarded: 'Tres planes idénticos con tablas interminables',
-          chosen: 'Jerarquía visual clara entre plan inicial, equipo y organización',
-          rationale: 'Reduce la carga cognitiva y permite comparar las diferencias clave de un solo vistazo.',
+          chosen: 'Jerarquía visual clara destacando el plan Equipo con estimador de usuarios',
+          rationale: 'Reduce la carga cognitiva y permite proyectar costes y diferencias clave de un solo vistazo.',
         },
       ],
       highlights: [
         {
-          title: 'Selector de facturación interactivo',
-          description: 'Cambio fluido entre ciclo mensual y anual con actualización inmediata de precios y ahorro porcentual.',
+          title: 'Mockup interactivo con progreso real',
+          description: 'Tablero Kanban con cambio de estado, vista de lista y actividad en vivo que actualiza los indicadores.',
         },
         {
-          title: 'Diseño totalmente responsive',
-          description: 'Maquetación pensada para leerse con comodidad desde 360px hasta monitores de escritorio.',
+          title: 'Selector de facturación y estimador',
+          description: 'Cambio fluido entre ciclo mensual y anual, estimador de usuarios (1–50) y solicitud validada.',
         },
       ],
       results: [
-        'Demuestra arquitectura de información orientada a conversión sin recurrir a relleno visual.',
+        'Demuestra arquitectura comercial SaaS con identidad visual editorial y cero relleno.',
         'Incluye demo interactiva completa en cliente con soporte de tema claro y oscuro.',
         'Implementación modular en React y TypeScript sin dependencias adicionales.',
       ],
@@ -690,58 +875,58 @@ const ES_CONTENT: PortfolioContent = {
       title: 'PulsePanel — Dashboard de Analítica',
       category: 'Proyecto conceptual · Datos & UI',
       shortDescription:
-        'Panel de seguimiento comercial con KPIs, gráfico SVG interactivo, filtros por rango de fechas, tabla de actividad y estados reales de carga y vacío.',
+        'Interfaz analítica con barra lateral navegable, KPIs con sparklines, tres gráficos SVG interactivos (área/línea, barras comparativas y anillo), tabla de transacciones filtrable y estados de carga y vacío.',
       imageAlt: 'Vista previa conceptual del dashboard de analítica PulsePanel',
       role: 'Product Designer & Frontend Developer',
       timeline: 'Exploración conceptual',
       tools: ['React', 'TypeScript', 'Tailwind CSS', 'SVG'],
       challenge:
-        'Presentar métricas clave, evolución temporal y registros recientes en una interfaz densa pero legible, contemplando los estados que suelen omitirse en maquetas estáticas (carga y ausencia de datos).',
+        'Presentar métricas clave, evolución temporal y registros recientes en una interfaz analítica densa pero legible, contemplando navegación modular y los estados que suelen omitirse en maquetas estáticas (carga y ausencia de datos).',
       solution:
-        'Se construyó un tablero modular con cuatro indicadores principales, un gráfico de barras y tendencia en SVG puro que responde al filtro de periodo (7, 30 y 90 días), tabla de actividad reciente y controles explícitos para simular el skeleton de carga y el estado vacío.',
+        'Se construyó un shell analítico con barra lateral navegable (Resumen, Tendencias, Canales y Transacciones), cuatro KPIs con sparklines y comparativas, tres gráficos SVG nativos interactivos (área/línea, barras comparativas y distribución en anillo), libro mayor filtrable/ordenable y controles de carga y estado vacío.',
       userFlow: [
         {
-          step: '01 · Resumen ejecutivo',
-          detail: 'Cuatro tarjetas KPI con valores tabulares y variación porcentual respecto al periodo anterior.',
+          step: '01 · Navegación analítica',
+          detail: 'Sidebar en escritorio y barra adaptable en móvil para alternar entre Resumen, Tendencias, Canales y Transacciones.',
         },
         {
-          step: '02 · Filtrado temporal',
-          detail: 'Selector de rango (7d / 30d / 90d) que sincroniza KPIs, gráfico de evolución y filas visibles.',
+          step: '02 · Filtrado temporal y KPIs',
+          detail: 'Selector de rango (7d / 30d / 90d) que actualiza KPIs con sparklines, gráficos SVG y registros visibles.',
         },
         {
-          step: '03 · Estados de sistema',
-          detail: 'Modos seleccionables de datos, carga (skeleton) y estado vacío con acción clara para restablecer.',
+          step: '03 · Exploración de gráficos',
+          detail: 'Área/línea con tooltips, barras comparativas entre periodos y gráfico de anillo por canal con leyenda interactiva.',
         },
         {
-          step: '04 · Inspección detallada',
-          detail: 'Tabla responsive de operaciones de demostración con etiquetas de estado legibles en ambos temas.',
+          step: '04 · Transacciones y estados',
+          detail: 'Tabla con búsqueda, filtro de estado, ordenamiento, suma visible y toggles para skeleton de carga y estado vacío.',
         },
       ],
       designDecisions: [
         {
           discarded: 'Librería pesada de gráficos para un prototipo ligero',
-          chosen: 'Gráfico SVG accesible y nativo en React',
-          rationale: 'Evita añadir dependencias innecesarias, mantiene la nitidez vectorial y permite tooltips interactivos con cero peso extra.',
+          chosen: 'Tres gráficos SVG accesibles y nativos en React',
+          rationale: 'Evita añadir dependencias innecesarias, mantiene nitidez vectorial y permite tooltips interactivos con cero peso extra.',
         },
         {
-          discarded: 'Mostrar solo el escenario ideal lleno de datos',
-          chosen: 'Incluir controles reales para estado de carga y vacío',
-          rationale: 'Refleja criterio de producto y frontend al resolver cómo se comporta la interfaz antes y después de recibir datos.',
+          discarded: 'Mostrar solo una cuadrícula de tarjetas y el escenario ideal',
+          chosen: 'Shell analítico con sidebar, libro mayor y estados de carga/vacío',
+          rationale: 'Refleja criterio real de software BI y frontend para interfaces asíncronas.',
         },
       ],
       highlights: [
         {
-          title: 'Datos de demostración etiquetados',
-          description: 'Aviso visible y discreto que aclara que todas las cifras son ficticias para fines de demostración.',
+          title: 'Visualización SVG nativa múltiple',
+          description: 'Área/línea temporal, barras comparativas y distribución en anillo con tooltips y sincronización por rango.',
         },
         {
-          title: 'Números tabulares y alto contraste',
-          description: 'Alineación limpia con tabular-nums para facilitar la lectura comparativa en tablas y tarjetas.',
+          title: 'Números tabulares y estados reales',
+          description: 'Alineación con tabular-nums, datos claramente etiquetados como demo y controles de skeleton y vacío.',
         },
       ],
       results: [
-        'Demuestra dominio de visualización de datos ligera y manejo de estados de interfaz.',
-        'Incluye demo interactiva con filtros de periodo, tooltip por barra y simulación de skeleton/vacío.',
+        'Demuestra arquitectura BI ligera, visualización de datos múltiple y manejo explícito de estados UI.',
+        'Incluye demo interactiva con sidebar, filtros 7d/30d/90d, 3 gráficos SVG, tabla ordenable y estados.',
         'Cero librerías externas adicionales y soporte completo para modo claro y oscuro.',
       ],
       processImages: [],
@@ -754,58 +939,58 @@ const ES_CONTENT: PortfolioContent = {
       title: 'CitaClaro — Sistema de Reservas',
       category: 'Proyecto conceptual · Flujos & Formularios',
       shortDescription:
-        'Flujo interactivo de reservas en cuatro pasos: selección de servicio, fecha, horario disponible, formulario con validación en línea y pantalla de confirmación.',
+        'Experiencia editorial de reservas en cuatro pasos: selección de servicio, calendario mensual navegable, franjas de mañana y tarde, resumen persistente, validación en línea y pase de confirmación con descarga .ics.',
       imageAlt: 'Vista previa conceptual del sistema de reservas CitaClaro',
       role: 'Product Designer & Frontend Developer',
       timeline: 'Exploración conceptual',
       tools: ['React', 'TypeScript', 'Tailwind CSS'],
       challenge:
-        'Reducir el abandono habitual en formularios de citas al dividir decisiones dependientes en pasos breves, claros y reversibles, con validación inmediata antes de confirmar.',
+        'Reducir el abandono habitual en formularios de citas al dividir decisiones dependientes en pasos breves, claros y reversibles, con disponibilidad comprensible y validación inmediata antes de confirmar.',
       solution:
-        'Se diseñó un asistente paso a paso con indicador de progreso, resumen persistente de la selección, horarios con disponibilidad simulada, validación accesible de nombre, correo y teléfono, y confirmación final con código de referencia temporal y botón de reinicio.',
+        'Se diseñó una experiencia tipo concierge en tonos piedra y verde esmeralda con barra de progreso, calendario mensual interactivo navegable, cuadrícula de horarios por mañana y tarde, resumen persistente, formulario validado con ARIA y pase de confirmación con copia de código y exportación de calendario (.ics).',
       userFlow: [
         {
           step: '01 · Servicio',
-          detail: 'Tarjetas claras con duración estimada y descripción breve para elegir la sesión adecuada.',
+          detail: 'Tarjetas editoriales con duración estimada, modalidad y alcance para elegir la sesión adecuada.',
         },
         {
-          step: '02 · Fecha',
-          detail: 'Selector visual de próximos días hábiles con estados de selección y accesibilidad por teclado.',
+          step: '02 · Calendario mensual',
+          detail: 'Calendario navegable por mes que deshabilita fines de semana y fechas pasadas con foco claro.',
         },
         {
-          step: '03 · Horario',
-          detail: 'Franjas horarias diferenciando turnos libres y ocupados para evitar elecciones inválidas.',
+          step: '03 · Horarios mañana y tarde',
+          detail: 'Cuadrícula diferenciando turnos libres y ocupados según la fecha elegida para evitar conflictos.',
         },
         {
-          step: '04 · Datos y confirmación',
-          detail: 'Validación en línea de campos obligatorios y comprobante final con código de demo y opción para crear otra cita.',
+          step: '04 · Datos y pase final',
+          detail: 'Validación en línea, pase de confirmación con código copiable y descarga de evento .ics local.',
         },
       ],
       designDecisions: [
         {
           discarded: 'Formulario largo de una sola pantalla con todos los campos',
-          chosen: 'Progresión guiada en cuatro pasos con navegación atrás/adelante',
+          chosen: 'Progresión guiada en cuatro pasos con resumen lateral persistente',
           rationale: 'Mantiene el foco en una sola decisión por pantalla y reduce los errores de entrada.',
         },
         {
           discarded: 'Simular pasarela de pago o backend falso',
-          chosen: 'Confirmación puramente en cliente claramente identificada como demo',
-          rationale: 'Prioriza la transparencia y permite probar todo el recorrido sin riesgos ni integraciones ficticias.',
+          chosen: 'Confirmación en cliente con código demo y archivo .ics descargable',
+          rationale: 'Prioriza la transparencia y permite probar todo el recorrido de principio a fin.',
         },
       ],
       highlights: [
         {
-          title: 'Validación en línea clara',
-          description: 'Mensajes específicos asociados a cada campo mediante aria-invalid y aria-describedby.',
+          title: 'Calendario mensual y validación accesible',
+          description: 'Navegación mensual real y mensajes específicos con aria-invalid y aria-describedby.',
         },
         {
-          title: 'Resumen en tiempo real',
-          description: 'Panel lateral que acompaña la reserva mostrando servicio, fecha y hora antes de confirmar.',
+          title: 'Pase de confirmación y archivo .ics',
+          description: 'Resumen tipo boleto con copia de código de referencia y exportación de calendario en cliente.',
         },
       ],
       results: [
-        'Demuestra diseño de flujos transaccionales completos con retroalimentación clara en cada paso.',
-        'Incluye validación real en cliente, gestión de horarios ocupados y código de referencia de demostración.',
+        'Demuestra diseño de flujos transaccionales completos con identidad editorial diferenciada.',
+        'Incluye calendario navegable, validación en cliente, horarios ocupados y descarga .ics.',
         'Totalmente funcional en navegador sin backend, pagos ni dependencias externas.',
       ],
       processImages: [],
@@ -889,7 +1074,7 @@ const ES_CONTENT: PortfolioContent = {
       highlights: [
         'Ticket (Web y propuesta APK): En un equipo multidisciplinario elaboré propuestas de diseño UI/UX (flujos, wireframes y prototipos en Figma) y desarrollé componentes frontend en Vue integrados con APIs para la interfaz web.',
         'ENZONA (Web y propuesta APK): Elaboré propuestas de diseño de interfaces (UI) en Figma enfocadas en usabilidad para la experiencia web y móvil (alcance exclusivo de diseño UI, sin desarrollo frontend de producción ni backend).',
-        'Contexto de plataforma: ambos productos operan a escala nacional bajo propiedad de XETID; las métricas globales reportadas para Ticket (miles de usuarios y cerca de 10 millones de CUP recaudados) reflejan el alcance del producto completo, no resultados individuales.',
+        'Contexto de plataforma: ambos productos operan a escala nacional bajo propiedad de XETID; las cifras globales de Ticket (miles de usuarios y cerca de 10 millones de CUP recaudados según reportes de la plataforma) reflejan el alcance del producto completo, no resultados individuales.',
       ],
       stack: ['Figma', 'Vue', 'HTML/CSS', 'Consumo de APIs', 'Prototipado UI'],
     },
@@ -930,7 +1115,7 @@ const ES_CONTENT: PortfolioContent = {
       teamAndOwnership:
         'Producto institucional perteneciente a XETID, desarrollado junto a un equipo multidisciplinario (backend, producto y operación). Mi participación no equivale a la autoría completa de la plataforma.',
       platformContextNote:
-        'Contexto global del producto (no atribuible de forma individual): alcance nacional con miles de usuarios y cerca de 10 millones de CUP recaudados.',
+        'Contexto global del producto (no atribuible de forma individual): alcance nacional con miles de usuarios y cerca de 10 millones de CUP recaudados según reportes de la plataforma.',
       screenshotNote:
         'Las imágenes corresponden a la APK oficial de Ticket (propiedad de XETID); no representan autoría individual completa del producto.',
     },
@@ -986,10 +1171,11 @@ const ES_CONTENT: PortfolioContent = {
         'E-commerce unificado con carrito interactivo, autenticación por roles, seguimiento de pedidos por proveedor y exportación de reportes en PDF.',
     },
     {
-      title: 'VIGEST — Gestión de Transporte (Proyecto de Diseño)',
-      stack: 'Figma · React',
+      title: 'VIGEST — Red Global de Transporte y Logística (Demo Web)',
+      url: 'https://ebgcu.github.io/Vigest/',
+      stack: 'Figma · React · Tailwind CSS · GitHub Pages',
       description:
-        'Proyecto individual de diseño de flujos complejos de solicitud y despacho de flotas junto con prototipado de interfaz web.',
+        'Plataforma web bilingüe ES/EN (claro/oscuro) de demostración con 6 servicios, solicitud modal interactiva y panel administrativo local con filtros y exportación CSV.',
     },
   ],
   education: {
@@ -1448,7 +1634,7 @@ const EN_CONTENT: PortfolioContent = {
         },
         {
           step: '03 · Order lifecycle tracking',
-          detail: 'Admin console with order statuses, supplier filters, instant sync, and PDF/CSV exports.',
+          detail: 'Admin console with order statuses (New, Processed, On hold, Delivered, Cancelled), supplier filters, instant sync, and PDF/CSV exports.',
         },
         {
           step: '04 · Monthly closing & commissions',
@@ -1476,7 +1662,7 @@ const EN_CONTENT: PortfolioContent = {
         },
         {
           discarded: 'External spreadsheets for supplier commission tracking',
-          chosen: 'Admin dashboard with supplier filter, closing cycle (days 1–5), and payout window (days 6–10)',
+          chosen: 'Admin dashboard with "All Suppliers" filter, closing cycle (days 1–5), and payout window (days 6–10)',
           rationale:
             'Centralizes delivered orders, catalog visibility, and monthly USD settlements inside one operational view.',
         },
@@ -1563,42 +1749,220 @@ const EN_CONTENT: PortfolioContent = {
     },
     {
       id: 'vigest',
-      status: 'upcoming',
-      title: 'VIGEST — Fleet & Transport Management',
-      category: 'UI/UX Design & Frontend · Coming Soon',
+      status: 'live',
+      title: 'VIGEST — Global Transport & Logistics Network',
+      category: 'Web Platform · UI/UX, Frontend & Demo Admin',
       shortDescription:
-        'Individual project for transport management and dispatch. Full content, screens, and case study details will be added soon.',
+        'Bilingual (ES/EN) light/dark web platform for transport and logistics management: 6 service categories, interactive request modal, and a local demo admin panel with CSV export.',
+      coverImage: vigestPcImg,
+      detailHeroImage: vigestPcImg,
+      detailHeroAlt:
+        'VIGEST desktop hero with aerial highway backdrop, silver-and-orange brand mark, Service · Mobility · Trust tagline, and primary CTAs',
       imageAlt:
-        'Placeholder showcase card for the upcoming VIGEST case study',
-      visualCard: {
-        badge: 'Coming Soon · Case in progress',
-        headline: 'VIGEST — Fleet & Dispatch Management',
-        items: [
-          {
-            name: 'Planned scope',
-            scope: 'Request, assignment, and fleet tracking workflows',
-          },
-          {
-            name: 'Status',
-            scope: 'Visual documentation and screens coming soon',
-          },
+        'Main desktop view of VIGEST — Global Transport & Logistics Network',
+      previewScreens: {
+        desktop: vigestPcImg,
+        mobile: vigestPhoneImg,
+        admin: vigestAdminImg,
+      },
+      heroDesktopCaption:
+        'Desktop Web (Hero) — Bilingual ES/EN navigation, theme toggle, and direct access to requests and the demo panel.',
+      heroMobileCaption: 'Mobile — Compact header, ES/EN & theme toggles, stacked CTAs.',
+      role: 'Product Designer & Frontend Developer',
+      timeline: 'Live · Interactive demo site',
+      tools: ['Figma', 'React', 'Tailwind CSS', 'GitHub Pages'],
+      liveUrl: 'https://ebgcu.github.io/Vigest/',
+      context:
+        'VIGEST started as an individual project to design and build a scalable transport and logistics coordination experience (freight, moves, passengers, courier, energy, workshops, and talent), deployed as an interactive showcase on GitHub Pages.',
+      challenge:
+        'Present six distinct service lines, a clear booking workflow, and an operational tracking console without cluttering the landing page or forcing visitors to sign up just to explore the flow.',
+      objectives: [
+        'Communicate value proposition, services, and a 5-step process inside a clean, high-contrast landing page.',
+        'Let visitors submit a real request in a modal and inspect it immediately in the admin panel.',
+        'Deliver bilingual ES/EN copy and native light/dark theme support across every section.',
+        'Clearly disclose that data, counters, and panel access run locally in demo mode.',
+      ],
+      contribution: {
+        scopeLabel: 'End-to-end individual project',
+        personal: [
+          'Interface visual identity (deep navy canvas, safety-orange accents, serif display paired with clean sans-serif body) and light/dark tokens.',
+          'Information architecture for the public site (About, Mission, Services, Community, How it works) and the service request modal.',
+          'Implementation of the demo admin panel with live KPIs, search, service filter, status chips, inline status edits, and CSV export.',
+          'Client-side persistence (localStorage), sample-data reset control, and GitHub Pages deployment.',
+        ],
+        productScope: [
+          'Six service categories: Freight & Moves, Passengers, Deliveries & Courier, Energy Supply, Workshops & Maintenance, and Talent & Jobs Network.',
+          'Four community spaces (demo): Commerce & Services, Workshops & Parts, Energy & Supplies, and Job Opportunities.',
+          'The #admin view seeds 6 sample requests (VG-1037 to VG-1042) across illustrative routes and explicitly notes that production would require real authentication.',
         ],
       },
-      role: 'Product Designer & Frontend Developer',
-      timeline: 'Coming soon',
-      tools: ['Figma', 'React'],
-      challenge:
-        'The operational problem, context, and key requirements for VIGEST will be documented here soon.',
       solution:
-        'This page is reserved for the full VIGEST case study: workflow architecture, UI decisions, and live screens.',
-      highlights: [
+        'Designed and shipped a bilingual web application combining a high-contrast editorial landing page with an interactive request modal and an operations panel wired locally via localStorage—explorable with no backend or external trackers.',
+      uxProcess: [
         {
-          title: 'Case study in progress',
-          description:
-            'Detailed copy, user flows, and final screenshots will be added shortly.',
+          phase: '01 · Architecture & content',
+          title: 'Structuring the offering before coding',
+          detail:
+            'Organized six transport and logistics support services, four community spaces, and a five-step flow so both customers and providers find their entry point quickly.',
+        },
+        {
+          phase: '02 · Dual-theme visual language',
+          title: 'Logistics credibility with high-visibility accents',
+          detail:
+            'Deep navy grounds the hero and services sections while orange directs focus to primary actions (Request service, pending statuses, key steps) across both light and dark modes.',
+        },
+        {
+          phase: '03 · Backend-free interactive loop',
+          title: 'Connecting requests and admin through local state',
+          detail:
+            'The modal validates required fields and writes directly to the #admin table, supporting inline status changes, filtering, CSV export, and one-click demo restoration.',
         },
       ],
-      results: [],
+      informationArchitecture: [
+        {
+          layer: 'Public Site',
+          items: [
+            'Hero with CTAs & quick-request FAB',
+            'About & Mission sections',
+            '6 services & integrated fleet banner',
+            '5-step flow & Community spaces',
+          ],
+        },
+        {
+          layer: 'Request Capture',
+          items: [
+            'Service request modal',
+            'Provider / fleet onboarding option',
+            'Priority & origin/destination route',
+            'Estimated date & extra details',
+          ],
+        },
+        {
+          layer: 'Demo Admin (#admin)',
+          items: [
+            '4 KPIs (Total, Pending, In progress, Completed)',
+            'Search & service dropdown filter',
+            'Status chips & inline select updates',
+            'CSV export & Restore demo reset',
+          ],
+        },
+      ],
+      userFlow: [
+        {
+          step: '01 · Send your request',
+          detail: 'The user picks service, priority, origin, destination, estimated date, and notes from the modal or floating quick button.',
+        },
+        {
+          step: '02 · Quote review',
+          detail: 'The new entry appears immediately in the demo admin table as Pending for review and operator assignment.',
+        },
+        {
+          step: '03 · Confirm',
+          detail: 'Inside the console, coordinators inspect full request details and update the status as scheduling moves forward.',
+        },
+        {
+          step: '04 · In transit / Providers',
+          detail: 'Tracks completion and offers a dedicated provider registration path for fleets and workshops.',
+        },
+      ],
+      designDecisions: [
+        {
+          discarded: 'Static screenshots or a read-only placeholder table',
+          chosen: 'Interactive #admin panel backed by localStorage, CSV export, and a Restore demo button',
+          rationale:
+            'Lets reviewers test creation, filtering, and status updates end to end without needing a backend or exposing private data.',
+        },
+        {
+          discarded: 'Hiding the demo nature of the deployment',
+          chosen: 'Visible Demo Mode notice in the admin panel and local browser counters with zero external trackers',
+          rationale:
+            'Keeps full honesty about what executes client-side and avoids presenting sample records as commercial volume.',
+        },
+        {
+          discarded: 'Single-language, single-theme layout',
+          chosen: 'Persistent ES/EN and light/dark toggles in the top bar',
+          rationale:
+            'Makes the interface immediately usable for international audiences from the top navigation.',
+        },
+      ],
+      technicalImplementation: [
+        'SPA deployed on GitHub Pages using utility-first styling (Tailwind CSS) and light/dark surface tokens.',
+        'Built-in ES/EN internationalization across top nav, public sections, request modal, and admin console.',
+        'Reactive localStorage persistence for requests and local counters, plus client-side CSV export and clean sample-data reset.',
+        'Responsive navigation featuring a mobile menu drawer and floating quick-request action button.',
+      ],
+      metrics: [
+        { value: '6 services', label: 'Transport & logistics categories' },
+        { value: '5 steps', label: 'Customer & provider flow' },
+        { value: 'CSV', label: 'Direct export in demo panel' },
+        { value: 'ES / EN', label: 'Bilingual & light/dark mode' },
+      ],
+      highlights: [
+        {
+          title: 'Bilingual, dual-theme storefront',
+          description:
+            'High-contrast navy-and-orange identity with instant switching between Spanish/English and light/dark themes.',
+        },
+        {
+          title: '6-service catalog & community hub',
+          description:
+            'Covers freight & moves, passengers, courier, energy supply, workshops, and talent alongside four community spaces.',
+        },
+        {
+          title: 'Request modal wired to admin',
+          description:
+            'Validated form capturing commercial name, contact reference, service, priority, route, estimated date, and notes.',
+        },
+        {
+          title: 'Demo operations panel (#admin)',
+          description:
+            'Live-computed KPIs, search, service/status filters, inline status updates, detail view, CSV export, and demo reset.',
+        },
+      ],
+      targetAudience: [
+        'Individuals and businesses coordinating moves, urban deliveries, passenger rides, or logistics support.',
+        'Providers, fleets, and workshops looking to join a structured transport network.',
+        'Teams evaluating UI/UX design and frontend interaction inside an end-to-end logistics workflow.',
+      ],
+      gallery: [
+        {
+          src: vigestAboutImg,
+          alt: 'VIGEST About section combining editorial overview with a dark navy highlights card',
+          caption: 'About Us — Editorial overview paired with a navy highlights card and orange accents.',
+          frame: 'wide',
+        },
+        {
+          src: vigestServicesImg,
+          alt: 'VIGEST Services section showing the integrated fleet banner and service cards',
+          caption: 'Our Services — Integrated fleet banner and 6 service categories (freight, passengers, courier, energy, workshops, and talent).',
+          frame: 'wide',
+        },
+        {
+          src: vigestFlowImg,
+          alt: 'VIGEST How it works section displaying 5 numbered process steps',
+          caption: 'How It Works — 5-step booking workflow plus a highlighted provider registration card.',
+          frame: 'wide',
+        },
+        {
+          src: vigestRequestImg,
+          alt: 'VIGEST Request service modal displaying validated fields for client, contact, service, priority, route, and date',
+          caption: 'Request Modal — Validated submission saved immediately into the local demo admin panel.',
+          frame: 'wide',
+        },
+        {
+          src: vigestAdminImg,
+          alt: 'VIGEST Admin Panel demo featuring demo notice banner, 4 KPI cards, filters, and request table',
+          caption: 'Admin Panel (#admin) — Demo notice, live KPIs, search, filters, inline status selects, and CSV export.',
+          frame: 'wide',
+        },
+      ],
+      results: [
+        'Turned a transport and dispatch concept into a live interactive web demo deployed on GitHub Pages.',
+        'Integrated a bilingual landing page, request modal, and operations console with filtering, status updates, and CSV export—zero backend required.',
+        'Documented the boundary between local demo behavior and production requirements (authentication and database).',
+      ],
+      resultsNote:
+        'Note: the GitHub Pages deployment runs in demo mode using local browser persistence (localStorage), with no backend, production authentication, or external trackers. The 6 requests (VG-1037 to VG-1042) and activity counters are seeded sample records.',
       processImages: [],
     },
   ],
@@ -1611,7 +1975,7 @@ const EN_CONTENT: PortfolioContent = {
       title: 'PlanFlow — SaaS Landing Page',
       category: 'Concept Project · UI & Conversion',
       shortDescription:
-        'Landing page exploration for an operational coordination SaaS: clear editorial hierarchy, interactive monthly/annual pricing toggle, and responsive structure.',
+        'Editorial SaaS landing page exploration: interactive Kanban, list & live activity product mockup, monthly/annual pricing switch, seat estimator, and validated demo request form.',
       imageAlt: 'Concept preview of the PlanFlow SaaS landing page',
       role: 'Product Designer & Frontend Developer',
       timeline: 'Concept exploration',
@@ -1619,49 +1983,49 @@ const EN_CONTENT: PortfolioContent = {
       challenge:
         'Structure a SaaS product page that communicates a complex workflow in seconds without repetitive blocks, hollow copy, or fabricated testimonials.',
       solution:
-        'Built a progressive five-section narrative: outcome-led hero, tangible operational benefits, capability overview, interactive monthly/annual pricing toggle with instant savings calculation, and consistent CTAs across mobile and desktop.',
+        'Built an editorial SaaS showcase with its own sub-navigation, interactive product mockup (Kanban board, list view, and live activity feed), asymmetric capability bento, elevated Team pricing tier with monthly/annual billing and seat estimator, and a validated demo request form.',
       userFlow: [
         {
-          step: '01 · Value proposition',
-          detail: 'Outcome-driven headline, concise supporting copy, and a clear primary CTA paired with a low-friction secondary action.',
+          step: '01 · Value proposition & live mockup',
+          detail: 'Outcome-led headline paired with an interactive Kanban/List/Activity board updating progress live.',
         },
         {
-          step: '02 · Features & benefits',
-          detail: 'Focused grid of capabilities and concrete operational advantages instead of fake social proof.',
+          step: '02 · Capabilities & workflow',
+          detail: 'Asymmetric layout highlighting concrete operational benefits instead of fabricated social proof.',
         },
         {
-          step: '03 · Interactive pricing',
-          detail: 'Accessible billing-cycle toggle recalculating rates instantly while highlighting the recommended tier.',
+          step: '03 · Interactive pricing & seats',
+          detail: 'Billing-cycle toggle featuring the recommended Team tier and an interactive seat estimator (1–50).',
         },
         {
-          step: '04 · Responsive conversion',
-          detail: 'Direct closing section and anchor navigation with strong contrast and comfortable touch targets.',
+          step: '04 · Validated request form',
+          detail: 'Client-side demo request form with inline email validation and confirmation state.',
         },
       ],
       designDecisions: [
         {
           discarded: 'Invented testimonials and fictional client logos',
-          chosen: 'Concrete product benefits section',
-          rationale: 'Preserves transparency for a concept project while still explaining why the product creates value.',
+          chosen: 'Interactive product mockup and concrete capability highlights',
+          rationale: 'Preserves transparency for a concept project while letting visitors experience the product directly.',
         },
         {
           discarded: 'Dense feature matrices across identical tiers',
-          chosen: 'Clear visual hierarchy across Starter, Team, and Organization',
-          rationale: 'Lowers cognitive load and makes meaningful differences easy to scan.',
+          chosen: 'Clear visual hierarchy spotlighting the Team tier with a seat estimator',
+          rationale: 'Lowers cognitive load and makes costs and tier differences easy to scan.',
         },
       ],
       highlights: [
         {
-          title: 'Interactive billing switch',
-          description: 'Smooth monthly/annual toggle updating prices and percentage savings immediately.',
+          title: 'Interactive mockup with live progress',
+          description: 'Kanban status changes, list view, and live activity stream updating summary indicators.',
         },
         {
-          title: 'Fully responsive layout',
-          description: 'Designed to stay readable and balanced from 360px phones to wide desktop monitors.',
+          title: 'Billing switch & seat estimator',
+          description: 'Smooth monthly/annual toggle, 1–50 seat calculator, and validated email request form.',
         },
       ],
       results: [
-        'Demonstrates conversion-focused information architecture without visual filler.',
+        'Demonstrates conversion-focused SaaS architecture with editorial identity and zero filler.',
         'Includes a working client-side demo supporting both light and dark themes.',
         'Modular React and TypeScript implementation with zero added dependencies.',
       ],
@@ -1675,58 +2039,58 @@ const EN_CONTENT: PortfolioContent = {
       title: 'PulsePanel — Analytics Dashboard',
       category: 'Concept Project · Data & UI',
       shortDescription:
-        'Commercial tracking dashboard featuring KPI cards, an interactive SVG chart, date-range filters, an activity table, and real loading/empty states.',
+        'Analytics workspace featuring a working sidebar, sparkline KPIs, three interactive SVG charts (area/line, comparison bar, and donut), filterable transactions ledger, and loading/empty states.',
       imageAlt: 'Concept preview of the PulsePanel analytics dashboard',
       role: 'Product Designer & Frontend Developer',
       timeline: 'Concept exploration',
       tools: ['React', 'TypeScript', 'Tailwind CSS', 'SVG'],
       challenge:
-        'Display key metrics, time-series trends, and recent records inside a dense yet scannable interface while covering the states static mockups usually ignore (loading and empty data).',
+        'Display key metrics, time-series trends, and recent records inside a dense yet scannable BI interface while covering modular navigation and the async states static mockups ignore.',
       solution:
-        'Designed a modular dashboard with four KPI cards, a pure SVG evolution chart synced to date-range filters (7d, 30d, 90d), a recent activity table, and explicit controls to preview the loading skeleton and empty state.',
+        'Designed a slate-and-teal analytics shell with sidebar navigation (Overview, Trends, Channels, Transactions), four sparkline KPI cards, three native SVG charts (area/line, comparison bar, and donut distribution), a searchable/sortable ledger, and loading/empty state toggles.',
       userFlow: [
         {
-          step: '01 · Executive summary',
-          detail: 'Four KPI cards using tabular numerals and relative delta against the previous period.',
+          step: '01 · Analytics navigation',
+          detail: 'Desktop sidebar and adaptive mobile tabs switching between Overview, Trends, Channels, and Transactions.',
         },
         {
-          step: '02 · Date filtering',
-          detail: 'Period switch (7d / 30d / 90d) updating KPIs, evolution chart, and visible table rows in sync.',
+          step: '02 · Date filtering & KPIs',
+          detail: 'Range switch (7d / 30d / 90d) updating sparkline KPIs, SVG visualizations, and visible rows.',
         },
         {
-          step: '03 · System states',
-          detail: 'Interactive toggles for populated data, loading skeleton, and empty state with a reset action.',
+          step: '03 · Chart exploration',
+          detail: 'Interactive area/line tooltips, comparison bars across periods, and channel donut legend.',
         },
         {
-          step: '04 · Record inspection',
-          detail: 'Responsive demo activity table with clear status labels across light and dark modes.',
+          step: '04 · Ledger & system states',
+          detail: 'Search, status filter, sorting, visible sum, and controls for loading skeleton and empty states.',
         },
       ],
       designDecisions: [
         {
           discarded: 'Heavy third-party charting library for a lightweight prototype',
-          chosen: 'Accessible native SVG chart in React',
+          chosen: 'Three accessible native SVG charts in React',
           rationale: 'Avoids unnecessary bundle weight, stays razor-sharp at any scale, and supports hover/focus tooltips.',
         },
         {
-          discarded: 'Showing only the ideal populated happy path',
-          chosen: 'Dedicated controls for loading skeleton and empty state',
+          discarded: 'Flat card grid showing only the ideal populated happy path',
+          chosen: 'Full BI shell with sidebar, ledger, and loading/empty controls',
           rationale: 'Reflects real product and frontend engineering judgment for asynchronous interfaces.',
         },
       ],
       highlights: [
         {
-          title: 'Clearly labeled demo data',
-          description: 'Subtle visible notice clarifying that every figure is simulated for demonstration.',
+          title: 'Multi-chart native SVG suite',
+          description: 'Time-series area/line, comparison bars, and donut breakdown synced to the active range.',
         },
         {
-          title: 'Tabular numerals & crisp contrast',
-          description: 'Aligned numbers with tabular-nums to speed up scanning across cards and rows.',
+          title: 'Tabular numerals & real states',
+          description: 'Aligned numbers with tabular-nums, clearly labeled demo figures, skeleton, and empty state.',
         },
       ],
       results: [
-        'Demonstrates lightweight data visualization and explicit UI state management.',
-        'Ships with an interactive demo including period filters, bar tooltips, skeleton, and empty state.',
+        'Demonstrates lightweight BI architecture, multi-chart SVG visualization, and explicit UI states.',
+        'Ships with sidebar navigation, 7d/30d/90d filters, 3 SVG charts, sortable ledger, and state toggles.',
         'Zero external charting dependencies with full light/dark theme support.',
       ],
       processImages: [],
@@ -1739,58 +2103,58 @@ const EN_CONTENT: PortfolioContent = {
       title: 'CitaClaro — Booking System',
       category: 'Concept Project · Flows & Forms',
       shortDescription:
-        'Four-step interactive booking flow: service selection, date picker, available time slots, inline-validated client form, and confirmation screen.',
+        'Editorial four-step booking flow: service cards, navigable monthly calendar, morning/afternoon slots, sticky live summary, inline-validated form, and confirmation pass with .ics export.',
       imageAlt: 'Concept preview of the CitaClaro booking system',
       role: 'Product Designer & Frontend Developer',
       timeline: 'Concept exploration',
       tools: ['React', 'TypeScript', 'Tailwind CSS'],
       challenge:
-        'Reduce drop-off common in appointment forms by splitting dependent choices into brief, reversible steps with clear inline validation before confirming.',
+        'Reduce drop-off common in appointment forms by splitting dependent choices into brief, reversible steps with clear availability and inline validation before confirming.',
       solution:
-        'Created a guided four-step assistant with progress indicator, live selection summary, simulated busy/available slots, accessible validation for name, email, and phone, and a confirmation card with a demo reference code and reset button.',
+        'Created a warm stone-and-emerald concierge flow featuring a progress rail, navigable monthly calendar, morning/afternoon slot grid, sticky live summary, ARIA-wired form validation, and a ticket confirmation pass with copyable code and client-side .ics download.',
       userFlow: [
         {
           step: '01 · Service',
-          detail: 'Concise cards showing estimated duration and scope to choose the right session.',
+          detail: 'Editorial cards showing estimated duration, format, and scope to choose the right session.',
         },
         {
-          step: '02 · Date',
-          detail: 'Visual picker for upcoming business days with clear keyboard and selection states.',
+          step: '02 · Monthly calendar',
+          detail: 'Interactive month navigation disabling weekends and past dates with clear focus states.',
         },
         {
-          step: '03 · Time slot',
-          detail: 'Slots clearly distinguishing open vs unavailable times to prevent invalid bookings.',
+          step: '03 · Morning & afternoon slots',
+          detail: 'Date-specific slot grid distinguishing open vs unavailable times to prevent invalid bookings.',
         },
         {
-          step: '04 · Details & confirmation',
-          detail: 'Real inline validation plus a confirmation screen with a demo code and option to start over.',
+          step: '04 · Details & pass',
+          detail: 'Real inline validation plus a confirmation pass with copyable demo code and .ics calendar export.',
         },
       ],
       designDecisions: [
         {
           discarded: 'Single long form stacking every input at once',
-          chosen: 'Four-step guided progression with back/next navigation',
+          chosen: 'Four-step guided progression with a sticky live summary',
           rationale: 'Keeps attention on one decision per screen and lowers input mistakes.',
         },
         {
           discarded: 'Faking a payment gateway or server request',
-          chosen: 'Client-only confirmation transparently labeled as a demo',
-          rationale: 'Keeps the prototype honest while letting visitors test the entire flow safely.',
+          chosen: 'Client-only confirmation pass with demo code and .ics export',
+          rationale: 'Keeps the prototype honest while letting visitors test the entire flow end to end.',
         },
       ],
       highlights: [
         {
-          title: 'Accessible inline validation',
-          description: 'Field-specific messages wired with aria-invalid and aria-describedby.',
+          title: 'Monthly calendar & accessible validation',
+          description: 'Interactive month navigation and field messages wired with aria-invalid and aria-describedby.',
         },
         {
-          title: 'Live booking summary',
-          description: 'Side panel keeping service, date, and time visible throughout the flow.',
+          title: 'Confirmation pass & .ics export',
+          description: 'Ticket-style summary with copyable reference code and local calendar file download.',
         },
       ],
       results: [
-        'Demonstrates multi-step transactional UX with immediate feedback on every action.',
-        'Includes client-side validation, unavailable slot handling, and generated demo confirmation code.',
+        'Demonstrates multi-step transactional UX with a distinct editorial visual identity.',
+        'Includes navigable calendar, client-side validation, busy slots, and .ics download.',
         'Works entirely in-browser without backend services, payments, or external libraries.',
       ],
       processImages: [],
@@ -1874,7 +2238,7 @@ const EN_CONTENT: PortfolioContent = {
       highlights: [
         'Ticket (Web & APK proposal): Within a multidisciplinary team, produced UI/UX design proposals (flows, wireframes, and Figma prototypes) and built Vue frontend components integrated with APIs for the web interface.',
         'ENZONA (Web & APK proposal): Produced usability-focused UI design proposals in Figma for the web and mobile experience (UI design scope only—no production frontend or backend engineering).',
-        'Platform context: both products operate nationwide under XETID ownership; global Ticket figures (thousands of users and nearly 10M CUP processed) reflect the overall platform, not individual attribution.',
+        'Platform context: both products operate nationwide under XETID ownership; global Ticket figures (thousands of users and nearly 10M CUP collected per platform-wide reports) reflect the overall platform, not individual attribution.',
       ],
       stack: ['Figma', 'Vue', 'HTML/CSS', 'API Integration', 'UI Prototyping'],
     },
@@ -1915,7 +2279,7 @@ const EN_CONTENT: PortfolioContent = {
       teamAndOwnership:
         'Institutional product owned by XETID and built alongside a multidisciplinary team (backend, product, and operations). My work does not represent sole authorship of the platform.',
       platformContextNote:
-        'Overall platform context (not individually attributed): nationwide reach with thousands of users and nearly 10M CUP processed.',
+        'Overall platform context (not individually attributed): nationwide reach with thousands of users and nearly 10M CUP collected per platform-wide reports.',
       screenshotNote:
         'Screenshots show the official Ticket APK (owned by XETID) and do not imply sole ownership of the platform.',
     },
@@ -1971,10 +2335,11 @@ const EN_CONTENT: PortfolioContent = {
         'Unified e-commerce platform with interactive cart, role-based auth, supplier order tracking, and direct PDF report exports.',
     },
     {
-      title: 'VIGEST — Fleet & Transport Management (Design Concept)',
-      stack: 'Figma · React',
+      title: 'VIGEST — Global Transport & Logistics Network (Web Demo)',
+      url: 'https://ebgcu.github.io/Vigest/',
+      stack: 'Figma · React · Tailwind CSS · GitHub Pages',
       description:
-        'Individual design project covering complex transport request and dispatch workflows with a web UI prototype.',
+        'Bilingual ES/EN (light/dark) web demo featuring 6 service lines, interactive request modal, and a local admin panel with filters and CSV export.',
     },
   ],
   education: {

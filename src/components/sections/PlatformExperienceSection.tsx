@@ -18,7 +18,7 @@ export function PlatformExperienceSection({
     <section
       id="experiencia"
       aria-labelledby="platform-experience-heading"
-      className="mx-auto w-full max-w-6xl border-t border-slate-200 px-4 py-16 sm:px-6 sm:py-24 dark:border-slate-800"
+      className="mx-auto w-full max-w-6xl scroll-mt-24 border-t border-slate-200 px-4 py-16 sm:px-6 sm:py-24 dark:border-slate-800"
     >
       <FadeIn>
         <div className="mb-10 flex flex-col justify-between gap-4 sm:mb-12 md:flex-row md:items-end">
@@ -62,7 +62,7 @@ export function PlatformExperienceSection({
                   <p className="font-mono text-xs font-semibold tracking-wider text-blue-600 uppercase dark:text-blue-400">
                     {item.organization} · {item.period}
                   </p>
-                  <span className="font-mono text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                  <span className="font-mono text-[11px] font-medium text-slate-600 dark:text-slate-400">
                     {item.scopeLabel}
                   </span>
                 </div>
@@ -92,7 +92,7 @@ export function PlatformExperienceSection({
 
               <div className="mt-6 flex-1 space-y-6">
                 <div>
-                  <h4 className="mb-1.5 font-mono text-[11px] font-bold tracking-wider text-slate-500 uppercase dark:text-slate-400">
+                  <h4 className="mb-1.5 font-mono text-[11px] font-bold tracking-wider text-slate-600 uppercase dark:text-slate-400">
                     {isEn ? 'Product context' : 'Contexto del producto'}
                   </h4>
                   <p className="text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
@@ -126,7 +126,7 @@ export function PlatformExperienceSection({
                 </div>
 
                 <div>
-                  <h4 className="mb-2 font-mono text-[11px] font-bold tracking-wider text-slate-500 uppercase dark:text-slate-400">
+                  <h4 className="mb-2 font-mono text-[11px] font-bold tracking-wider text-slate-600 uppercase dark:text-slate-400">
                     {isEn ? 'Decisions attributable to my work' : 'Decisiones atribuibles a mi trabajo'}
                   </h4>
                   <ul className="space-y-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
@@ -145,7 +145,7 @@ export function PlatformExperienceSection({
                 </div>
 
                 <div>
-                  <h4 className="mb-2 font-mono text-[11px] font-bold tracking-wider text-slate-500 uppercase dark:text-slate-400">
+                  <h4 className="mb-2 font-mono text-[11px] font-bold tracking-wider text-slate-600 uppercase dark:text-slate-400">
                     {isEn ? 'Confirmed tools & technologies' : 'Tecnologías y herramientas confirmadas'}
                   </h4>
                   <p className="font-mono text-xs leading-relaxed font-medium text-slate-800 dark:text-slate-200">
@@ -161,7 +161,7 @@ export function PlatformExperienceSection({
                     {item.teamAndOwnership}
                   </p>
                   {item.platformContextNote && (
-                    <p className="mt-2 font-mono text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
+                    <p className="mt-2 font-mono text-[11px] leading-relaxed text-slate-600 dark:text-slate-400">
                       {item.platformContextNote}
                     </p>
                   )}
@@ -226,14 +226,14 @@ export function PlatformExperienceSection({
                     </div>
                   ) : null}
                   {item.imageCaption && (
-                    <figcaption className="border-t border-slate-200/80 bg-slate-50 px-3.5 py-2 font-mono text-[10px] text-slate-500 dark:border-slate-800 dark:bg-[#0d1424] dark:text-slate-400">
+                    <figcaption className="border-t border-slate-200/80 bg-slate-50 px-3.5 py-2 font-mono text-[10px] text-slate-600 dark:border-slate-800 dark:bg-[#0d1424] dark:text-slate-400">
                       {item.imageCaption}
                     </figcaption>
                   )}
                 </figure>
               )}
 
-              <p className="mt-5 border-t border-slate-200 pt-3.5 font-mono text-[11px] leading-relaxed text-slate-500 dark:border-slate-800 dark:text-slate-400">
+              <p className="mt-5 border-t border-slate-200 pt-3.5 font-mono text-[11px] leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400">
                 {item.screenshotNote}
               </p>
             </article>

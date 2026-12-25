@@ -44,10 +44,13 @@ export function usePageMeta({
       ? `${SITE_BASE_URL}${canonicalPath}`
       : SITE_BASE_URL;
     setMetaContent('meta[property="og:url"]', fullUrl);
+    setMetaContent('meta[name="twitter:url"]', fullUrl);
 
     const canonicalEl = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (canonicalEl) {
-      canonicalEl.setAttribute('href', fullUrl);
+      // Search engines strip hash fragments (#/...) during indexing; keep canonical at the root document URL.
+      const canonicalHref = canonicalPath.startsWith('#') ? SITE_BASE_URL : fullUrl;
+      canonicalEl.setAttribute('href', canonicalHref);
     }
   }, [title, description, locale, canonicalPath, robots]);
 }

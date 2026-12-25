@@ -19,22 +19,22 @@ const DEMO_HIGHLIGHTS: Record<
   }
 > = {
   'planflow-saas': {
-    objectiveEs: 'Explorar jerarquía comercial y precios claros para un SaaS de coordinación.',
-    objectiveEn: 'Explore clear product messaging and pricing UX for a workflow SaaS.',
-    featuresEs: ['Selector mensual / anual', 'Estimador de usuarios', 'Solicitud de demo validada'],
-    featuresEn: ['Monthly / annual toggle', 'Seat cost estimator', 'Validated demo request form'],
+    objectiveEs: 'Explorar identidad editorial SaaS, mockup interactivo y precios claros.',
+    objectiveEn: 'Explore editorial SaaS identity, live product mockup, and clear pricing UX.',
+    featuresEs: ['Tablero Kanban, lista y actividad', 'Selector mensual/anual + asientos', 'Solicitud de demo validada'],
+    featuresEn: ['Kanban, list & live activity', 'Monthly/annual + seat estimator', 'Validated demo request form'],
   },
   'pulsepanel-analytics': {
-    objectiveEs: 'Mostrar lectura de KPIs, estados de carga/vacío y filtrado en un panel operativo.',
-    objectiveEn: 'Showcase KPI hierarchy, loading/empty states, and filtering in an ops dashboard.',
-    featuresEs: ['Filtros 7d / 30d / 90d', 'Gráfico SVG interactivo', 'Tabla filtrable y ordenable'],
-    featuresEn: ['7d / 30d / 90d filters', 'Interactive SVG chart', 'Filterable & sortable table'],
+    objectiveEs: 'Interfaz analítica con navegación modular, gráficos múltiples y estados reales.',
+    objectiveEn: 'Analytics workspace with sidebar nav, multi-chart SVG, and async states.',
+    featuresEs: ['Sidebar + filtros 7d / 30d / 90d', 'Área, barras y anillo en SVG', 'Tabla filtrable, skeleton y vacío'],
+    featuresEn: ['Sidebar + 7d / 30d / 90d filters', 'Area, bar & donut SVG charts', 'Sortable ledger, loading & empty'],
   },
   'citaclaro-booking': {
-    objectiveEs: 'Guiar una reserva completa en pasos claros evitando errores de agenda.',
-    objectiveEn: 'Guide a multi-step booking flow with clear rules to prevent scheduling errors.',
-    featuresEs: ['Flujo guiado de 4 pasos', 'Horarios según el día', 'Validación y código demo'],
-    featuresEn: ['4-step guided flow', 'Day-specific slot availability', 'Validation & demo code'],
+    objectiveEs: 'Guiar una reserva editorial en pasos claros con calendario mensual y pase final.',
+    objectiveEn: 'Guide an editorial booking flow with a monthly calendar and confirmation pass.',
+    featuresEs: ['Calendario mensual navegable', 'Franjas de mañana y tarde', 'Validación, código y archivo .ics'],
+    featuresEn: ['Navigable monthly calendar', 'Morning & afternoon slots', 'Validation, code & .ics export'],
   },
 };
 
@@ -42,7 +42,7 @@ export function ConceptProjectsSection({ projects, isEn }: ConceptProjectsSectio
   return (
     <section
       id="exploraciones"
-      className="mx-auto w-full max-w-6xl border-t border-slate-200 px-4 py-16 sm:px-6 sm:py-24 dark:border-slate-800"
+      className="mx-auto w-full max-w-6xl scroll-mt-24 border-t border-slate-200 px-4 py-16 sm:px-6 sm:py-24 dark:border-slate-800"
     >
       <FadeIn>
         <div className="mb-10 max-w-2xl sm:mb-12">
@@ -103,7 +103,7 @@ export function ConceptProjectsSection({ projects, isEn }: ConceptProjectsSectio
                     </ul>
                   )}
 
-                  <p className="mt-4 font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                  <p className="mt-4 font-mono text-[11px] text-slate-600 dark:text-slate-400">
                     {project.tools.join(' · ')}
                   </p>
 

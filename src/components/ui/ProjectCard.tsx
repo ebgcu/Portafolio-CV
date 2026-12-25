@@ -165,7 +165,7 @@ export function ProjectCard({ project, featured = false }: ProjectCardProps) {
           </div>
 
           <div className="mt-auto space-y-4">
-            <p className="font-mono text-xs text-slate-500 dark:text-slate-400">
+            <p className="font-mono text-xs text-slate-600 dark:text-slate-400">
               {project.tools.join(' · ')}
             </p>
             <div className="flex items-center gap-2 text-sm font-semibold text-blue-600 dark:text-blue-400">

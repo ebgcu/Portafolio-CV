@@ -118,11 +118,11 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
               }
               className="inline-flex min-h-[40px] cursor-pointer items-center justify-center rounded-lg px-2.5 font-mono text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-200/70 hover:text-blue-600 dark:text-slate-300 dark:hover:bg-slate-800/60 dark:hover:text-blue-400"
             >
-              <span className={isEn ? 'text-slate-400 dark:text-slate-500' : 'text-blue-600 dark:text-blue-400'}>
+              <span className={isEn ? 'text-slate-500 dark:text-slate-400' : 'text-blue-600 dark:text-blue-400'}>
                 ES
               </span>
-              <span className="mx-1 text-slate-300 dark:text-slate-600">/</span>
-              <span className={isEn ? 'text-blue-600 dark:text-blue-400' : 'text-slate-400 dark:text-slate-500'}>
+              <span className="mx-1 text-slate-400 dark:text-slate-600">/</span>
+              <span className={isEn ? 'text-blue-600 dark:text-blue-400' : 'text-slate-500 dark:text-slate-400'}>
                 EN
               </span>
             </button>

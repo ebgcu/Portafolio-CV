@@ -218,7 +218,7 @@ export default function ProjectDetail() {
         <div className="mx-auto mb-14 max-w-4xl px-4 sm:mb-20 sm:px-6">
           <div className="grid grid-cols-1 gap-6 border-y border-slate-200 py-8 md:grid-cols-3 md:gap-8 dark:border-slate-800">
             <div>
-              <h2 className="mb-2 font-mono text-xs font-bold tracking-widest text-slate-500 uppercase dark:text-slate-400">
+              <h2 className="mb-2 font-mono text-xs font-bold tracking-widest text-slate-600 uppercase dark:text-slate-400">
                 {isEn ? 'Role' : 'Rol'}
               </h2>
               <p className="font-medium text-slate-900 dark:text-slate-100">
@@ -226,15 +226,15 @@ export default function ProjectDetail() {
               </p>
             </div>
             <div>
-              <h2 className="mb-2 font-mono text-xs font-bold tracking-widest text-slate-500 uppercase dark:text-slate-400">
-                {isEn ? 'Status / Timeline' : 'Estado / Timeline'}
+              <h2 className="mb-2 font-mono text-xs font-bold tracking-widest text-slate-600 uppercase dark:text-slate-400">
+                {isEn ? 'Status / Timeline' : 'Estado / Plazo'}
               </h2>
               <p className="font-medium text-slate-900 tabular-nums dark:text-slate-100">
                 {project.timeline}
               </p>
             </div>
             <div>
-              <h2 className="mb-2 font-mono text-xs font-bold tracking-widest text-slate-500 uppercase dark:text-slate-400">
+              <h2 className="mb-2 font-mono text-xs font-bold tracking-widest text-slate-600 uppercase dark:text-slate-400">
                 {isEn ? 'Stack' : 'Tecnologías'}
               </h2>
               <p className="font-medium text-slate-900 dark:text-slate-100">
@@ -328,7 +328,7 @@ export default function ProjectDetail() {
               <h2 className="mb-2 text-2xl font-bold text-slate-950 sm:text-3xl dark:text-white">
                 {project.contribution.scopeLabel}
               </h2>
-              <p className="mb-6 text-sm text-slate-500 dark:text-slate-400">
+              <p className="mb-6 text-sm text-slate-600 dark:text-slate-400">
                 {isEn
                   ? 'Clear separation between personal work and live product scope.'
                   : 'Separación clara entre mi trabajo personal y las capacidades visibles del producto.'}
@@ -378,6 +378,11 @@ export default function ProjectDetail() {
 
         <FadeIn>
           <section>
+            {project.context && (
+              <p className="mb-2 font-mono text-xs font-semibold tracking-widest text-blue-600 uppercase dark:text-blue-400">
+                05 · {isEn ? 'Solution' : 'Solución'}
+              </p>
+            )}
             <h2 className="mb-4 text-2xl font-bold text-slate-950 sm:mb-6 sm:text-3xl dark:text-white">
               {isEn ? 'The Solution' : 'La Solución'}
             </h2>
@@ -391,7 +396,7 @@ export default function ProjectDetail() {
           <FadeIn>
             <section>
               <p className="mb-2 font-mono text-xs font-semibold tracking-widest text-blue-600 uppercase dark:text-blue-400">
-                05 · {isEn ? 'UX/UI Process' : 'Proceso UX/UI'}
+                06 · {isEn ? 'UX/UI Process' : 'Proceso UX/UI'}
               </p>
               <h2 className="mb-6 text-2xl font-bold text-slate-950 sm:text-3xl dark:text-white">
                 {isEn ? 'How it was structured and built' : 'Etapas reales de trabajo'}
@@ -419,7 +424,7 @@ export default function ProjectDetail() {
           <FadeIn>
             <section>
               <p className="mb-2 font-mono text-xs font-semibold tracking-widest text-blue-600 uppercase dark:text-blue-400">
-                06 · {isEn ? 'Information Architecture' : 'Arquitectura de Información'}
+                07 · {isEn ? 'Information Architecture' : 'Arquitectura de Información'}
               </p>
               <h2 className="mb-6 text-2xl font-bold text-slate-950 sm:text-3xl dark:text-white">
                 {isEn ? 'Layers & navigation map' : 'Capas y mapa de navegación'}
@@ -459,7 +464,7 @@ export default function ProjectDetail() {
           <section className="mx-auto my-14 max-w-5xl px-4 sm:my-20 sm:px-6">
             <div className="mb-6">
               <p className="mb-2 font-mono text-xs font-semibold tracking-widest text-blue-600 uppercase dark:text-blue-400">
-                07 · {isEn ? 'Design Artifacts & System' : 'Wireframes, Flujos y Sistema UI'}
+                08 · {isEn ? 'Design Artifacts & System' : 'Wireframes, Flujos y Sistema UI'}
               </p>
               <h2 className="text-2xl font-bold text-slate-950 sm:text-3xl dark:text-white">
                 {isEn
@@ -510,7 +515,7 @@ export default function ProjectDetail() {
                     key={decision.chosen}
                     className="rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-[#111827]"
                   >
-                    <p className="text-xs font-medium text-slate-500 line-through dark:text-slate-400">
+                    <p className="text-xs font-medium text-slate-600 line-through dark:text-slate-400">
                       {isEn ? 'Discarded: ' : 'Descartado: '}
                       {decision.discarded}
                     </p>
@@ -674,7 +679,7 @@ export default function ProjectDetail() {
               ))}
             </ul>
             {project.resultsNote && (
-              <p className="mt-6 border-t border-slate-200 pt-4 font-mono text-xs leading-relaxed text-slate-500 dark:border-slate-800 dark:text-slate-400">
+              <p className="mt-6 border-t border-slate-200 pt-4 font-mono text-xs leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400">
                 {project.resultsNote}
               </p>
             )}

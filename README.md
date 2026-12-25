@@ -14,13 +14,14 @@ Portafolio profesional y CV web de **Edgar Betancourt Galvez** (*Product Designe
 │   │   ├── encuentra/            # Capturas WebP de Encuentra.cu (PC, móvil, admin)
 │   │   ├── images/               # Fotografía editorial y composición multi-dispositivo (WebP)
 │   │   ├── logo/                 # Logotipos EBG Creative Designs (dark/light WebP)
-│   │   └── nova/                 # Capturas WebP de NOVA Store (PC, móvil, admin)
+│   │   ├── nova/                 # Capturas WebP de NOVA Store (PC, móvil, admin)
+│   │   └── vigest/               # Capturas WebP de VIGEST (PC, móvil, servicios, flujo, modal, admin)
 │   ├── components/
 │   │   ├── layout/               # Navbar (efecto cristal, tema, selector ES/EN) y Footer
 │   │   └── ui/                   # CopyEmailButton, FadeIn, MagneticButton, MetallicText,
 │   │                             # ProjectCard, SafeExternalLink, SafeImage, TechSlider
 │   ├── context/LanguageContext.tsx # Estado bilingüe ES/EN persistido en localStorage
-│   ├── data/portfolio.ts         # Datos bilingües (Encuentra.cu, NOVA Store, Ticket & ENZONA, CV)
+│   ├── data/portfolio.ts         # Datos bilingües (Encuentra.cu, NOVA Store, VIGEST, Ticket & ENZONA, CV)
 │   ├── hooks/                    # useTheme, useMediaQuery, usePageMeta
 │   ├── pages/                    # Home, CV (lineal ATS + descarga PDF directa), ProjectDetail
 │   ├── types/portfolio.ts        # Contratos estrictos de TypeScript
